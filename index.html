@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Radar de passagens</title>
+<meta name="description" content="Compare os próximos 12 meses e descubra quando a passagem aérea fica mais barata.">
+<meta name="robots" content="noindex"><!-- fase de teste: fora do Google; apagar ao lançar -->
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#16171a,#f3f3f1);--mute:light-dark(#5a5d63,#b0b3b8);--line:light-dark(#d9dbdf,#3a3c41);--bar:light-dark(#d3d6dc,#4b4e55);--best:light-dark(#0a4fd6,#7aa7ff);--onbest:light-dark(#fff,#0c1220);--soft:light-dark(#f3f4f6,#222427);--c1:light-dark(#0a4fd6,#7aa7ff);--c2:light-dark(#8fb2f5,#4a6cab);--c3:light-dark(#d6e3fd,#2b3a57);--warn:light-dark(#a3260c,#ff9d85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Istok Web",Frutiger,Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h3{font-size:22px;line-height:1.2}
+header{background:#ffcc00;color:#16171a;color-scheme:light}
+header .top{display:flex;gap:16px;align-items:center;margin-bottom:20px}header svg{width:52px;height:52px;flex:none}
+form{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.ac{position:relative;font-size:14px;font-weight:700}
+.ac ul{position:absolute;z-index:9;top:100%;left:0;width:max(100%,340px);max-width:calc(100vw - 32px);max-height:340px;overflow:auto;margin:4px 0 0;padding:4px;list-style:none;background:#fff;color:#16171a;border:2px solid #16171a;border-radius:6px;font-weight:400;font-size:16px}
+#to-l ul{left:auto;right:0}
+.ac li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:48px;padding:5px 10px;border-radius:4px;cursor:pointer;line-height:1.25}.ac li small{display:block;color:#5a5d63;font-size:14px}.ac li b{font-size:15px}.ac li.in{padding-left:28px}
+.ac li[aria-selected=true]{background:#ffcc00}.ac li[aria-selected=true] small{color:#16171a}.ac li.no{display:block;cursor:default;color:#5a5d63}
+label.f{display:block;font-size:14px;font-weight:700}
+input,select{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;font:16px "Istok Web",Verdana,sans-serif;border:2px solid #16171a;border-radius:6px;background:#fff;color:#16171a}
+.mid{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}.mid>*{flex:1 1 140px}
+#from-l,#to-l{grid-column:span 5}.sw{grid-column:span 2;align-self:start;padding-top:25px}#swap{width:100%}
+#more{grid-column:span 8}#more summary{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;list-style:none}#more summary::-webkit-details-marker{display:none}#more summary b{text-decoration:underline}#more[open] summary b{font-size:0}#more[open] summary b::after{content:"Fechar";font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 24px;padding-bottom:8px}.opts .f{width:110px}.opts .k{display:flex;align-items:center;gap:8px;min-height:44px;align-self:end}
+.go{grid-column:span 4}#go{width:100%}.ferr{margin:6px 0 0;font-size:15px;font-weight:700;color:#8a1500}[aria-invalid=true]{border-color:#8a1500;box-shadow:0 0 0 2px #8a1500}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#16171a;flex:none}
+button,.btn{font:700 16px "Istok Web",Verdana,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+header button{border-color:#16171a;color:#16171a}#go{background:#16171a;color:#fff;height:48px}#swap{height:48px;padding:0}
+.main{background:var(--best);border-color:var(--best);color:var(--onbest)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--best);outline-offset:2px}header :focus-visible{outline-color:#0a4fd6}
+.lk{border:0;padding:0;text-decoration:underline;font-weight:400}
+progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-radius:4px;overflow:hidden;background:var(--bar);accent-color:var(--best);appearance:none}progress::-webkit-progress-bar{background:var(--bar)}progress::-webkit-progress-value{background:var(--best);transition:width .2s}progress::-moz-progress-bar{background:var(--best)}
+#detail,#pts{scroll-margin-top:20px}#head:focus{outline:0}#save{width:100%;margin-top:20px}
+.tag{display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:4px;font-size:14px;font-weight:700;color:var(--warn);box-shadow:inset 0 0 0 1px currentColor}.pass .tag{color:inherit}
+.lede{color:var(--mute);margin-top:10px;max-width:68ch}
+#note{margin-bottom:24px;padding:14px 16px;background:var(--soft);border-radius:8px}#note a{color:var(--best)}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+#bars button{display:grid;grid-template-columns:74px minmax(0,1fr) 96px;gap:12px;width:100%;border:0;border-radius:4px;padding:0 6px;min-height:44px;font-weight:400;text-align:left}
+#bars button:hover:not(:disabled),#bars button[aria-pressed=true]{background:var(--soft)}
+#bars button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#bars i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--bar)}#bars .b i{background:var(--best)}
+#bars span{white-space:nowrap}#bars .none{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;padding:0 6px;color:var(--mute);text-decoration:none}#bars .none:hover{background:var(--soft)}#bars .none span:last-child{color:var(--best);text-decoration:underline}
+#bars .far i{background:repeating-linear-gradient(135deg,var(--bar) 0 6px,transparent 6px 10px)}#bars .b{font-weight:700}#bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pass{border-radius:14px;background:var(--best);color:var(--onbest);padding:22px}
+.pass .rt{font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1;letter-spacing:-.02em;margin:10px 0 14px}
+.pass .pr{font-size:34px;font-weight:700;line-height:1.1;border-top:2px dashed currentColor;margin-top:16px;padding-top:16px}
+.pass .btn{margin-top:16px;width:100%;background:var(--onbest);border-color:var(--onbest);color:var(--best)}
+.pass .btn+.btn{margin-top:10px}.pass .alt{background:transparent;color:var(--onbest)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.facts b{display:block;font-size:26px;line-height:1.15}.facts span{color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.tools select{border-color:var(--line);background:var(--bg);color:var(--ink);width:auto}
+#list{margin-top:20px;border-bottom:1px solid var(--line)}
+.fl{border-top:1px solid var(--line)}.fl summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:0 16px;padding:14px 0;cursor:pointer;list-style:none;align-items:center}.fl summary::-webkit-details-marker{display:none}
+.fl summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-6px}.fl[open] summary::after{transform:rotate(225deg);margin-top:6px}.fl summary:hover .wh{text-decoration:underline}
+.fl .pc{text-align:right}.fl .pc b{display:block;font-size:22px;line-height:1.2;white-space:nowrap}.fl small,.leg small{color:var(--mute);font-size:14px}
+.leg{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.6fr);gap:2px 16px;margin-bottom:8px}.in2{padding:4px 0 20px}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#moref{margin-top:16px}.how{margin:12px 0 0;padding-left:20px;color:var(--mute);max-width:68ch}.how li{margin-top:4px}#milhas{margin-top:16px}#milhas:empty{display:none}#prog{margin-top:16px}#prog summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;border-top:1px solid var(--line)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px}#cal div{text-align:center;font-size:14px;color:var(--mute)}
+#cal button{flex-direction:column;min-height:58px;padding:2px;border:0;background:var(--soft);line-height:1.2;font-weight:400;font-size:13px}#cal button b{font-size:15px}
+#cal .k1{background:var(--c1);color:var(--onbest)}#cal .k2{background:var(--c2)}#cal .k3{background:var(--c3)}#cal [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.soft{background:var(--soft)}
+.sv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.sv input{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.hit{color:var(--best);font-weight:700}.err{color:var(--warn)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}.tips p{color:var(--mute);margin-top:6px}
+.pg{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:8px 16px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.pg input{border-color:var(--line);background:var(--bg);color:var(--ink)}.pg a{color:var(--best);display:inline-flex;align-items:center;min-height:44px}.pg .o{align-self:center}.pg .o small{color:var(--mute);font-size:14px}
+@media(max-width:820px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.pg>:first-child,.pg .o{grid-column:1/-1}.pg label{font-size:13px}}
+@media(max-width:820px){.two,.tips{grid-template-columns:minmax(0,1fr)}.side{order:-1}#more,.go{grid-column:1/-1}}
+@media(max-width:560px){header .top{margin-bottom:12px}header svg{width:40px;height:40px}form{gap:10px;position:relative}#from-l,#to-l{grid-column:1/-1}.sw{position:absolute;right:0;top:0;padding:0;z-index:2}#swap{width:auto;min-height:0;height:44px;margin-top:-14px;padding:0 0 0 24px;border:0;font-size:22px}
+.mid{gap:10px}.mid>*{flex-basis:calc(50% - 5px)}.leg{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}.sv{grid-template-columns:minmax(0,1fr)}#bars button{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}#cal{gap:2px}#cal button{font-size:13px;min-height:52px}#cal button b{font-size:13px}.band{padding-inline:16px}.act .btn,#moref{width:100%}}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+</style></head><body>
+<header class="band"><div class="in">
+<div class="top"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="8" fill="#16171a"/><path d="M8 36h36v4H8zM9 21l4-1 5 5 9-2.500L18 11l5-1 15 10 6-1.500c3-.7 4 .5 4 1.500s-1 2-3 2.700L16 32c-2 .5-3 0-4-1.500z" fill="#ffcc00"/></svg>
+<h1>Radar de passagens</h1></div>
+<form id="form" novalidate>
+<div class="f s4 ac" id="from-l" data-f><label for="from">De onde</label><input id="from" required maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-o" placeholder="Cidade, aeroporto ou código"><ul id="from-o" role="listbox" aria-label="De onde: sugestões" hidden></ul></div>
+<div class="sw"><button type="button" id="swap" aria-label="Inverter origem e destino">⇄</button></div>
+<div class="f s4 ac" id="to-l" data-f><label for="to">Para onde</label><input id="to" required maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-o" placeholder="Cidade, aeroporto ou código"><ul id="to-o" role="listbox" aria-label="Para onde: sugestões" hidden></ul></div>
+<div class="mid">
+<label class="f">Quando<select id="when"><option value="year">Mês mais barato</option><option value="dates">Tenho datas</option></select></label>
+<label class="f">Viagem<select id="trip"><option value="rt">Ida e volta</option><option value="ow">Só ida</option></select></label>
+<label class="f" id="dur-l">Duração<select id="dur"><option value="2-4">2 a 4 noites</option><option value="5-8">5 a 8 noites</option><option value="7-10" selected>7 a 10 noites</option><option value="12-16">12 a 16 noites</option><option value="20-30">20 a 30 noites</option><option value="c">Outra…</option></select></label>
+<label class="f nights">Mínimo de noites<input id="nmin" type="number" inputmode="numeric" min="0" max="90" value="7"></label>
+<label class="f nights">Máximo de noites<input id="nmax" type="number" inputmode="numeric" min="0" max="90" value="10"></label>
+<label class="f date">Ida<input id="d1" type="date"></label>
+<label class="f date back">Volta<input id="d2" type="date"></label>
+<label class="f date">Flexibilidade<select id="flex"><option value="0">Data exata</option><option value="1">± 1 dia</option><option value="3" selected>± 3 dias</option><option value="7">± 7 dias</option></select></label>
+<label class="f">Companhia<select id="air"><option value="LA,JJ">LATAM</option><option value="">Todas</option><option value="AD">Azul</option><option value="G3">Gol</option></select></label></div>
+<details id="more"><summary><span id="moresum">1 adulto</span><b>Alterar</b></summary><div class="opts">
+<label class="f">Adultos<input id="ad" type="number" inputmode="numeric" min="1" max="9" value="1"></label>
+<label class="f">Crianças<input id="ch" type="number" inputmode="numeric" min="0" max="8" value="0"></label>
+<label class="k"><input type="checkbox" id="direct">Só voo direto</label><label class="k"><input type="checkbox" id="bag">Com mala despachada</label><label class="k"><input type="checkbox" id="self">Aceitar bilhetes separados (pode ser mais barato, com mais risco)</label></div></details>
+<div class="go"><button id="go">Comparar 12 meses</button></div>
+</form></div></header>
+<main>
+<section class="band" id="res"><div class="in">
+<div id="note" role="status" hidden></div>
+<h2 id="head" tabindex="-1"></h2><progress id="pg" max="12" value="0" aria-label="Meses consultados" hidden></progress><p class="lede" id="sub"></p><button type="button" id="edit" class="lk">Alterar busca</button>
+<div class="two" id="year"><div id="bars"></div><div class="side"><div id="pass"></div><div class="facts" id="facts"></div><button type="button" id="save">Salvar rota e acompanhar</button></div></div>
+</div></section>
+<section class="band" id="detail" style="padding-top:0"><div class="in">
+<div class="row"><h3 id="dhead"></h3><div class="tools"><button id="calgo" type="button">Ver preço dia a dia</button><label class="f">Ordenar<select id="sort"><option value="price">Menor preço</option><option value="dur">Menor duração</option><option value="stops">Menos conexões</option><option value="date">Data de ida</option></select></label></div></div>
+<div id="calbox" hidden><div id="cal"></div><div class="key" id="key"></div></div>
+<div id="list"></div><button type="button" id="moref" hidden></button></div></section>
+<section class="band" id="pts" style="padding-top:0"><div class="in"><h3>Dinheiro ou pontos?</h3><p class="lede" id="ptsub"></p><ol class="how"><li>Abra o voo na LATAM, entre na sua conta e marque “Usar milhas”. Pesquise ida e volta juntas: costuma sair por menos milhas.</li><li>Copie aqui as milhas e as taxas. No milheiro, use quanto você paga ou pagaria por 1.000.</li></ol><p id="milhas" class="tools"></p><div id="prog"></div><p id="verd" role="status" style="font-size:20px;font-weight:700;padding-top:16px;border-top:1px solid var(--line)"></p></div></section>
+<section class="band soft"><div class="in"><h3>Rotas salvas</h3><p class="lede"><span id="where">Ficam neste navegador.</span> Defina um preço-alvo e reconsulte para saber se o valor caiu.</p><div id="saved" style="margin-top:16px"></div></div></section>
+<section class="band"><div class="in"><h3>Como ler os resultados</h3><div class="tips">
+<div><b>O mês mais barato</b><p>Comparamos a menor tarifa à venda agora em cada um dos próximos 12 meses. Não é histórico nem previsão: os valores mudam ao longo do dia.</p></div>
+<div><b>Meses distantes</b><p>“Sem oferta” quer dizer que a Kiwi não tem voo à venda com esses filtros; a companhia ainda pode ter. O atalho ao lado abre o site dela no dia 10 daquele mês; troque a data por lá. Companhias abrem vendas com cerca de 11 meses de antecedência. Os últimos meses podem ter poucos voos e ficar mais baratos depois. Barra listrada é preço muito acima do normal, geralmente por falta de voos à venda.</p></div>
+<div><b>Antes de comprar</b><p>“Abrir na LATAM”, “na Azul” ou “na Gol” leva à busca com rota e datas prontas. “Conferir no Google Flights” abre a mesma rota e datas lá, para você comparar. “Ver hospedagem no Airbnb” abre a cidade de destino, da chegada até a volta. Os preços do Radar são os da Kiwi; o da companhia pode ser menor ou maior. Escolha o voo pelo horário. Confira bagagem, taxas e aeroporto: “São Paulo” inclui Guarulhos, Congonhas e Campinas.</p></div>
+</div><p style="margin-top:32px;color:var(--mute);font-size:14px">Site independente, sem vínculo com Kiwi.com, LATAM, Azul, Gol, Google ou Airbnb. Não vendemos passagens: a compra e o preço final são no site escolhido. Suas buscas vão para a Kiwi.com, que fornece os preços; as rotas salvas ficam só neste navegador.</p></div></section></main>
+<script type="text/plain" id="air-db">AAA|Anaa||PF
+AAC|El Arish||EG|1
+AAE|Annaba|Annaba Rabah Bitat|DZ|1
+AAL|Aalborg||DK|1
+AAN|Al Ain||AE|1
+AAP|Samarinda|Aji Pangeran Tumenggung Pranoto|ID
+AAR|Aarhus||DK|1
+AAT|Altay|Altay Xuedu|CN
+AAX|Araxá|Romeu Zema|BR
+AAY|Al Ghaydah||YE
+ABA|Abakan||RU|1
+ABB|Asaba||NG|1
+ABD|Abadan|Abadan Ayatollah Jami|IR|1
+ABE|Allentown/Bethlehem|Lehigh Valley|US
+ABI|Abilene||US
+ABJ|Abidjan|Félix-Houphouët-Boigny|CI|1
+ABK|Kebri Dahar||ET
+ABL|Ambler||US
+ABQ|Albuquerque|Albuquerque International Sunport|US|1
+ABR|Aberdeen||US
+ABS|Abu Simbel||EG
+ABT|Al-Baha|King Saud Bin Abdulaziz (Al Baha)|SA
+ABV|Abuja|Nnamdi Azikiwe|NG|1
+ABX|East Albury|Albury|AU
+ABY|Albany|Southwest Georgia|US
+ABZ|Aberdeen||GB|1
+ACA|Acapulco|General Juan N. Álvarez|MX|1
+ACC|Accra|Kotoka|GH|1
+ACE|San Bartolomé|César Manrique-Lanzarote|ES|1
+ACH|St. Gallen|Sankt Gallen Altenrhein|CH
+ACI|Saint Anne|Alderney|GG
+ACK|Nantucket|Nantucket Memorial|US
+ACT|Waco||US
+ACV|Arcata/Eureka|California Redwood Coast-Humboldt County|US
+ACX|Xingyi|Xingyi Wanfenglin|CN
+ACY|Atlantic City||US
+ADB|Gaziemir|Adnan Menderes|TR|1
+ADD|Addis Ababa|Addis Ababa Bole|ET|1
+ADE|Aden||YE|1
+ADF|Adıyaman||TR
+ADJ|Amman|Marka International (Amman Civil)|JO|1
+ADK|Adak||US
+ADL|Adelaide||AU|1
+ADQ|Kodiak||US
+ADU|Ardabil||IR
+ADZ|San Andrés|Gustavo Rojas Pinilla|CO|2
+AEB|Baise (Tianyang)|Baise (Bose) Bama|CN
+AEP|Buenos Aires|Aeroparque|AR|2
+AER|Sochi||RU|1
+AES|Ålesund||NO|1
+AEU|Abu Musa|Abu Musa Island|IR
+AEX|Alexandria||US
+AEY|Akureyri||IS|1
+AFA|San Rafael|Suboficial Ay Santiago Germano|AR
+AFL|Alta Floresta|Piloto Osvaldo Marques Dias|BR
+AFZ|Sabzevar|Sabzevar National|IR
+AGA|Agadir (Temsia)|Al Massira|MA|1
+AGH|Ängelholm|Ängelholm-Helsingborg|SE
+AGP|Málaga|Málaga-Costa del Sol|ES|1
+AGR|Agra||IN
+AGS|Augusta|Augusta Regional At Bush Field|US
+AGT|Ciudad del Este|Guaraní|PY|1
+AGU|Aguascalientes||MX|1
+AGX|Agatti||IN
+AHA|Ambikapur|Maa Mahamaya|IN
+AHB|Abha||SA|1
+AHE|Ahe Atoll|Ahe|PF
+AHO|Alghero|Alghero-Fertilia|IT
+AHU|Al Hoceima|Cherif Al Idrissi|MA
+AIA|Alliance||US
+AIN|Wainwright||US
+AJA|Ajaccio|Ajaccio Napoléon Bonaparte|FR
+AJF|Al-Jawf||SA|1
+AJI|Ağrı||TR
+AJL|Aizawl (Lengpui)|Lengpui|IN
+AJN|Ouani||KM
+AJR|Arvidsjaur||SE
+AJU|Aracaju|Aracaju - Santa Maria|BR
+AKF|Kufra||LY
+AKJ|Higashikagura|Asahikawa|JP
+AKL|Auckland||NZ|1
+AKN|King Salmon||US
+AKP|Anaktuvuk Pass||US
+AKR|Akure||NG
+AKU|Aksu (Onsu)|Aksu Hongqipo|CN
+AKX|Aktobe||KZ|1
+AKY|Sittwe||MM
+ALA|Almaty||KZ|1
+ALB|Albany||US|1
+ALC|Alicante|Alicante-Elche Miguel Hernández|ES|1
+ALF|Alta||NO
+ALG|Algiers|Houari Boumediene|DZ|1
+ALH|Albany||AU
+ALO|Waterloo||US
+ALP|Aleppo||SY|1
+ALS|Alamosa|San Luis Valley|US
+ALW|Walla Walla||US
+AMA|Amarillo|Rick Husband Amarillo|US
+AMD|Ahmedabad|Sardar Vallabh Patel|IN|1
+AMH|Arba Minch||ET
+AMM|Amã|Queen Alia|JO|2|Amman
+AMQ|Ambon|Pattimura|ID|1
+AMS|Amsterdã|Amsterdam|NL|2|Amsterdam
+AMV|Amderma||RU
+ANC|Anchorage|Ted Stevens Anchorage|US|1
+ANF|Antofagasta|Andrés Sabella Gálvez|CL|1
+ANI|Aniak||US
+ANR|Antwerp||BE
+ANU|Osbourn|V. C. Bird|AG|1
+ANV|Anvik||US
+ANX|Andenes|Andøya|NO
+AOE|Eskişehir|Hasan Polatkan|TR|1
+AOG|Anshan|Anshan Teng'ao|CN
+AOI|Falconara Marittima (AN)|Marche|IT
+AOJ|Aomori||JP|1
+AOK|Karpathos Island|Karpathos|GR
+AOO|Altoona|Altoona Blair County|US
+AOR|Alor Satar|Sultan Abdul Halim|MY
+APF|Naples||US
+APL|Nampula||MZ|1
+APN|Alpena|Alpena County|US
+APO|Carepa|Antonio Roldán Betancur|CO
+APW|Apia|Faleolo|WS|1
+AQA|Araraquara||BR
+AQG|Anqing|Anqing Tianzhushan|CN
+AQI|Qaisumah|Qaisumah–Hafar Al-Batin|SA|1
+AQJ|Aqaba|King Hussein|JO|1
+AQP|Arequipa|Rodríguez Ballón|PE|1
+ARC|Arctic Village||US
+ARH|Archangelsk|Talagi|RU
+ARI|Arica|Chacalluta|CL
+ARK|Arusha||TZ
+ARM|Armidale||AU
+ARN|Estocolmo|Stockholm-Arlanda|SE|2|Stockholm
+ART|Watertown||US
+ARU|Araçatuba||BR
+ARW|Arad||RO
+ASB|Ashgabat||TM|1
+ASD|Andros Town||BS
+ASE|Aspen|Aspen-Pitkin County|US
+ASF|Astrakhan|Astrakhan Narimanovo Boris M. Kustodiev|RU|1
+ASI|Cat Hill|RAF Ascension Island|SH
+ASJ|Amami||JP
+ASM|Asmara||ER
+ASO|Asosa||ET
+ASP|Alice Springs||AU
+ASR|Kayseri|Kayseri Erkilet|TR|1
+ASU|Assunção|Silvio Pettirossi|PY|2|Asunción
+ASV|Ol Tukai|Amboseli|KE
+ASW|Aswan||EG|1
+ATC|Arthur's Town||BS
+ATH|Atenas|Athens Eleftherios Venizelos|GR|2|Spata-Artemida
+ATK|Atqasuk|Atqasuk Edward Burnell Sr Memorial|US
+ATL|Atlanta|Hartsfield Jackson Atlanta|US|1
+ATM|Altamira|Altamira Interstate|BR
+ATQ|Amritsar|Sri Guru Ram Das Ji|IN|1
+ATW|Appleton||US
+ATY|Watertown||US
+ATZ|Asyut||EG|1
+AUA|Aruba|Queen Beatrix|AW|2|Oranjestad
+AUC|Arauca|Santiago Perez|CO
+AUG|Augusta|Augusta State|US
+AUH|Abu Dhabi|Zayed|AE|2
+AUQ|Hiva Oa Island|Hiva Oa-Atuona|PF
+AUR|Aurillac||FR
+AUS|Austin|Austin Bergstrom|US|1
+AUX|Araguaína||BR
+AVA|Anshun (Xixiu)|Anshun Huangguoshu|CN
+AVK|Arvaikheer||MN
+AVL|Asheville||US
+AVN|Avignon|Avignon Caumont|FR
+AVP|Wilkes-Barre/Scranton||US
+AVR|Amravati||IN
+AVV|Geelong/Melbourne|Melbourne Avalon|AU|1
+AWA|Hawassa||ET|1
+AWK|Wake Island||UM
+AWZ|Ahvaz|Qasem Soleimani|IR|1
+AXA|The Valley|Clayton J. Lloyd|AI
+AXD|Alexandroupolis|Alexandroupoli Democritus|GR
+AXF|Bayanhot|Alxa Left Banner Bayanhot|CN
+AXJ|Amakusa||JP
+AXM|Armenia|El Eden|CO
+AXP|Spring Point||BS
+AXR|Arutua Airport|Arutua|PF
+AXT|Akita||JP
+AXU|Axum||ET
+AYJ|Faizabad|Maharshi Valmiki|IN
+AYP|Ayacucho|Air Force Colonel Alfredo Mendivil Duarte|PE
+AYQ|Yulara|Ayers Rock Connellan|AU
+AYT|Antalya||TR|1
+AZA|Mesa|Mesa Gateway|US
+AZD|Yazd|Shahid Sadooghi|IR
+AZN|Andijan||UZ
+AZO|Kalamazoo|Kalamazoo/Battle Creek|US
+AZR|Adrar|Touat-Cheikh Sidi Mohamed Belkebir|DZ
+AZS|Samana|Samaná El Catey|DO
+BAH|Manama|Bahrain|BH|1
+BAL|Batman||TR
+BAQ|Barranquilla|Ernesto Cortissoz|CO|1
+BAR|Qionghai (Basuo)|Qionghai Bo'ao|CN
+BAV|Baotou|Baotou Donghe|CN|1
+BAX|Barnaul|Barnaul Gherman Titov|RU|1
+BAY|Tăuții-Măgherăuș|Maramureș|RO
+BAZ|Barcelos||BR
+BBA|Balmaceda||CL
+BBI|Bhubaneswar|Biju Patnaik|IN|1
+BBK|Kasane||BW|1
+BBM|Battambang||KH
+BBN|Bario||MY
+BBO|Berbera||SO
+BBQ|Codrington|Burton-Nibbs|AG
+BBU|Bucharest|Bucharest Băneasa Aurel Vlaicu|RO|1
+BCA|Baracoa|Gustavo Rizo|CU
+BCD|Bacolod City|Bacolod-Silay|PH|1
+BCH|Baucau||TL
+BCI|Barcaldine||AU
+BCM|Bacău|Bacău George Enescu|RO|1
+BCN|Barcelona|Josep Tarradellas Barcelona-El Prat|ES|2
+BCO|Jinka||ET
+BCU|Bauchi|Sir Abubakar Tafawa Balewa Bauchi State|NG|1
+BDA|Hamilton|L.F. Wade|BM|1
+BDB|Bundaberg||AU
+BDH|Bandar Lengeh||IR
+BDJ|Banjarbaru|Syamsudin Noor|ID|1
+BDL|Hartford|Bradley|US|1
+BDO|Bandung|Husein Sastranegara|ID
+BDQ|Vadodara||IN|1
+BDS|Brindisi||IT|1
+BDT|Gbadolite||CD
+BDU|Målselv|Bardufoss|NO
+BEB|Balivanich, Eilean Siar|Benbecula|GB
+BED|Bedford|Laurence G Hanscom Field|US
+BEF|Bluefields||NI
+BEG|Belgrado|Belgrade Nikola Tesla|RS|2|Belgrade
+BEJ|Tanjung Redeb - Borneo Island|Kalimarau|ID
+BEK|Bareilly|Bareilly Air Force Station|IN
+BEL|Belém|Val de Cans/Júlio Cezar Ribeiro|BR|1
+BEM|Oulad Yaich|Beni Mellal|MA|1
+BEN|Benina||LY|1
+BER|Berlim|Berlin Brandenburg|DE|2|Berlin
+BES|Brest|Brest Bretagne|FR|1
+BET|Bethel||US
+BEU|Bedourie||AU
+BEW|Beira||MZ|1
+BEY|Beirut|Beirut Rafic Hariri|LB|1
+BFD|Bradford||US
+BFF|Scottsbluff|Western Neb. Rgnl/William B. Heilig|US
+BFI|Seattle|King County|US
+BFJ|Bijie|Bijie Feixiong|CN
+BFL|Bakersfield|Meadows Field|US
+BFN|Bloemfontein|Bram Fischer|ZA|1
+BFS|Belfast||GB|1
+BFV|Buriram|Buri Ram|TH
+BFY|Bengbu|Bengbu Tenghu|CN
+BGA|Bucaramanga|Palonegro|CO
+BGC|Bragança||PT
+BGF|Bangui|Bangui M'Poko|CF|1
+BGG|Bingöl||TR
+BGI|Bridgetown|Grantley Adams|BB|1
+BGM|Binghamton|Greater Binghamton/Edwin A Link field|US
+BGO|Bergen||NO|1
+BGR|Bangor||US
+BGW|Baghdad||IQ|1
+BGY|Milão|Bérgamo|IT|2|Orio al Serio (BG)
+BHB|Bar Harbor|Hancock County-Bar Harbor|US
+BHD|Belfast|George Best Belfast City|GB
+BHE|Blenheim|Woodbourne|NZ
+BHH|Bisha||SA
+BHI|Bahía Blanca|Comandante Espora|AR
+BHJ|Bhuj||IN
+BHK|Bukhara||UZ|1
+BHM|Birmingham|Birmingham-Shuttlesworth|US|1
+BHO|Bhopal|Raja Bhoj|IN|1
+BHQ|Broken Hill||AU
+BHS|Bathurst||AU
+BHU|Bhavnagar||IN
+BHV|Bahawalpur||PK
+BHX|Birmingham, West Midlands|Birmingham|GB|1
+BHY|Beihai|Beihai Fucheng|CN
+BIA|Bastia|Bastia-Poretta|FR|1
+BIH|Bishop|Eastern Sierra|US
+BIK|Biak|Frans Kaisiepo|ID
+BIL|Billings|Billings Logan|US
+BIM|South Bimini||BS
+BIO|Bilbao||ES|1
+BIQ|Biarritz|Biarritz Pays Basque|FR
+BIR|Biratnagar||NP
+BIS|Bismarck||US
+BJA|Béjaïa|Soummam–Abane Ramdane|DZ|1
+BJB|Bojnord||IR
+BJF|Båtsfjord||NO
+BJL|Banjul (Yundum)|Banjul|GM|1
+BJM|Bujumbura|Bujumbura Melchior Ndadaye|BI|1
+BJR|Bahir Dar||ET
+BJV|Bodrum|Milas Bodrum|TR|1
+BJX|Silao|Guanajuato|MX|1
+BJZ|Badajoz||ES
+BKG|Branson||US
+BKI|Kota Kinabalu||MY|1
+BKK|Bangkok|Suvarnabhumi|TH|2
+BKN|Balkanabat||TM
+BKO|Bamako|Modibo Keita|ML|1
+BKQ|Blackall||AU
+BKS|Bengkulu|Fatmawati Soekarno|ID
+BKW|Beaver|Raleigh County Memorial|US
+BLA|Barcelona|General José Antonio Anzoategui|VE|1
+BLB|Panamá City|Panamá Pacífico|PA
+BLD|Boulder City||US
+BLE|Borlange|Dala|SE
+BLI|Bellingham||US
+BLJ|Batna|Batna Mostefa Ben Boulaid|DZ|1
+BLL|Billund||DK|1
+BLQ|Bolonha|Bologna Guglielmo Marconi|IT|2|Bologna
+BLR|Bengaluru|Kempegowda|IN|1
+BLV|Belleville|Scott AFB/Midamerica|US
+BLZ|Blantyre|Chileka|MW|1
+BMA|Stockholm|Stockholm-Bromma|SE
+BME|Broome||AU|1
+BMI|Bloomington/Normal|Central Illinois|US
+BMU|Bima|Sultan Muhammad Salahuddin|ID
+BMV|Buon Ma Thuot||VN
+BMW|Bordj Badji Mokhtar||DZ
+BNA|Nashville||US|1
+BND|Bandar Abbas||IR|1
+BNE|Brisbane||AU|1
+BNI|Benin||NG
+BNK|Ballina|Ballina Byron Gateway|AU
+BNN|Brønnøy|Brønnøysund|NO
+BNS|Barinas||VE
+BNX|Mahovljani|Banja Luka|BA|1
+BOB|Motu Mute|Bora Bora|PF
+BOC|Isla Colón|Bocas del Toro Isla Colón|PA
+BOD|Bordeaux|Bordeaux–Mérignac|FR|1
+BOG|Bogotá|El Dorado|CO|2|Bogota
+BOH|Bournemouth||GB
+BOI|Boise|Boise Air Terminal/Gowen Field|US|1
+BOJ|Burgas||BG|1
+BOM|Mumbai|Chhatrapati Shivaji Maharaj|IN|2
+BON|Kralendijk|Flamingo|BQ|1
+BOO|Bodø||NO|1
+BOR|Ton Phueng|Bokeo|LA
+BOS|Boston|Boston Logan|US|1
+BOY|Bobo Dioulasso||BF|1
+BPE|Qinhuangdao (Changli)|Qinhuangdao Beidaihe|CN
+BPL|Bole|Bole Alashankou|CN
+BPN|Balikpapan|Sultan Aji Muhammad Sulaiman Sepinggan|ID|1
+BPS|Porto Seguro||BR|1
+BPT|Beaumont/Port Arthur|Jack Brooks|US
+BPX|Bangda|Qamdo Bangda|CN
+BPY|Besalampy||MG
+BQK|Brunswick|Brunswick Golden Isles|US
+BQL|Boulia Airport|Boulia|AU
+BQN|Aguadilla|Rafael Hernández|PR
+BQS|Blagoveschensk|Ignatyevo|RU
+BQT|Brest||BY|1
+BQU|Bequia|J F Mitchell|VC
+BRA|Barreiras|Dom Ricardo Weberberger|BR
+BRC|Bariloche|Teniente Luis Candelaria|AR|2|San Carlos de Bariloche
+BRD|Brainerd|Brainerd Lakes|US
+BRE|Bremen||DE|1
+BRI|Bari|Bari Karol Wojtyła|IT|1
+BRK|Bourke Airport|Bourke|AU
+BRL|Burlington|Southeast Iowa|US
+BRM|Barquisimeto|Jacinto Lara|VE|1
+BRN|Bern||CH
+BRO|Brownsville|Brownsville South Padre Island|US
+BRQ|Brno|Brno-Tuřany|CZ
+BRR|Eoligarry, Eilean Siar|Barra|GB
+BRS|Bristol||GB|1
+BRU|Bruxelas|Brussels|BE|2|Zaventem
+BRW|Utqiaġvik|Wiley Post Will Rogers Memorial|US
+BRX|Barahona|Maria Montez|DO
+BSA|Bosaso|Bender Qassim|SO|1
+BSB|Brasília|Presidente Juscelino Kubitschek|BR|1
+BSC|Bahía Solano|José Celestino Mutis|CO
+BSD|Baoshan (Longyang)|Baoshan Yunrui|CN
+BSG|Bata||GQ|1
+BSK|Biskra|Biskra - Mohamed Khider|DZ|1
+BSL|Bâle / Mulhouse|EuroAirport Basel–Mulhouse–Freiburg|FR|1
+BSO|Basco||PH
+BSR|Basra||IQ|1
+BSZ|Bishkek|Manas|KG|1
+BTC|Batticaloa||LK
+BTH|Batam|Hang Nadim|ID|1
+BTI|Barter Island|Barter Island Long Range Radar Station|US
+BTJ|Banda Aceh|Sultan Iskandar Muda|ID|1
+BTK|Bratsk||RU
+BTM|Butte|Bert Mooney|US
+BTR|Baton Rouge|Baton Rouge Metropolitan|US
+BTS|Bratislava|M. R. Štefánik|SK|1
+BTU|Bintulu||MY
+BTV|Burlington|Patrick Leahy Burlington|US
+BUA|Buka Island|Buka|PG
+BUD|Budapeste|Budapest Liszt Ferenc|HU|2|Budapest
+BUF|Buffalo|Buffalo Niagara|US|1
+BUN|Buenaventura|Gerardo Tobar López|CO
+BUQ|Bulawayo|Joshua Mqabuko Nkomo|ZW|1
+BUR|Burbank|Hollywood Burbank/Bob Hope|US|1
+BUS|Batumi|Alexander Kartveli Batumi|GE|1
+BUX|Bunia||CD
+BUZ|Bushehr||IR
+BVA|Paris|Beauvais|FR|2|Beauvais
+BVB|Boa Vista|Atlas Brasil Cantanhede|BR
+BVC|Rabil|Aristides Pereira|CV|1
+BVE|Brive|Brive Souillac|FR
+BVG|Berlevåg||NO
+BVH|Vilhena|Brigadeiro Camarão|BR
+BVI|Birdsville Airport|Birdsville|AU
+BVJ|Bovanenkovo||RU
+BVS|Breves||BR
+BWA|Siddharthanagar (Bhairahawa)|Gautam Buddha|NP|1
+BWI|Washington|Baltimore|US|2|Baltimore
+BWK|Gornji Humac|Brač|HR
+BWN|Bandar Seri Begawan|Brunei|BN|1
+BWO|Balakovo||RU
+BWT|Burnie|Wynyard|AU
+BXH|Balkhash||KZ
+BXR|Bam||IR
+BXU|Butuan|Bancasi|PH
+BXY|Baikonur|Baikonur Krayniy|KZ|1
+BYK|Bouaké||CI
+BYM|Bayamo|Carlos Manuel de Cespedes|CU
+BYN|Bayankhongor||MN
+BYO|Bonito||BR
+BZE|Belize City|Philip S. W. Goldson|BZ|1
+BZG|Bydgoszcz|Ignacy Jan Paderewski Bydgoszcz|PL
+BZI|Balıkesir||TR
+BZL|Barisal||BD
+BZN|Bozeman|Bozeman Yellowstone|US
+BZO|Bolzano (BZ)|Bolzano|IT
+BZR|Béziers|Béziers Vias|FR
+BZV|Brazzaville|Maya-Maya|CG|1
+BZX|Bazhong|Bazhong Enyang|CN
+CAB|Cabinda||AO
+CAC|Cascavel|Coronel Adalberto Mendes da Silva|BR
+CAE|Columbia|Columbia Metropolitan|US
+CAF|Carauari||BR
+CAG|Cagliari|Cagliari Elmas|IT|1
+CAH|Ca Mau City|Cà Mau|VN
+CAI|Cairo||EG|2
+CAJ|Canaima||VE
+CAK|Akron|Akron Canton|US
+CAL|Campbeltown||GB
+CAN|Guangzhou (Huadu)|Guangzhou Baiyun|CN|1
+CAP|Cap Haitien||HT|1
+CAT|Cascais||PT
+CAU|Caruaru||BR
+CAW|Campos dos Goytacazes|Bartolomeu Lisandro|BR
+CAY|Matoury|Cayenne – Félix Eboué|GF|1
+CAZ|Cobar Airport|Cobar|AU
+CBB|Cochabamba|Jorge Wilsterman|BO|1
+CBH|Béchar|Béchar Boudghene Ben Ali Lotfi|DZ
+CBO|Datu Odin Sinsuat|Cotabato (Awang)|PH
+CBQ|Calabar|Margaret Ekpo|NG
+CBR|Canberra||AU
+CBT|Catumbela||AO
+CCC|Cayo Coco|Jardines Del Rey|CU
+CCE|New Cairo|Capital|EG
+CCF|Carcassonne|Carcassonne Salvaza|FR
+CCJ|Calicut||IN|1
+CCK|West Island|Cocos (Keeling) Islands|CC|1
+CCP|Concepcion|Carriel Sur|CL|1
+CCR|Concord|Buchanan Field|US
+CCS|Caracas|Maiquetía Simón Bolívar|VE|2|Maiquetía
+CCU|Kolkata|Netaji Subhash Chandra Bose|IN|1
+CCZ|Chub Cay||BS
+CDB|Cold Bay||US
+CDC|Cedar City||US
+CDE|Chengde|Chengde Puning|CN
+CDG|Paris|Charles de Gaulle|FR|2|Paris (Roissy-en-France, Val-d'Oise)
+CDP|Kadapa||IN
+CDR|Chadron||US
+CDT|Castellón de la Plana|Castellón-Costa Azahar|ES
+CDV|Cordova|Merle K (Mudhole) Smith|US
+CEB|Cebu City/Lapu-Lapu City|Mactan Cebu|PH|1
+CEC|Crescent City|Jack Mc Namara Field|US
+CED|Ceduna Airport|Ceduna|AU
+CEE|Cherepovets||RU
+CEI|Chiang Rai|Mae Fah Luang - Chiang Rai|TH|1
+CEK|Chelyabinsk|Kurchatov Chelyabinsk|RU|1
+CEL|Canela||BR
+CEN|Ciudad Obregón||MX
+CEZ|Cortez||US
+CFB|Cabo Frio||BR
+CFE|Clermont-Ferrand|Clermont-Ferrand Auvergne|FR|1
+CFG|Cienfuegos|Jaime Gonzalez|CU
+CFK|Chlef|Chlef Aboubakr Belkaid|DZ|1
+CFN|Donegal||IE
+CFR|Caen|Caen Carpiquet|FR
+CFS|Coffs Harbour||AU
+CFU|Kerkyra (Corfu)|Corfu Ioannis Kapodistrias|GR|1
+CGB|Cuiabá|Várzea Grande–Marechal Rondon|BR|1
+CGD|Changde (Dingcheng)|Changde Taohuayuan|CN
+CGH|São Paulo|Congonhas|BR|1
+CGI|Cape Girardeau||US
+CGK|Jakarta|Soekarno-Hatta|ID|1
+CGM|Mambajao|Camiguin|PH
+CGN|Colônia|Cologne Bonn|DE|2|Köln (Cologne)
+CGO|Zhengzhou|Zhengzhou Xinzheng|CN|1
+CGP|Chattogram (Chittagong)|Shah Amanat|BD|1
+CGQ|Changchun|Changchun Longjia|CN|1
+CGR|Campo Grande||BR
+CGY|Laguindingan||PH|1
+CHA|Chattanooga|Chattanooga Metropolitan|US
+CHC|Christchurch||NZ|1
+CHG|Shuangta, Chaoyang|Chaoyang|CN
+CHH|Chachapoyas||PE
+CHM|Chimbote|FAP Lieutenant Jaime Andres de Montreuil Morales|PE
+CHO|Charlottesville|Charlottesville Albemarle|US
+CHQ|Souda|Chania|GR|1
+CHS|Charleston||US|1
+CHT|Te One|Inia William Tuuta Memorial|NZ
+CHX|Changuinola|Changuinola Captain Manuel Niño|PA
+CIA|Roma|Ciampino|IT|2|Rome
+CID|Cedar Rapids|The Eastern Iowa|US
+CIF|Chifeng|Chifeng Yulong|CN
+CIJ|Cobija|Capitán Aníbal Arab|BO
+CIT|Shymkent||KZ|1
+CIU|Kincheloe|Chippewa County|US
+CIW|Canouan||VC
+CIX|Chiclayo|Capitán FAP José A. Quiñones González|PE|1
+CIY|Comiso||IT
+CJA|Cajamarca|Mayor General FAP Armando Revoredo Iglesias|PE
+CJB|Coimbatore||IN|1
+CJC|Calama|El Loa|CL
+CJJ|Cheongju||KR|1
+CJL|Chitral||PK
+CJM|Chumphon||TH
+CJS|Ciudad Juárez|Abraham González|MX|1
+CJU|Jeju City|Jeju|KR|1
+CJZ|Cajazeiras|Pedro Vieira Moreira|BR
+CKB|Bridgeport|North Central West Virginia|US
+CKG|Chongqing|Chongqing Jiangbei|CN|1
+CKH|Chokurdah|Chokurdakh|RU
+CKS|Parauapebas|Carajás|BR
+CKY|Conakry|Ahmed Sékou Touré|GN|1
+CKZ|Çanakkale||TR
+CLD|Carlsbad|McClellan-Palomar|US
+CLE|Cleveland|Cleveland Hopkins|US|1
+CLJ|Cluj-Napoca|Avram Iancu Cluj|RO|1
+CLL|College Station|Easterwood Field|US
+CLO|Cali|Alfonso Bonilla Aragon|CO|1
+CLQ|Colima|Licenciado Miguel de la Madrid|MX
+CLT|Charlotte|Charlotte Douglas|US|1
+CLV|Caldas Novas|Nelson Ribeiro Guimarães|BR
+CLY|Calvi|Calvi Sainte Catherine|FR
+CMA|Cunnamulla Airport|Cunnamulla|AU
+CMB|Colombo|Bandaranaike International Colombo|LK|1
+CME|Ciudad del Carmen||MX
+CMF|Chambéry|Chambéry Aix les Bains|FR
+CMG|Corumbá||BR
+CMH|Columbus|John Glenn Columbus|US|1
+CMI|Savoy|University of Illinois Willard|US
+CMN|Casablanca|Mohammed V|MA|2
+CMU|Kundiawa|Chimbu|PG
+CMW|Camaguey|Ignacio Agramonte|CU|1
+CMX|Hancock|Houghton County Memorial|US
+CNB|Coonamble Airport|Coonamble|AU
+CND|Constanța|Mihail Kogălniceanu|RO|1
+CNF|Belo Horizonte|Confins|BR|2
+CNJ|Cloncurry||AU
+CNM|Carlsbad|Cavern City Air Terminal|US
+CNN|Kannur||IN|1
+CNP|Neerlerit Inaat||GL
+CNQ|Corrientes||AR
+CNS|Cairns||AU|1
+CNX|Chiang Mai||TH|1
+CNY|Moab|Canyonlands|US
+COD|Cody|Yellowstone|US
+COK|Kochi|Cochin|IN|1
+COO|Cotonou|Cotonou Cadjehoun|BJ|1
+COQ|Choibalsan Airport|Choibalsan|MN
+COR|Córdoba|Ingeniero Aeronáutico Ambrosio L.V. Taravella|AR|2|Cordoba
+COS|Colorado Springs||US|1
+COU|Columbia||US
+COV|Tarsus|Çukurova|TR|1
+CPC|Chapelco/San Martin de los Andes|Aviador C. Campos|AR
+CPD|Coober Pedy||AU
+CPE|Campeche|Ingeniero Alberto Acuña Ongay|MX
+CPH|Copenhague|Copenhagen Kastrup|DK|2|Copenhagen
+CPO|Copiapo|Desierto de Atacama|CL
+CPR|Casper|Casper-Natrona County|US
+CPT|Cidade do Cabo|Cape Town|ZA|2|Cape Town
+CPV|Campina Grande|Presidente João Suassuna|BR
+CPX|Culebra|Benjamin Rivera Noriega|PR
+CQW|Wulong|Chongqing Xiannüshan|CN
+CRA|Craiova||RO|1
+CRD|Comodoro Rivadavia|General Enrique Mosconi|AR|1
+CRI|Colonel Hill||BS
+CRK|Mabalacat|Clark|PH|1
+CRL|Bruxelas|Brussels South Charleroi|BE|2|Charleroi
+CRM|Catarman|Catarman National|PH
+CRP|Corpus Christi||US
+CRV|Isola di Capo Rizzuto (KR)|Crotone Sant'Anna Pythagoras|IT
+CRW|Charleston|Yeager|US
+CRZ|Türkmenabat||TM|1
+CSG|Columbus||US
+CSK|Cap Skirring||SN
+CSW|Cabo San Lucas||MX
+CSX|Changsha (Changsha)|Changsha Huanghua|CN|1
+CSY|Cheboksary||RU
+CTA|Catania|Catania-Fontanarossa|IT|1
+CTC|Catamarca|Coronel Felipe Varela|AR
+CTD|Chitré|Alonso Valderrama|PA
+CTG|Cartagena|Rafael Nuñez|CO|2
+CTL|Charleville||AU
+CTM|Chetumal||MX
+CTN|Cooktown Airport|Cooktown|AU
+CTS|Sapporo|New Chitose|JP|1
+CTU|Chengdu (Shuangliu)|Chengdu Shuangliu|CN|1
+CUC|Cúcuta|Camilo Daza|CO
+CUE|Cuenca|Mariscal Lamar|EC
+CUF|Levaldigi (CN)|Cuneo|IT
+CUK|Caye Caulker||BZ
+CUL|Culiacán|Bachigualato Federal|MX|1
+CUM|Cumaná|Antonio José de Sucre|VE
+CUN|Cancún||MX|2
+CUP|Carúpano|General Francisco Bermúdez|VE
+CUQ|Coen||AU
+CUR|Curaçao|Hato|CW|2|Willemstad
+CUU|Chihuahua|General Roberto Fierro Villalobos|MX|1
+CUZ|Cusco|Alejandro Velasco Astete|PE|2
+CVG|Cincinnati / Covington|Cincinnati Northern Kentucky|US|1
+CVM|Ciudad Victoria|General Pedro Jose Mendez|MX
+CVN|Clovis||US
+CVQ|Carnarvon||AU
+CWA|Mosinee|Central Wisconsin|US
+CWB|Curitiba|Curitiba-Afonso Pena|BR|1
+CWJ|Lincang (Cangyuan)|Cangyuan Washan|CN
+CWL|Cardiff||GB|1
+CXB|Cox's Bazar||BD
+CXI|Kiritimati|Cassidy|KI|1
+CXJ|Caxias do Sul|Hugo Cantergiani|BR
+CXP|Cilacap|Tunggul Wulung|ID
+CXR|Nha Trang/nha Trang aiurportCam Ranh|Cam Ranh|VN|1
+CYA|Les Cayes|Antoine-Simon|HT
+CYB|West End|Charles Kirkconnell|KY
+CYC|Caye Chapel||BZ
+CYI|Shuishang|Chiayi|TW
+CYO|Cayo Largo del Sur|Vilo Acuña|CU
+CYP|Calbayog City|Calbayog|PH
+CYS|Cheyenne|Cheyenne Regional Jerry Olson Field|US
+CYX|Cherskiy||RU
+CYZ|Cauayan City|Cauayan|PH
+CZE|Coro|José Leonardo Chirinos|VE
+CZH|Corozal||BZ
+CZL|Constantine|Mohamed Boudiaf|DZ|1
+CZM|Cozumel||MX|1
+CZS|Cruzeiro do Sul||BR|2|Cruzeiro Do Sul
+CZU|Corozal|Las Brujas|CO
+CZX|Changzhou|Changzhou Benniu|CN
+DAB|Daytona Beach||US
+DAC|Dhaka|Hazrat Shahjalal|BD|1
+DAD|Da Nang||VN|1
+DAL|Dallas|Dallas Love Field|US|1
+DAM|Damascus||SY|1
+DAR|Dar es Salaam|Julius Nyerere|TZ|1
+DAT|Datong|Datong Yungang|CN|1
+DAU|Daru||PG
+DAV|David|Enrique Malek|PA
+DAY|Dayton|James M. Cox Dayton|US
+DBB|El Alamein||EG|1
+DBC|Baicheng|Baicheng Chang'an|CN
+DBO|Dubbo|Dubbo City|AU
+DBQ|Dubuque||US
+DBR|Darbhanga||IN
+DBV|Dubrovnik|Dubrovnik Ruđer Bošković|HR|1
+DCA|Washington|Reagan|US|2
+DCF|Canefield||DM
+DCM|Castres|Castres Mazamet|FR
+DCY|Garzê (Daocheng)|Daocheng Yading|CN
+DDC|Dodge City||US
+DDG|Dandong (Zhenxing)|Dandong Langtou|CN
+DDR|Xigazê (Dingri)|Shigatse Tingri|CN
+DEA|Dera Ghazi Khan||PK
+DEB|Debrecen||HU|1
+DEC|Decatur||US
+DED|Dehradun (Jauligrant)|Dehradun Jolly Grant|IN
+DEF|Dezful||IR
+DEL|Nova Délhi|Indira Gandhi|IN|2|New Delhi
+DEN|Denver||US|1
+DFW|Dallas-Fort Worth|Dallas Fort Worth|US|1
+DGA|Dangriga||BZ
+DGO|Durango|General Guadalupe Victoria|MX
+DGT|Dumaguete City|Sibulan|PH
+DHM|Kangra||IN
+DHN|Dothan||US
+DHX|Kediri|Dhoho|ID
+DIB|Dibrugarh||IN
+DIE|Antisiranana|Arrachart|MG
+DIG|Diqing (Shangri-La)|Diqing Shangri-La|CN
+DIK|Dickinson|Dickinson Theodore Roosevelt|US
+DIL|Dili|Presidente Nicolau Lobato|TL|1
+DIN|Dien Bien Phu||VN
+DIR|Dire Dawa|Aba Tenna Dejazmach Yilma|ET|1
+DIY|Diyarbakır||TR
+DJE|Mellita|Djerba Zarzis|TN|1
+DJG|Djanet|Tiska Djanet|DZ|1
+DJJ|Sentani|Dortheys Hiyo Eluay|ID|1
+DJT|West Palm Beach|President Donald J. Trump|US|1
+DKA|Katsina|Umaru Musa Yar'adua|NG
+DLA|Douala||CM|1
+DLC|Dalian (Ganjingzi)|Dalian Zhoushuizi|CN|1
+DLE|Dole|Dole Tavaux|FR
+DLG|Dillingham||US
+DLH|Duluth||US
+DLI|Da Lat|Lien Khuong|VN
+DLM|Dalaman||TR|1
+DLU|Dali (Xiaguan)|Dali Fengyi|CN
+DLZ|Dalanzadgad||MN
+DMB|Taraz||KZ|1
+DME|Moscow|Domodedovo|RU|1
+DMK|Bangkok|Don Mueang|TH|2
+DMM|Ad Dammam|King Fahd|SA|1
+DMU|Dimapur||IN
+DND|Dundee||GB
+DNH|Dunhuang|Dunhuang Mogao|CN|1
+DNZ|Denizli|Çardak|TR
+DOD|Dodoma||TZ
+DOG|Dongola||SD
+DOH|Doha|Hamad|QA|2
+DOL|Deauville|Deauville Normandie|FR
+DOM|Marigot|Douglas-Charles|DM
+DOU|Dourados||BR
+DOV|Dover|Dover Civil Air Terminal/Dover Air Force Base|US
+DOY|Dongying (Kenli)|Dongying Shengli|CN
+DPL|Dipolog||PH
+DPO|Devonport||AU
+DPS|Kuta, Badung|Denpasar I Gusti Ngurah Rai|ID|1
+DQM|Duqm||OM|1
+DRG|Deering||US
+DRO|Durango|Durango La Plata County|US
+DRP|Legazpi|Bicol|PH|1
+DRS|Dresden||DE|1
+DRW|Darwin||AU|1
+DSI|Destin|Destin Executive|US
+DSM|Des Moines||US|1
+DSN|Ordos|Ordos Ejin Horo|CN|1
+DSO|Sŏndŏng-ni|Sondok|KP
+DSS|Dakar|Blaise Diagne|SN|1
+DSY|Ta Noun|Dara Sakor|KH|1
+DTM|Dortmund||DE|1
+DTU|Heihe|Wudalianchi Dedu|CN
+DTW|Detroit|Detroit Metropolitan Wayne County|US|1
+DUB|Dublin||IE|2
+DUD|Dunedin||NZ
+DUE|Chitato|Dundo|AO
+DUJ|Dubois|DuBois|US
+DUM|Dumai|Pinang Kampai|ID
+DUR|Durban|King Shaka|ZA|1
+DUS|Düsseldorf||DE|1
+DUT|Unalaska|Tom Madsen (Dutch Harbor)|US
+DVL|Devils Lake||US
+DVO|Davao|Francisco Bangoy|PH|1
+DWC|Dubai(Jebel Ali)|Al Maktoum|AE|1
+DWD|Dawadmi||SA
+DXB|Dubai||AE|2
+DXN|Gautam Buddha Nagar|Noida|IN|1
+DYG|Zhangjiajie (Yongding)|Zhangjiajie Hehua|CN|1
+DYR|Anadyr|Ugolny Yuri Ryktheu|RU
+DYU|Dushanbe||TJ|1
+DZA|Dzaoudzi|Dzaoudzi Pamandzi|YT|1
+DZH|Dazhou (Dachuan)|Dazhou Jinya|CN
+DZN|Zhezkazgan|Zhezkazgan National|KZ|1
+EAM|Najran||SA
+EAR|Kearney||US
+EAS|Hondarribia|San Sebastián|ES
+EAT|Wenatchee|Pangborn Memorial|US
+EAU|Eau Claire|Chippewa Valley|US
+EAX|Kwatta|Eduard Alexander Gummels|SR
+EBA|Campo nell'Elba (LI)|Marina di Campo|IT
+EBB|Entebbe||UG|1
+EBD|El-Obeid||SD
+EBJ|Esbjerg||DK
+EBL|Arbil|Erbil|IQ|1
+ECN|Tymbou (Kirklar)|Ercan|CY|1
+ECP|Panama City Beach|Northwest Florida Beaches|US
+EDI|Edimburgo|Edinburgh|GB|2|Ingliston, Edinburgh
+EDL|Eldoret||KE|1
+EDO|Edremit|Balıkesir Koca Seyit|TR|1
+EFL|Kefallinia Island|Kefalonia|GR|1
+EGC|Bergerac|Bergerac Dordogne-Périgord|FR
+EGE|Eagle|Eagle County|US
+EGS|Egilsstaðir||IS
+EGX|Egegik||US
+EHU|Ezhou|Ezhou Huahu|CN|1
+EIE|Yeniseysk||RU
+EIN|Eindhoven||NL|1
+EIS|Beef Island|Terrance B. Lettsome|VG|1
+EJA|Barrancabermeja|Yariguíes|CO
+EJH|Al Wajh||SA
+EKO|Elko||US
+ELC|Elcho Island||AU
+ELD|El Dorado|South Arkansas|US
+ELF|El Fasher||SD
+ELG|El Menia|El Golea|DZ
+ELH|North Eleuthera||BS
+ELM|Elmira/Corning|Elmira Corning|US
+ELP|El Paso||US|1
+ELQ|Qassim|Prince Naif bin Abdulaziz|SA|1
+ELS|East London|King Phalo|ZA|1
+ELU|Guemar||DZ
+EMA|Nottingham, Leicestershire|East Midlands|GB|1
+EMD|Emerald||AU
+EMK|Emmonak||US
+ENA|Kenai||US
+ENF|Enontekio||FI
+ENH|Enshi (Enshi)|Enshi Xujiaping|CN
+ENO|Encarnación|Teniente Ramon A. Ayub Gonzalez|PY|1
+ENU|Enegu|Akanu Ibiam|NG|1
+ENY|Yan'an (Baota)|Yan'an Nanniwan|CN
+EOH|Medellín|Enrique Olaya Herrera|CO
+EOI|Eday||GB
+EPR|Esperance||AU
+EPU|Pärnu||EE
+EQS|Esquel|Esquel Brigadier Antonio Parodi|AR
+ERC|Erzincan||TR
+ERF|Erfurt|Erfurt-Weimar|DE|1
+ERH|Errachidia|Moulay Ali Cherif|MA
+ERI|Erie|Erie International Tom Ridge Field|US
+ERL|Erenhot|Erenhot Saiwusu|CN
+ERS|Windhoek|Eros|NA
+ERZ|Erzurum||TR
+ESB|Ankara|Esenboğa|TR|1
+ESC|Escanaba|Delta County|US
+ESD|Eastsound|Orcas Island|US
+ESL|Elista||RU
+ESM|Tachina|Carlos Concha Torres|EC|1
+ESR|El Salvador|Ricardo García Posada|CL
+ESU|Essaouira|Essaouira-Mogador|MA
+ETM|Eilat|Ramon|IL|1
+ETR|Santa Rosa|Santa Rosa - Artillery Colonel Victor Larrea|EC
+ETZ|Goin|Metz-Nancy-Lorraine|FR
+EUG|Eugene||US
+EUN|El Aaiún|Laayoune Hassan I|EH|1
+EUX|Oranjestad|F. D. Roosevelt|BQ
+EVE|Evenes|Harstad/Narvik|NO|1
+EVN|Yerevan|Zvartnots|AM|1
+EVV|Evansville||US
+EWB|New Bedford||US
+EWN|New Bern|Coastal Carolina|US
+EWR|Nova York|Newark|US|2|Newark
+EXT|Exeter, Devon|Exeter|GB
+EYK|Beloyarskiy Airport|Beloyarskiy|RU
+EYP|Yopal|El Alcaravan - Yopal|CO
+EYW|Key West||US
+EZE|Buenos Aires|Ezeiza|AR|2|Buenos Aires (Ezeiza)
+EZS|Elazığ||TR
+FAE|Vágar||FO|1
+FAI|Fairbanks||US
+FAO|Faro|Faro - Gago Coutinho|PT|1
+FAR|Fargo|Hector|US
+FAT|Fresno|Fresno Yosemite|US|1
+FAV|Fakarava Airport|Fakarava|PF
+FAY|Fayetteville||US
+FBE|Francisco Beltrão|Paulo Abdala|BR
+FBM|Lubumbashi||CD|1
+FCA|Kalispell|Glacier Park|US
+FCN|Wurster Nordseeküste|Sea-|DE
+FCO|Roma|Fiumicino|IT|2|Rome
+FDF|Fort-de-France|Martinique Aimé Césaire|MQ|1
+FDH|Friedrichshafen|Bodensee|DE|1
+FDU|Bandundu||CD
+FEG|Fergana||UZ
+FEN|Fernando de Noronha||BR|2
+FEZ|Saïss|Fes Saïss|MA|1
+FGU|Fangatau||PF
+FIH|Kinshasa|Ndjili|CD|1
+FIZ|Fitzroy Crossing Airport|Fitzroy Crossing|AU
+FJR|Fujairah||AE|1
+FKB|Rheinmünster|Karlsruhe Baden-Baden|DE|1
+FKI|Kisangani|Bangoka|CD|1
+FKQ|Fakfak||ID
+FKS|Sukagawa|Fukushima|JP
+FLA|Florencia|Gustavo Artunduaga Paredes|CO
+FLG|Flagstaff|Flagstaff Pulliam|US
+FLL|Fort Lauderdale|Fort Lauderdale Hollywood|US|2
+FLN|Florianópolis|Hercílio Luz|BR|1
+FLO|Florence||US
+FLR|Florença|Florence|IT|2|Firenze (FI)
+FLW|Santa Cruz das Flores|Flores|PT
+FLZ|Sibolga (Pinangsori)|Dr. Ferdinand Lumban Tobing|ID
+FMA|Formosa|Formosa National|AR
+FMI|Kalemie||CD
+FMM|Memmingen|Memmingen Allgau|DE|1
+FMO|Greven|Münster Osnabrück|DE|1
+FNA|Freetown (Lungi-Town)|Lungi|SL|1
+FNC|Funchal|Cristiano Ronaldo|PT|2
+FNI|Nîmes/Garons|Nîmes-Arles-Camargue|FR
+FNJ|Pyongyang|Pyongyang Sunan|KP|1
+FNT|Flint|Bishop|US
+FOC|Fuzhou (Changle)|Fuzhou Changle|CN|1
+FOD|Fort Dodge||US
+FOG|Foggia (FG)|Foggia Gino Lisa|IT
+FON|La Fortuna|La Fortuna Arenal|CR
+FOR|Fortaleza|Pinto Martins|BR|1
+FPO|Freeport|Grand Bahama|BS|1
+FRA|Frankfurt|Frankfurt Main|DE|2|Frankfurt am Main
+FRD|Friday Harbor||US
+FRL|Forlì (FC)|Forlì-Luigi Ridolfi|IT
+FRO|Florø||NO
+FRS|San Benito|Mundo Maya|GT
+FRW|Francistown|Phillip Gaonwe Matante|BW|1
+FSC|Figari|Figari Sud-Corse|FR|1
+FSD|Sioux Falls||US
+FSM|Fort Smith||US
+FSP|Saint-Pierre|Saint-Pierre Pointe-Blanche|PM
+FSZ|Makinohara / Shimada|Mount Fuji Shizuoka|JP|1
+FTE|El Calafate|El Calafate - Commander Armando Tola|AR|2
+FTU|Tôlanaro||MG
+FTW|Fort Worth|Fort Worth Meacham|US
+FUE|El Matorral|Fuerteventura|ES|1
+FUG|Yingzhou, Fuyang|Fuyang Xiguan|CN
+FUJ|Goto|Fukue|JP
+FUK|Fukuoka||JP|1
+FUN|Funafuti||TV
+FUO|Foshan (Nanhai)|Foshan Shadi|CN
+FWA|Fort Wayne||US
+FYJ|Fuyuan|Fuyuan Dongji|CN
+FYN|Fuyun|Fuyun Koktokay|CN
+FYU|Fort Yukon||US
+GAJ|Higashine|Yamagata|JP
+GAL|Galena|Edward G. Pitka Sr|US
+GAM|Gambell||US
+GAN|Gan||MV|1
+GAQ|Gao||ML
+GAU|Guwahati|Lokpriya Gopinath Bordoloi|IN|1
+GAY|Gaya||IN
+GBB|Gabala||AZ
+GBE|Gaborone|Sir Seretse Khama|BW|1
+GBJ|Grand-Bourg|Marie-Galante|GP
+GCC|Gillette|Northeast Wyoming|US
+GCH|Gachsaran||IR
+GCI|Saint Peter Port|Guernsey|GG
+GCK|Garden City||US
+GCM|George Town|Owen Roberts|KY|1
+GCN|Grand Canyon - Tusayan|Grand Canyon National Park|US
+GDB|Gondia||IN
+GDE|Gode||ET
+GDL|Guadalajara||MX|1
+GDN|Gdańsk|Gdańsk Lech Wałęsa|PL|1
+GDQ|Azezo|Gondar|ET
+GDT|Cockburn Town|JAGS McCartney|TC
+GDV|Glendive|Dawson Community|US
+GDX|Magadan|Sokol|RU
+GDZ|Gelendzhik||RU
+GEA|Nouméa|Nouméa Magenta|NC
+GEG|Spokane||US|1
+GEL|Santo Ângelo||BR
+GEM|Mengomeyén|President Obiang Nguema|GQ
+GEO|Georgetown|Cheddi Jagan|GY|1
+GER|Nueva Gerona|Rafael Cabrera|CU
+GES|General Santos||PH|1
+GET|Moonyoonooka|Geraldton|AU
+GEV|Gällivare||SE
+GFF|Griffith||AU
+GFK|Grand Forks||US
+GGF|Almeirim||BR
+GGG|Longview|East Texas|US
+GGJ|Guaíra||BR
+GGT|Moss Town|Exuma|BS
+GGW|Glasgow|Glasgow Valley County|US
+GHA|El Atteuf|Noumérat - Moufdi Zakaria|DZ
+GHB|Governor's Harbour||BS
+GHV|Brașov (Ghimbav)|Brașov-Ghimbav|RO|1
+GIB|Gibraltar||GI|1
+GID|Gitega||BI
+GIG|Rio de Janeiro|Galeão|BR|2|Rio De Janeiro
+GIL|Gilgit||PK
+GIS|Gisborne||NZ
+GIZ|Jizan||SA
+GJA|Guanaja|La Laguna|HN
+GJL|Tahir|Jijel Ferhat Abbas|DZ|1
+GJT|Grand Junction||US
+GKA|Goronka|Goroka|PG
+GKN|Gulkana||US
+GLA|Glasgow||GB|1
+GLF|Golfito||CR
+GLH|Greenville|Mid Delta|US
+GLT|Gladstone||AU
+GMA|Gemena||CD
+GMB|Gambela||ET
+GME|Gomel||BY
+GMO|Gombe|Gombe Lawanti|NG
+GMP|Seul|Seoul Gimpo|KR|2|Seoul
+GMQ|Golog (Maqên)|Golog Maqên|CN
+GMR|Totegegie Airport|Totegegie|PF
+GNB|Grenoble|Grenoble Alpes Isère|FR
+GND|Saint George's|Maurice Bishop|GD|1
+GNJ|Ganja||AZ|1
+GNS|Gunungsitoli|Binaka|ID
+GNV|Gainesville||US
+GNY|Şanlıurfa|Şanlıurfa GAP|TR|1
+GOA|Genova (GE)|Genoa Cristoforo Colombo|IT|1
+GOH|Nuuk||GL|1
+GOI|Vasco da Gama|Goa Dabolim|IN|1
+GOJ|Nizhny Novgorod|Nizhny Novgorod / Strigino|RU|1
+GOM|Goma||CD|1
+GOP|Gorakhpur||IN
+GOQ|Golmud||CN
+GOT|Göteborg|Göteborg Landvetter|SE|1
+GOU|Garoua||CM|1
+GOV|Nhulunbuy|Gove|AU
+GOX|Mopa|Manohar|IN|1
+GPA|Patras|Patras Araxos Agamemnon|GR
+GPI|Guapi||CO
+GPS|Isla Baltra|Seymour Galapagos Ecological|EC
+GPT|Gulfport|Gulfport Biloxi|US
+GRB|Green Bay|Austin Straubel|US
+GRI|Grand Island|Central Nebraska|US
+GRJ|George||ZA|1
+GRK|Fort Cavazos|Killeen|US
+GRO|Girona|Girona-Costa Brava|ES|1
+GRQ|Groningen||NL|1
+GRR|Grand Rapids|Gerald R. Ford|US|1
+GRU|São Paulo|Guarulhos|BR|1
+GRV|Grozny|Akhmat Kadyrov Grozny|RU|1
+GRW|Santa Cruz da Graciosa|Graciosa|PT
+GRX|Granada|F.G.L.|ES
+GRY|Grímsey/Sandvík|Grímsey|IS
+GRZ|Feldkirchen bei Graz|Graz|AT|1
+GSM|Qeshm(Dayrestan)|Qeshm|IR|1
+GSO|Greensboro|Piedmont Triad|US|1
+GSP|Greenville/Greer/Spartanburg|Greenville-Spartanburg|US
+GST|Gustavus||US
+GSV|Saratov|Gagarin|RU|1
+GTE|Groote Eylandt||AU
+GTF|Great Falls||US
+GTR|Columbus/W Point/Starkville|Golden Triangle|US
+GUA|Guatemala City|La Aurora|GT|1
+GUC|Gunnison|Gunnison Crested Butte|US
+GUM|Hagåtña|Antonio B. Won Pat|GU|1
+GUP|Gallup||US
+GUR|Gurney||PG
+GUW|Atyrau||KZ|1
+GUZ|Guarapari||BR
+GVA|Genebra|Geneva|CH|2|Geneva
+GVR|Governador Valadares|Coronel Altino Machado|BR
+GWD|Gurandani|New Gwadar|PK|1
+GWL|Gwalior||IN
+GWT|Sylt|Westerland Sylt|DE
+GXF|Seiyun|Seiyun Hadhramaut|YE|1
+GXG|Negage||AO
+GXH|Gannan (Xiahe)|Gannan Xiahe|CN
+GYA|Guayaramerín||BO
+GYD|Baku|Heydar Aliyev|AZ|1
+GYE|Guayaquil|José Joaquín de Olmedo|EC|1
+GYM|Guaymas|General José María Yáñez|MX
+GYN|Goiânia|Santa Genoveva|BR|1
+GYS|Guangyuan (Lizhou)|Guangyuan Panlong|CN
+GYU|Guyuan (Yuanzhou)|Guyuan Liupanshan|CN
+GYY|Gary|Gary/Chicago|US
+GZP|Gazipaşa|Gazipaşa-Alanya|TR
+GZT|Gaziantep|Gaziantep Oğuzeli|TR|1
+HAC|Hachijojima||JP
+HAD|Halmstad||SE
+HAH|Moroni|Prince Said Ibrahim|KM
+HAJ|Hannover||DE|1
+HAK|Haikou (Meilan)|Haikou Meilan|CN|1
+HAM|Hamburgo|Hamburg Helmut Schmidt|DE|2|Hamburg
+HAN|Hanoi (Soc Son)|Noi Bai|VN|1
+HAQ|Haa Dhaalu Atoll|Hanimaadhoo|MV|1
+HAS|Hail||SA|1
+HAU|Karmøy|Haugesund|NO
+HAV|Havana|José Martí|CU|2
+HBA|Hobart (Cambridge)|Hobart|AU|1
+HBE|Alexandria||EG|1
+HBX|Hubballi||IN
+HCJ|Hechi (Jinchengjiang)|Hechi Jinchengjiang|CN
+HCR|Holy Cross||US
+HCZ|Chenzhou|Chenzhou Beihu|CN
+HDF|Zirchow|Heringsdorf|DE
+HDG|Handan||CN
+HDM|Hamadan||IR
+HDN|Hayden|Yampa Valley|US
+HDS|Hoedspruit|Eastgate|ZA
+HDY|Hat Yai||TH|1
+HEA|Guzara|Herat - Khwaja Abdullah Ansari|AF|1
+HEH|Heho||MM
+HEK|Heihe|Heihe Aihui|CN
+HEL|Helsinque|Helsinki Vantaa|FI|2|Helsinki (Vantaa)
+HER|Heraklion|Heraklion International Nikos Kazantzakis|GR|1
+HET|Hohhot|Hohhot Shengle|CN|1
+HFA|Haifa|Uri Michaeli Haifa|IL
+HFE|Hefei|Hefei Xinqiao|CN|1
+HFN|Höfn|Hornafjörður|IS
+HFT|Hammerfest||NO
+HGA|Hargeisa|Egal|SO|1
+HGH|Hangzhou|Hangzhou Xiaoshan|CN|1
+HGI|Hollongi|Itanagar Donyi Polo Hollongi|IN
+HGN|Mae Hong Son||TH
+HGO|Korhogo||CI
+HGR|Hagerstown|Hagerstown Regional Richard A Henson Field|US
+HGU|Mount Hagen|Mount Hagen Kagamuga|PG
+HHH|Hilton Head Island|Hilton Head|US
+HHN|Frankfurt am Main (Lautzenhausen)|Frankfurt-Hahn|DE|1
+HHQ|Hua Hin||TH
+HHR|Hawthorne|Jack Northrop Field Hawthorne|US
+HIA|Huai'an|Huai'an Lianshui|CN|1
+HIB|Hibbing|Range|US
+HID|Horn|Horn Island|AU
+HII|Lake Havasu City||US
+HIJ|Hiroshima||JP|1
+HIN|Sacheon||KR
+HIR|Honiara||SB|1
+HJJ|Huaihua|Huaihua Zhijiang|CN
+HJR|Khajuraho||IN
+HKD|Hakodate||JP|1
+HKG|Hong Kong||HK|2
+HKK|Hokitika Airfield|Hokitika|NZ
+HKN|Kimbe|Hoskins|PG
+HKT|Phuket||TH|1
+HLA|Johannesburg|Lanseria|ZA|1
+HLD|Hailar|Hulunbuir Hailar|CN|1
+HLE|Jamestown|Saint Helena|SH
+HLN|Helena||US
+HLP|Jakarta|Halim Perdanakusuma|ID|1
+HLZ|Hamilton||NZ
+HMA|Khanty-Mansiysk|Khanty Mansiysk|RU
+HMB|Suhaj||EG|1
+HME|Hassi Messaoud|Hassi Messaoud-Oued Irara Krim Belkacem|DZ
+HMI|Hami||CN
+HMO|Hermosillo|General Ignacio L. Pesqueira|MX|1
+HNA|Hanamaki|Iwate Hanamaki|JP
+HND|Tóquio|Haneda|JP|2|Tokyo
+HNL|Honolulu|Daniel K. Inouye|US|2|Honolulu, Oahu
+HNM|Hana||US
+HNS|Haines||US
+HNY|Hengyang|Hengyang Nanyue|CN
+HOB|Hobbs|Lea County|US
+HOF|Hofuf|Al-Ahsa|SA|1
+HOG|Holguin|Frank Pais|CU|1
+HOI|Otepa|Hao|PF
+HOM|Homer||US
+HOR|Horta||PT
+HOT|Hot Springs|Memorial Field|US
+HOU|Houston|William P. Hobby|US|1
+HOV|Ørsta|Ørsta-Volda|NO
+HPA|Lifuka|Lifuka Island|TO
+HPG|Shennongjia (Hongping)|Shennongjia Hongping|CN
+HPH|Haiphong (Hai An)|Cat Bi|VN|1
+HPN|White Plains|Westchester County|US
+HQL|Tashikuergan|Tashikuergan Hongqilafu|CN
+HRB|Harbin|Harbin Taiping|CN|1
+HRE|Harare|Robert Gabriel Mugabe|ZW|1
+HRG|Hurghada||EG|1
+HRI|Mattala|Mattala Rajapaksa|LK
+HRL|Harlingen|Valley|US
+HRO|Harrison|Boone County|US
+HSA|Turkıstan|Hazrat Sultan|KZ|1
+HSC|Shaoguan|Shaoguan Danxia|CN
+HSG|Saga|Kyushu Saga|JP|1
+HSL|Huslia||US
+HSN|Zhoushan|Zhoushan Putuoshan|CN|1
+HSR|Rajkot||IN|1
+HSS|Hisar|Maharaja Agrasen|IN|1
+HSV|Huntsville||US
+HTA|Chita|Chita-Kadala|RU|1
+HTG|Khatanga||RU
+HTI|Hamilton Island||AU
+HTN|Hotan||CN
+HTS|Huntington|Tri-State|US
+HTT|Mengnai|Huatugou|CN
+HTY|Antakya|Hatay|TR
+HUH|Fare|Huahine-Fare|PF
+HUI|Huế|Phu Bai|VN|1
+HUN|Hualien City|Hualien Chiashan|TW|1
+HUO|Holingol|Holingol Huolinhe|CN
+HUU|Huánuco|Alferez Fap David Figueroa Fernandini|PE
+HUX|Huatulco|Bahías de Huatulco|MX|1
+HUY|Grimsby, Lincolnshire|Humberside|GB
+HUZ|Huizhou (Pingtan)|Huizhou Pingtan|CN
+HVB|Hervey Bay||AU
+HVD|Khovd||MN
+HVG|Honningsvåg||NO
+HVN|New Haven|Tweed New Haven|US
+HVR|Havre|Havre City County|US
+HWR|Halwara||IN|1
+HXD|Delingha|Haixi Delingha|CN
+HYA|Hyannis|Cape Cod Gateway|US
+HYD|Hyderabad|Rajiv Gandhi|IN|1
+HYN|Taizhou (Luqiao)|Taizhou Luqiao|CN
+HYS|Hays||US
+HZA|Heze (Dingtao)|Heze Mudan|CN
+HZG|Hanzhong (Chenggu)|Hanzhong Chenggu|CN
+HZH|Liping||CN
+IAA|Igarka||RU
+IAD|Washington|Dulles|US|2|Dulles
+IAG|Niagara Falls||US
+IAH|Houston|George Bush Intercontinental|US|1
+IAM|In Aménas|Zarzaitine - In Aménas|DZ
+IAN|Kiana|Bob Baker Memorial|US
+IAR|Tunoshna|Golden Ring Yaroslavl|RU|1
+IAS|Iaşi||RO|1
+IBA|Ibadan||NG
+IBE|Ibagué|Perales|CO
+IBR|Omitama|Ibaraki|JP|1
+IBZ|Ibiza (Eivissa)|Ibiza|ES|1
+ICN|Seul|Incheon|KR|2|Seoul
+ICT|Wichita|Wichita Dwight D. Eisenhower National|US
+IDA|Idaho Falls||US
+IDR|Indore|Devi Ahilya Bai Holkar|IN|1
+IEG|Nowe Kramsko|Zielona Góra-Babimost|PL
+IFJ|Ísafjörður||IS
+IFN|Isfahan|Isfahan Shahid Beheshti|IR|1
+IGA|Matthew Town|Inagua|BS
+IGD|Iğdır||TR
+IGR|Puerto Iguazu|Cataratas Del Iguazú|AR
+IGT|Sunzha|Magas|RU
+IGU|Foz do Iguaçu|Cataratas|BR|1
+IJK|Izhevsk||RU
+IKA|Tehran|Imam Khomeini|IR|1
+IKG|Karakol||KG
+IKI|Iki||JP
+IKS|Tiksi||RU
+IKT|Irkutsk||RU|1
+IKU|Tamchy|Issyk-Kul|KG|1
+ILD|Lleida|Lleida-Alguaire|ES
+ILG|Wilmington||US
+ILI|Iliamna||US
+ILM|Wilmington||US
+ILO|Cabatuan|Iloilo|PH|1
+ILP|Île des Pins||NC
+ILQ|Ilo|General Jorge Fernandez Maldon|PE
+ILR|Ilorin/Ogbomosho|General Tunde Idiagbon|NG|1
+ILS|San Salvador|Ilopango|SV
+ILY|Isle of Islay, Argyll and Bute|Islay|GB
+IMF|Imphal|Bir Tikendrajit|IN|1
+IMP|Imperatriz|Prefeito Renato Moreira|BR
+IMT|Kingsford|Ford|US
+INC|Yinchuan|Yinchuan Hedong|CN|1
+IND|Indianapolis||US|1
+INH|Inhambane||MZ
+INI|Niš|Niš Constantine the Great|RS|1
+INL|International Falls|Falls|US
+INN|Innsbruck||AT|1
+INU|Yaren|Nauru|NR
+INV|Inverness, Highland|Inverness|GB
+INZ|In Salah||DZ
+IOA|Ioannina|Ioannina King Pyrrhus National|GR
+IOM|Castletown, Rushen|Isle of Man|IM|1
+IOS|Ilhéus|Bahia - Jorge Amado|BR
+IPC|Isla De Pascua|Mataveri|CL|1
+IPH|Ipoh|Sultan Azlan Shah|MY|1
+IPI|Ipiales|San Luis|CO
+IPL|Imperial|Imperial County|US
+IPN|Ipatinga|Usiminas|BR
+IPT|Williamsport||US
+IQM|Qiemo|Qiemo Yudu|CN
+IQN|Qingyang (Xifeng)|Qingyang Xifeng|CN
+IQQ|Iquique|Diego Aracena|CL|1
+IQT|Iquitos|Coronel FAP Francisco Secada Vignetta|PE|1
+IRG|Lockhart River||AU
+IRJ|La Rioja|Capitan V A Almonacid|AR
+IRK|Kirksville||US
+IRP|Isiro|Matari|CD
+IRZ|Santa Isabel do Rio Negro|Tapuruquara|BR
+ISA|Mount Isa||AU
+ISB|Attock|Islamabad|PK|1
+ISE|Isparta|Süleyman Demirel|TR
+ISG|Ishigaki|New Ishigaki|JP
+ISK|Nashik||IN|1
+ISP|Islip|Long Island MacArthur|US
+IST|Istambul|İstanbul|TR|2|Istanbul
+ISU|Sulaymaniyah|Jalal Talabani|IQ
+ITB|Itaituba||BR
+ITH|Ithaca|Ithaca Tompkins|US
+ITM|Osaka|Osaka Itami|JP|2
+ITO|Hilo||US
+IUE|Alofi|Niue|NU
+IVC|Invercargill||NZ
+IVL|Ivalo||FI|1
+IWA|Ivanovo|Ivanovo South|RU
+IWJ|Masuda|Iwami|JP
+IWK|Iwakuni|Iwakuni Kintaikyo|JP
+IXA|Agartala|Agartala - Maharaja Bir Bikram|IN
+IXB|Siliguri|Bagdogra|IN|1
+IXC|Chandigarh|Shaheed Bhagat Singh|IN|1
+IXD|Allahabad|Prayagraj|IN
+IXE|Mangaluru||IN|1
+IXG|Belgaum|Belagavi|IN
+IXI|Lilabari|Lilabari North Lakhimpur|IN
+IXJ|Jammu||IN
+IXK|Keshod||IN
+IXL|Leh|Leh Kushok Bakula Rimpochee|IN
+IXM|Madurai||IN
+IXP|Pathankot||IN
+IXR|Ranchi|Birsa Munda|IN
+IXS|Silchar||IN
+IXU|Aurangabad||IN
+IXY|Kandla||IN
+IXZ|Port Blair|Veer Savarkar|IN|1
+IZA|Juiz de Fora|Presidente Itamar Franco|BR
+IZO|Izumo|Izumo Enmusubi|JP
+IZT|Ixtepec|General Antonio Cárdenas Rodríguez National|MX
+JAC|Jackson|Jackson Hole|US
+JAE|Jaén|Shumba|PE
+JAF|Jaffna||LK|1
+JAI|Jaipur||IN|1
+JAN|Jackson|Jackson-Medgar Wiley Evers|US
+JAU|Jauja|Francisco Carle|PE
+JAV|Ilulissat||GL|1
+JAX|Jacksonville||US|1
+JBQ|La Isabela||DO
+JBR|Jonesboro||US
+JCL|České Budějovice|České Budějovice South Bohemian|CZ|1
+JDF|Juiz de Fora|Francisco de Assis|BR
+JDH|Jodhpur||IN
+JDO|Juazeiro do Norte|Orlando Bezerra de Menezes|BR
+JDZ|Jingdezhen|Jingdezhen Luojia|CN
+JED|Jeddah|King Abdulaziz|SA|1
+JEE|Carrefour Sanon|Jérémie|HT
+JEG|Aasiaat||GL
+JER|St. Peter|Jersey|JE
+JFK|Nova York|JFK|US|2|New York
+JGA|Jamnagar||IN
+JGD|Jiagedaqi|Daxing'anling Elunchun|CN
+JGN|Jiayuguan||CN|1
+JGS|Ji'an|Jinggangshan|CN
+JHB|Johor Bahru|Senai|MY|1
+JHG|Jinghong (Gasa)|Xishuangbanna Gasa|CN|1
+JHM|Lahaina|Kapalua|US
+JHS|Sisimiut||GL
+JIB|Djibouti City|Djibouti-Ambouli|DJ|1
+JIC|Jinchang|Jinchang Jinchuan|CN
+JIJ|Jijiga|Gerad Wilwal|ET|1
+JIM|Jimma||ET
+JIQ|Qianjiang|Qianjiang Wulingshan|CN
+JJD|Jericoacoara||BR|2|Cruz
+JJG|Jaguaruna|Humberto Ghizzo Bortoluzzi|BR
+JJN|Quanzhou|Quanzhou Jinjiang|CN|1
+JJU|Qaqortoq||GL
+JKG|Jönköping||SE
+JKH|Chios Island|Chios Island National|GR
+JKR|Janakpur||NP
+JLN|Joplin||US
+JLR|Jabalpur||IN
+JMJ|Pu'er (Lancang)|Lancang Jingmai|CN
+JMK|Mykonos|Mykonos Island National|GR
+JMS|Jamestown||US
+JMU|Jiamusi|Jiamusi Songjiang|CN
+JNB|Joanesburgo|O.R. Tambo|ZA|2|Johannesburg
+JNG|Jining|Jining Da'an|CN
+JNH|Xiuzhou, Hangzhou|Jiaxing Nanhu|CN
+JNU|Juneau||US
+JNZ|Jinzhou (Linghai)|Jinzhou Bay|CN
+JOE|Joensuu||FI
+JOG|Yogyakarta|Adisutjipto|ID
+JOI|Joinville|Lauro Carneiro de Loyola|BR
+JOL|Jolo||PH
+JOS|Jos|Yakubu Gowon|NG
+JPA|João Pessoa|Presidente Castro Pinto|BR|1
+JPE|Paragominas|Nagib Demachki|BR
+JPR|Ji-Paraná||BR
+JRH|Jorhat||IN
+JRO|Arusha|Kilimanjaro|TZ|1
+JSA|Jaisalmer Airport|Jaisalmer|IN
+JSH|Crete Island|Sitia|GR
+JSI|Skiathos|Skiathos Island National|GR
+JSJ|Jiansanjiang|Jiansanjiang Shidi|CN
+JSR|Jashore (Jessore)|Jessore|BD
+JST|Johnstown|John Murtha Johnstown Cambria County|US
+JTC|Bauru|Bauru/Arealva–Moussa Nakhal Tobias State|BR
+JTR|Santorini Island|Santorini|GR|1
+JUB|Juba||SS|1
+JUJ|San Salvador de Jujuy|Gobernador Horacio Guzman|AR|1
+JUL|Juliaca|Inca Manco Capac|PE|1
+JUZ|Quzhou (Kezheng)|Quzhou|CN
+JXA|Jixi|Jixi Xingkaihu|CN
+JYV|Jyväskylän Maalaiskunta|Jyväskylä|FI
+JZH|Ngawa (Songpan)|Jiuzhai Huanglong|CN
+KAB|Kariba||ZW
+KAC|Qamishli||SY
+KAD|Kaduna||NG|1
+KAI|Kaieteur Falls|Kaieteur|GY
+KAJ|Kajaani||FI
+KAN|Kano|Mallam Aminu Kano|NG|1
+KAO|Kuusamo||FI
+KAT|Awanui|Kaitaia|NZ
+KAW|Kawthoung||MM
+KBL|Kabul||AF|1
+KBR|Kota Baharu|Sultan Ismail Petra|MY
+KBV|Krabi||TH|1
+KCH|Kuching||MY|1
+KCM|Kahramanmaraş||TR
+KCT|Galle|Koggala|LK
+KCY|Krasnoyarsk|Krasnoyarsk Cheremshanka|RU
+KCZ|Nankoku|Kochi Ryoma|JP|1
+KDH|Kandahar|Ahmad Shah Baba|AF|1
+KDL|Kärdla||EE
+KDM|Huvadhu Atoll|Kaadedhdhoo|MV
+KDO|Kadhdhoo||MV
+KDU|Skardu||PK|1
+KEF|Reykjavik|Keflavik|IS|2|Reykjavík
+KEJ|Kemerovo|Alexei Leonov Kemerovo|RU|1
+KEM|Kemi / Tornio|Kemi-Tornio|FI
+KEP|Nepalgunj||NP
+KER|Kerman|Ayatollah Hashemi Rafsanjani|IR|1
+KET|Kengtung||MM
+KFS|Kastamonu||TR
+KGA|Kananga||CD
+KGC|Kingscote Airport|Kingscote|AU
+KGD|Kaliningrad|Khrabrovo|RU|1
+KGF|Karaganda|Sary-Arka|KZ|1
+KGI|Broadwood|Kalgoorlie Boulder|AU
+KGL|Kigali||RW|1
+KGP|Kogalym||RU
+KGS|Kos Island|Kos|GR|1
+KGT|Garzê (Kangding)|Kangding|CN
+KHD|Khoram Abad Airport|Khoram Abad|IR
+KHG|Kashgar|Kashgar Laining|CN|1
+KHH|Kaohsiung (Xiaogang)|Kaohsiung|TW|1
+KHI|Karachi|Jinnah|PK|1
+KHK|Khark||IR
+KHN|Nanchang|Nanchang Changbei|CN|1
+KHS|Khasab||OM
+KHT|Khost||AF
+KHV|Khabarovsk|Khabarovsk Novy|RU
+KHX|Kihihi|Savannah Airstrip|UG
+KIH|Kish Island|Kish|IR|1
+KIJ|Niigata||JP|1
+KIK|Kirkuk||IQ|1
+KIM|Kimberley||ZA|1
+KIN|Kingston|Norman Manley|JM|1
+KIR|Farranfore|Kerry|IE
+KIS|Kisumu||KE|1
+KIX|Osaka|Kansai|JP|2
+KJA|Krasnoyarsk||RU|1
+KJB|Orvakal|Kurnool|IN
+KJH|Kaili  (Huangping)|Kaili Huangping|CN
+KJI|Burqin|Burqin Kanas|CN
+KJT|Kertajati||ID
+KKC|Khon Kaen||TH
+KKE|Kerikeri||NZ
+KKJ|Kitakyushu||JP|1
+KKN|Kirkenes||NO
+KKR|Raitahiti|Kaukura|PF
+KKS|Kashan||IR
+KKW|Kikwit||CD
+KKX|Kikai||JP
+KLH|Kolhapur||IN
+KLO|Kalibo||PH|1
+KLR|Kalmar||SE
+KLU|Klagenfurt am Wörthersee|Klagenfurt|AT|1
+KLV|Karlovy Vary||CZ
+KLW|Klawock||US
+KLX|Kalamata||GR
+KMA|Kerema||PG
+KMC|King Khaled Military City||SA
+KME|Kamembe||RW
+KMG|Kunming|Kunming Changshui|CN|1
+KMI|Miyazaki||JP|1
+KMJ|Kumamoto||JP|1
+KMQ|Kanazawa|Komatsu|JP|1
+KMS|Kumasi|Prempeh I|GH|1
+KMW|Kostroma|Kostroma Sokerkino|RU
+KND|Kindu||CD
+KNG|Kaimana|Utarom|ID
+KNH|Shang-I|Kinmen|TW
+KNO|Beringin|Kualanamu|ID|1
+KNQ|Koné||NC
+KNS|King Island Airport|King Island|AU
+KNU|Kanpur||IN
+KNX|Kununurra|East Kimberley Regional (Kununurra)|AU
+KOA|Kailua-Kona|Ellison Onizuka Kona|US|1
+KOE|Kupang|El Tari|ID
+KOI|Kirkwall, Orkney Islands|Kirkwall|GB
+KOJ|Kagoshima||JP|1
+KOK|Kokkola / Kruunupyy|Kokkola-Pietarsaari|FI
+KOP|Nakhon Phanom||TH
+KOS|Preah Sihanouk|Sihanouk|KH|1
+KOV|Kokshetau||KZ|1
+KPO|Pohang||KR
+KPW|Keperveem||RU
+KQH|Ajmer (Kishangarh)|Kishangarh|IN
+KQT|Bokhtar||TJ|1
+KRF|Nyland|Kramfors-Sollefteå Höga Kusten|SE
+KRK|Cracóvia|Kraków John Paul II|PL|2|Balice
+KRL|Korla|Korla Licheng|CN
+KRN|Kiruna||SE|1
+KRO|Kurgan||RU
+KRP|Karup|Midtjyllands|DK
+KRR|Krasnodar|Krasnodar Pashkovsky|RU|1
+KRS|Kristiansand(Kjevik)|Kristiansand|NO|1
+KRT|Khartoum||SD|1
+KRW|Turkmenbaşy||TM
+KSA|Okat|Kosrae|FM|1
+KSC|Košice||SK
+KSD|Karlstad||SE
+KSF|Calden|Kassel|DE|1
+KSH|Kermanshah|Shahid Ashrafi Esfahani|IR
+KSL|Kassala||SD
+KSN|Kostanay||KZ|1
+KSQ|Karshi||UZ
+KSU|Kvernberget|Kristiansund|NO
+KSY|Kars||TR
+KSZ|Kotlas||RU
+KTA|Karratha||AU
+KTD|Kitadaitōjima|Kitadaito|JP
+KTG|Ketapang|Rahadi Osman|ID
+KTI|Phnom Penh (Boeng Khyang)|Techo|KH|1
+KTM|Kathmandu|Tribhuvan|NP|1
+KTN|Ketchikan||US
+KTP|Tinson Pen||JM
+KTT|Kittilä||FI|1
+KTW|Katowice|Katowice Wojciech Korfanty|PL|1
+KUA|Kuantan||MY
+KUF|Samara|Kurumoch|RU|1
+KUH|Kushiro||JP
+KUL|Sepang|Kuala Lumpur|MY|1
+KUM|Yakushima||JP
+KUN|Kaunas||LT|1
+KUO|Kuopio / Siilinjärvi|Kuopio|FI|1
+KUS|Kulusuk||GL
+KUT|Kopitnari|David the Builder Kutaisi|GE|1
+KUU|Bhuntar|Kullu Manali|IN
+KUV|Gunsan||KR
+KVA|Kavala|Kavala Alexander the Great|GR|1
+KVG|Kavieng||PG
+KVO|Kraljevo|Morava|RS
+KVX|Kirov|Pobedilovo|RU
+KWA|Kwajalein|Bucholz Army Air Field|MH
+KWE|Guiyang (Nanming)|Guiyang Longdongbao|CN|1
+KWI|Kuwait City|Kuwait|KW|1
+KWJ|Gwangju||KR
+KWL|Guilin (Lingui)|Guilin Liangjiang|CN|1
+KWM|Kowanyama||AU
+KWZ|Kolwezi||CD
+KXB|Kolaka|Sangia Nibandera|ID
+KXK|Komsomolsk-on-Amur||RU
+KYA|Konya||TR|1
+KYD|Orchid Island|Lanyu|TW
+KYP|Kyaukpyu||MM
+KYS|Kayes|Kayes Dag Dag|ML
+KYZ|Kyzyl||RU
+KZI|Kozani|Kozani National|GR
+KZN|Kazan||RU|1
+KZO|Kyzylorda|Korkyt Ata|KZ|1
+KZR|Altıntaş|Zafer|TR
+LAE|Lae|Nadzab Tomodachi|PG|1
+LAF|West Lafayette|Purdue University|US
+LAJ|Lages||BR
+LAL|Lakeland|Lakeland Linder|US
+LAN|Lansing|Capital Region|US
+LAO|Laoag City|Laoag|PH|1
+LAP|La Paz|Manuel Márquez de León|MX
+LAQ|Al Albraq|Al Abraq|LY|1
+LAR|Laramie||US
+LAS|Las Vegas|Harry Reid|US|1
+LAU|Lamu|Manda|KE
+LAW|Lawton|Lawton Fort Sill|US
+LAX|Los Angeles||US|1
+LBA|Leeds, West Yorkshire|Leeds Bradford|GB|1
+LBB|Lubbock|Lubbock Preston Smith|US
+LBC|Lübeck|Lübeck Blankensee|DE
+LBD|Khujand||TJ|1
+LBE|Latrobe|Arnold Palmer|US
+LBF|North Platte||US
+LBL|Liberal|Liberal Mid-America|US
+LBR|Lábrea||BR
+LBS|Labasa||FJ
+LBU|Labuan||MY
+LBV|Libreville|Libreville Leon M'ba|GA|1
+LCA|Larnaca||CY|1
+LCE|La Ceiba|Golosón|HN
+LCG|Culleredo|A Coruña|ES
+LCH|Lake Charles||US
+LCJ|Łódź|Łódź Władysław Reymont|PL|1
+LCK|Columbus|Rickenbacker|US
+LCX|Longyan (Liancheng)|Liancheng Guanzhishan|CN
+LCY|Londres|London City|GB|2|London
+LDB|Londrina|Governor José Richa|BR
+LDE|Tarbes/Lourdes/Pyrénées|Tarbes-Lourdes-Pyrénées|FR
+LDS|Yichun|Yichun Lindu|CN
+LDU|Lahad Datu||MY
+LDX|Saint-Laurent-du-Maroni||GF
+LDY|Derry, Derry and Strabane|City of Derry|GB
+LEA|Exmouth|Learmonth|AU
+LEB|Lebanon||US
+LEC|Lençóis|Coronel Horácio de Mattos|BR
+LED|St. Petersburg|Pulkovo|RU|1
+LEI|Almería||ES
+LEJ|Schkeuditz|Leipzig/Halle|DE|1
+LEN|La Virgen del Camino|León|ES
+LER|Leinster Airport|Leinster|AU
+LET|Leticia|Alfredo Vásquez Cobo|CO
+LEU|La Seu d'Urgell Pyrenees and Andorra|Pirineus - la Seu d'Urgel|ES
+LEX|Lexington|Blue Grass|US
+LFM|Lamerd||IR
+LFQ|Linfen (Yaodu)|Linfen Yaodu|CN
+LFT|Lafayette||US
+LFW|Lomé|Lomé–Tokoin|TG|1
+LGA|Nova York|LaGuardia|US|2|New York
+LGB|Long Beach||US|1
+LGG|Grâce-Hollogne|Liège|BE
+LGI|Deadman's Cay||BS
+LGK|Langkawi||MY|1
+LGW|Londres|Gatwick|GB|2|London
+LHE|Lahore|Allama Iqbal|PK|1
+LHG|Lightning Ridge Airport|Lightning Ridge|AU
+LHL|Lachin||AZ
+LHR|Londres|Heathrow|GB|2|London
+LHS|Las Heras||AR
+LHW|Lanzhou (Yongdeng)|Lanzhou Zhongchuan|CN|1
+LIF|Lifou||NC
+LIG|Limoges/Bellegarde|Limoges|FR
+LIH|Lihue, Kauai|Lihue|US|1
+LIL|Lesquin|Lille|FR|1
+LIM|Lima|Jorge Chávez|PE|2
+LIN|Milão|Linate|IT|2|Segrate (MI)
+LIO|Limón||CR
+LIR|Liberia|Daniel Oduber Quirós|CR|1
+LIS|Lisboa|Lisbon Humberto Delgado|PT|2|Lisbon
+LIT|Little Rock|Bill & Hillary Clinton National|US
+LIW|Loikaw||MM
+LJG|Lijiang|Lijiang Sanyi|CN|1
+LJU|Zgornji Brnik|Ljubljana Jože Pučnik|SI|1
+LKL|Lakselv||NO
+LKN|Leknes||NO
+LKO|Lucknow|Chaudhary Charan Singh|IN|1
+LLA|Luleå||SE|1
+LLF|Yongzhou|Yongzhou Lingling|CN
+LLV|Lüliang|Lüliang Dawu|CN
+LLW|Lumbadzi|Kamuzu|MW|1
+LMM|Los Mochis|Valle del Fuerte|MX
+LMN|Limbang||MY
+LMP|Lampedusa||IT
+LNJ|Lincang|Lincang Boshang|CN
+LNK|Lincoln||US
+LNL|Longnan (Cheng)|Longnan Chengzhou|CN
+LNO|Leonora||AU
+LNS|Lancaster||US
+LNY|Lanai City|Lanai|US
+LNZ|Linz|Linz-Hörsching|AT|1
+LOE|Loei Airport|Loei|TH
+LOO|Laghouat|Laghouat - Molay Ahmed Medeghri|DZ
+LOP|Mataram (Pujut, Lombok Tengah)|Lombok|ID|1
+LOS|Lagos|Murtala Muhammed|NG|1
+LPA|Gran Canaria Island|Gran Canaria|ES|1
+LPB|La Paz / El Alto|El Alto|BO|1
+LPF|Liupanshui (Zhongshan)|Liupanshui Yuezhao|CN
+LPI|Linköping|Linköping City|SE|1
+LPL|Liverpool|Liverpool John Lennon|GB|1
+LPP|Lappeenranta||FI|1
+LPQ|Luang Phabang||LA|1
+LPT|Lampang Airport|Lampang|TH
+LRD|Laredo||US
+LRE|Longreach||AU
+LRH|La Rochelle|La Rochelle Île de Ré|FR
+LRM|La Romana|Casa De Campo|DO|1
+LRR|Lar||IR
+LRU|Las Cruces||US
+LSC|La Serena-Coquimbo|La Florida|CL
+LSE|La Crosse||US
+LSG|Leshan (Wutongqiao)|Leshan|CN
+LSH|Lashio||MM
+LSI|Lerwick, Shetland|Sumburgh|GB
+LSP|Paraguaná|Josefa Camejo|VE
+LSR|Kutacane|Alas Leuser|ID
+LST|Launceston (Western Junction)|Launceston|AU
+LSY|Lismore||AU
+LTD|Ghadames||LY
+LTI|Altai||MN
+LTM|Lethem||GY
+LTN|Londres|Luton|GB|2|Luton, Luton
+LTO|Loreto||MX|1
+LTU|Latur|Murod Kond|IN
+LTX|Latacunga|Cotopaxi|EC
+LUA|Lukla|Tenzing-Hillary|NP
+LUD|Luderitz||NA
+LUG|Agno|Lugano|CH
+LUK|Cincinnati||US
+LUM|Dehong (Mangshi)|Dehong Mangshi|CN
+LUN|Lusaka|Kenneth Kaunda|ZM|1
+LUQ|San Luis|Brigadier Mayor D Cesar Raul Ojeda|AR
+LUR|Cape Lisburne|Cape Lisburne LRRS|US
+LUV|Langgur|Karel Sadsuitubun|ID
+LUX|Luxemburgo|Luxembourg-Findel|LU|2|Luxembourg
+LUZ|Lublin||PL|1
+LVI|Livingstone|Harry Mwanga Nkumbula|ZM|1
+LWB|Lewisburg|Greenbrier Valley|US
+LWN|Gyumri|Shirak|AM|1
+LWS|Lewiston|Lewiston Nez Perce County|US
+LXA|Shannan (Gonggar)|Lhasa Gonggar|CN|1
+LXR|Luxor||EG|1
+LYA|Luoyang (Laocheng)|Luoyang Beijiao|CN|1
+LYC|Lycksele||SE
+LYG|Lianyungang|Lianyungang Huaguoshan|CN|1
+LYH|Lynchburg||US
+LYI|Linyi (Hedong)|Linyi Qiyang|CN
+LYP|Faisalabad||PK|1
+LYR|Longyearbyen|Svalbard|NO
+LYS|Lyon|Lyon Saint-Exupéry|FR|2|Colombier-Saugnieu, Rhône
+LZG|Nanchong (Langzhong)|Langzhong Gucheng|CN
+LZH|Liuzhou (Liujiang)|Liuzhou Bailian|CN
+LZN|Matsu (Nangan)|Matsu Nangan|TW
+LZO|Luzhou (Yunlong)|Luzhou Yunlong|CN
+LZY|Nyingchi (Mainling)|Nyingchi Mainling|CN
+MAA|Chennai||IN|1
+MAB|Marabá|João Correa da Rocha|BR
+MAD|Madri|Adolfo Suárez Madrid–Barajas|ES|2|Madrid
+MAF|Midland|Midland International Air and Space Port|US
+MAG|Madang||PG
+MAH|Mahón (Maó)|Menorca|ES|1
+MAJ|Majuro Atoll|Marshall Islands|MH|1
+MAK|Malakal||SS
+MAM|Matamoros|General Servando Canales|MX
+MAN|Manchester, Greater Manchester|Manchester|GB|1
+MAO|Manaus|Eduardo Gomes|BR|1
+MAQ|Mae Sot Airport|Mae Sot|TH
+MAR|Maracaibo|La Chinita|VE|1
+MAS|Manus Island|Momote|PG
+MAU|Maupiti Airport|Maupiti|PF
+MAZ|Mayaguez|Eugenio Maria De Hostos|PR
+MBA|Mombasa|Moi|KE|1
+MBD|Mafeking|George Dick Montshioa|ZA
+MBE|Monbetsu||JP
+MBI|Mbeya|Songwe|TZ
+MBJ|Montego Bay|Sangster|JM|1
+MBS|Freeland|MBS|US
+MBT|Masbate|Moises R. Espinosa|PH
+MBW|Melbourne|Melbourne Moorabbin|AU
+MBX|Maribor|Maribor Edvard Rusjan|SI
+MCE|Merced|Merced Regional Macready Field|US
+MCG|McGrath||US
+MCI|Kansas City||US|1
+MCK|McCook|McCook Ben Nelson|US
+MCN|Macon|Middle Georgia|US
+MCO|Orlando||US|2
+MCP|Macapá|Macapá - Alberto Alcolumbre|BR
+MCT|Muscat/Seeb|Muscat|OM|1
+MCW|Mason City||US
+MCX|Makhachkala|Makhachkala Uytash|RU|1
+MCY|Maroochydore|Sunshine Coast|AU|1
+MCZ|Maceió|Zumbi dos Palmares|BR|1
+MDC|Manado|Sam Ratulangi|ID|1
+MDE|Medellín|Jose Maria Córdova|CO|2
+MDG|Mudanjiang|Mudanjiang Hailang|CN
+MDI|Makurdi||NG
+MDK|Mbandaka||CD
+MDL|Mandalay||MM|1
+MDQ|Mar del Plata|Ástor Piazzola|AR
+MDT|Harrisburg||US|1
+MDU|Mendi||PG
+MDW|Chicago|Midway|US|2
+MDZ|Mendoza|Governor Francisco Gabrielli|AR|2
+MEB|Essendon Fields|Melbourne Essendon|AU
+MEC|Manta|Eloy Alfaro|EC
+MED|Medina|Prince Mohammad Bin Abdulaziz|SA|1
+MEE|Maré||NC
+MEG|Malanje||AO
+MEH|Mehamn||NO
+MEI|Meridian|Key Field / Meridian|US
+MEL|Melbourne||AU|1
+MEM|Memphis|Frederick W. Smith|US|1
+MEQ|Kuala Pesisir|Cut Nyak Dhien|ID
+MEX|Cidade do México|Mexico City Benito Juárez|MX|2|Mexico City
+MFE|McAllen|McAllen Miller|US
+MFK|Matsu (Beigan)|Matsu Beigan|TW
+MFM|Nossa Senhora do Carmo|Macau|MO|1
+MFR|Medford|Rogue Valley International-Medford|US
+MFU|Mfuwe||ZM|1
+MGA|Managua|Augusto C. Sandino (Managua)|NI|1
+MGB|Mount Gambier||AU
+MGC|Michigan City||US
+MGF|Maringá|Regional de Maringá - Sílvio Name Júnior|BR
+MGH|Margate||ZA
+MGM|Montgomery|Montgomery Regional (Dannelly Field)|US
+MGQ|Mogadishu|Aden Adde|SO|1
+MGW|Morgantown||US
+MGZ|Mkeik|Myeik|MM
+MHD|Mashhad||IR|1
+MHG|Mannheim|Mannheim-City|DE
+MHH|Marsh Harbour|Leonard M. Thompson|BS
+MHK|Manhattan||US
+MHQ|Mariehamn||FI
+MHT|Manchester|Manchester-Boston|US
+MHU|Mount Hotham||AU
+MIA|Miami||US|1
+MID|Mérida|Manuel Crescencio Rejón|MX|1
+MIG|Mianyang (Fucheng)|Mianyang Nanjiao|CN
+MII|Marília|Frank Miloye Milenkowichi–Marília State|BR
+MIM|Merimbula||AU
+MIR|Monastir|Monastir Habib Bourguiba|TN
+MIU|Maiduguri||NG|1
+MJF|Mosjøen||NO
+MJI|Tripoli|Mitiga|LY|1
+MJK|Denham|Shark Bay|AU
+MJM|Mbuji Mayi||CD
+MJN|Mahajanga|Amborovy|MG|1
+MJT|Mytilene||GR
+MJZ|Mirny||RU
+MKE|Milwaukee|General Mitchell|US|1
+MKG|Muskegon|Muskegon County|US
+MKK|Kaunakakai|Molokai|US
+MKL|Jackson|McKellar-Sipes|US
+MKM|Mukah||MY
+MKP|Makemo||PF
+MKQ|Merauke|Mopah|ID
+MKR|Meekatharra Airport|Meekatharra|AU
+MKU|Makokou||GA
+MKW|Manokwari|Rendani|ID
+MKY|Mackay||AU
+MKZ|Malacca||MY
+MLA|Malta||MT|2|Valletta
+MLB|Melbourne|Melbourne Orlando|US
+MLE|Malé|Velana|MV|1
+MLG|Malang|Abdul Rachman Saleh|ID
+MLI|Moline|Quad City|US
+MLM|Morelia|General Francisco J. Mujica|MX|1
+MLN|Melilla||ES
+MLU|Monroe||US
+MLW|Monrovia|Spriggs Payne|LR
+MLX|Malatya|Malatya Erhaç|TR
+MMB|Ōzora|Memanbetsu|JP
+MMD|Minamidaito||JP
+MME|Darlington, Durham|Teesside|GB
+MMG|Mount Magnet Airport|Mount Magnet|AU
+MMH|Mammoth Lakes|Mammoth Yosemite|US
+MMJ|Matsumoto|Shinshu-Matsumoto|JP
+MMK|Murmansk|Emperor Nicholas II Murmansk|RU|1
+MMO|Vila do Maio|Maio|CV
+MMX|Malmö|Malmö Sturup|SE|1
+MMY|Miyakojima|Miyako|JP
+MNC|Nacala||MZ
+MNG|Maningrida||AU
+MNI|Gerald's Park|John A. Osborne|MS|1
+MNJ|Mananjary||MG
+MNL|Manila|Ninoy Aquino|PH|2|Manila (Pasay)
+MNX|Manicoré||BR
+MOB|Mobile||US
+MOC|Montes Claros|Mário Ribeiro|BR
+MOG|Mong Hsat||MM
+MOL|Årø|Molde|NO
+MOQ|Morondava||MG
+MOT|Minot||US
+MOV|Moranbah||AU
+MOZ|Moorea-Maiao|Moorea Temae|PF
+MPA|Mpacha|Katima Mulilo|NA
+MPH|Caticlan|Godofredo P. Ramos|PH
+MPL|Montpellier/Méditerranée|Montpellier-Méditerranée|FR|1
+MPM|Maputo||MZ|2
+MPN|Mount Pleasant||FK
+MPY|Maripasoula||GF
+MQF|Magnitogorsk||RU|1
+MQJ|Khonuu|Moma|RU
+MQL|Mildura||AU
+MQM|Mardin||TR
+MQN|Mo i Rana||NO
+MQP|Mbombela|Kruger Mpumalanga|ZA|1
+MQS|Lovell|Mustique|VC
+MQT|Gwinn|Marquette Sawyer|US
+MQX|Mekele|Mekele Alula Aba Nega|ET
+MRE|Serena|Mara Serena Lodge Airstrip|KE
+MRI|Anchorage|Merrill Field|US
+MRS|Marselha|Marseille Provence|FR|2|Marignane, Bouches-du-Rhône
+MRU|Plaine Magnien|Sir Seewoosagur Ramgoolam|MU|1
+MRV|Mineralnyye Vody|Mineralnye Vody|RU|1
+MRX|Mahshahr||IR
+MRY|Monterey||US
+MRZ|Moree||AU
+MSJ|Misawa||JP
+MSL|Muscle Shoals|Northwest Alabama|US
+MSN|Madison|Dane County Regional Truax Field|US
+MSO|Missoula|Missoula Montana|US
+MSP|Minneapolis|Minneapolis–Saint Paul|US|1
+MSQ|Minsk|Minsk National|BY|1
+MSR|Muş||TR
+MSS|Massena||US
+MST|Maastricht|Maastricht Aachen|NL|1
+MSU|Maseru(Mazenod)|Moshoeshoe I|LS|1
+MSY|Nova Orleans|Louis Armstrong New Orleans|US|2|New Orleans
+MSZ|Moçâmedes|Welwitschia Mirabilis|AO
+MTJ|Montrose||US
+MTR|Montería|Los Garzones|CO
+MTT|Cosoleacaque|Minatitlán/Coatzacoalcos|MX
+MTY|Monterrey||MX|1
+MUA|Munda||SB
+MUB|Maun||BW|1
+MUC|Munique|Munich|DE|2|Munich
+MUE|Waimea (Kamuela)|Waimea Kohala|US
+MUH|Marsa Matruh|Mersa Matruh|EG|1
+MUN|Maturín|José Tadeo Monagas|VE
+MUR|Marudi||MY
+MUX|Multan||PK|1
+MVB|Franceville|M'Vengue El Hadj Omar Bongo Ondimba|GA
+MVD|Montevidéu|Carrasco General Cesáreo L. Berisso|UY|2|Ciudad de la Costa
+MVF|Mossoró|Dix-Sept Rosado|BR
+MVP|Mitú|Fabio Alberto Leon Bentley|CO
+MVQ|Mogilev||BY
+MVR|Maroua|Salak|CM
+MVT|Mataiva Airport|Mataiva|PF
+MWA|Marion|Veterans|US
+MWL|Mineral Wells||US
+MWX|Muan (Piseo-ri)|Muan|KR|1
+MWZ|Mwanza||TZ|1
+MXL|Mexicali|General Rodolfo Sánchez Taboada|MX
+MXP|Milão|Malpensa|IT|2|Ferno (VA)
+MXV|Mörön||MN
+MXX|Mora||SE
+MYA|Moruya||AU
+MYD|Malindi||KE
+MYE|Miyakejima||JP
+MYG|Abraham Bay Settlement|Mayaguana|BS
+MYJ|Matsuyama||JP|1
+MYL|McCall||US
+MYP|Mary||TM
+MYQ|Mysore||IN
+MYR|Myrtle Beach||US|1
+MYT|Myitkyina||MM
+MYU|Mekoryuk||US
+MYW|Mtwara||TZ
+MYY|Miri||MY
+MZG|Huxi|Penghu Magong|TW|1
+MZH|Amasya|Amasya Merzifon|TR
+MZI|Sévaré|Mopti|ML
+MZL|Manizales|La Nubia|CO
+MZO|Manzanillo|Sierra Maestra|CU
+MZQ|Mkuze||ZA
+MZR|Mazar-i-Sharif||AF|1
+MZS|Moradabad||IN
+MZT|Mazatlàn|General Rafael Buelna|MX|1
+MZV|Mulu||MY
+MZW|Mecheria||DZ
+NAA|Narrabri||AU
+NAG|Nagpur|Dr. Babasaheb Ambedkar|IN|1
+NAH|Tabukan Utara, Sangihe Islands|Naha|ID
+NAJ|Nakhchivan||AZ|1
+NAL|Nalchik||RU
+NAM|Namniwel||ID
+NAN|Nadi||FJ|1
+NAP|Nápoles|Naples|IT|2|Napoli
+NAQ|Qaanaaq||GL
+NAS|Nassau|Lynden Pindling|BS|1
+NAT|Natal|Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves|BR|1
+NAV|Nevşehir|Nevşehir Kapadokya|TR|1
+NAW|Narathiwat Airport|Narathiwat|TH
+NBC|Nizhnekamsk|Begishevo|RU
+NBE|Enfidha|Enfidha - Hammamet|TN
+NBJ|Luanda (Ícolo e Bengo)|Dr. Antonio Agostinho Neto|AO|1
+NBO|Nairobi|Jomo Kenyatta|KE|1
+NBS|Baishan|Changbaishan|CN
+NCA|North Caicos||TC
+NCE|Nice|Nice-Côte d'Azur|FR|2|Nice, Alpes-Maritimes
+NCL|Newcastle upon Tyne, Tyne and Wear|Newcastle|GB|1
+NCU|Nukus||UZ|1
+NCY|Annecy|Annecy Meythet|FR
+NDB|Nouadhibou||MR|1
+NDC|Nanded||IN
+NDG|Qiqihar|Qiqihar Sanjiazi|CN|1
+NDJ|N'Djamena||TD|1
+NDR|Al Aaroui|Nador Al Aaroui|MA|1
+NDU|Rundu||NA
+NEC|Necochea||AR
+NER|Neryungri|Chulman|RU
+NEV|Charlestown|Vance W. Amory|KN
+NGB|Ningbo|Ningbo Lishe|CN|1
+NGE|N'Gaoundéré||CM
+NGO|Tokoname|Chubu Centrair|JP|1
+NGQ|Shiquanhe|Ngari Gunsa|CN
+NGS|Nagasaki||JP|1
+NHV|Nuku Hiva||PF
+NIM|Niamey|Diori Hamani|NE|1
+NJC|Nizhnevartovsk||RU|1
+NJF|Najaf|Al Najaf|IQ|1
+NKC|Nouakchott|Nouakchott–Oumtounsy|MR|1
+NKG|Nanjing|Nanjing Lukou|CN|1
+NKM|Nagoya||JP
+NKT|Şırnak|Şırnak Şerafettin Elçi|TR
+NLA|Ndola|Simon Mwansa Kapwepwe|ZM|1
+NLD|Nuevo Laredo|Quetzalcóatl|MX
+NLH|Ninglang|Ninglang Luguhu|CN
+NLI|Nikolayevsk-na-Amure Airport|Nikolayevsk-na-Amure|RU
+NLK|Burnt Pine|Norfolk Island|NF
+NLT|Xinyuan|Xinyuan Nalati|CN
+NLU|Cidade do México|Felipe Ángeles|MX|2|Mexico City
+NMA|Namangan||UZ
+NMF|Noonu Atoll|Maafaru|MV
+NMI|Navi Mumbai||IN|1
+NNG|Nanning (Jiangnan)|Nanning Wuxu|CN|1
+NNM|Naryan Mar||RU
+NNT|Nan Airport|Nan|TH
+NOB|Nicoya|Nosara|CR
+NOC|Charlestown|Ireland West|IE|1
+NOJ|Noyabrsk||RU
+NOP|Sinop||TR
+NOS|Nosy Be||MG|1
+NOU|Nouméa (La Tontouta)|La Tontouta|NC|1
+NOV|Huambo|Albano Machado|AO
+NOZ|Novokuznetsk|Spichenkovo|RU
+NPE|Napier|Hawke's Bay|NZ
+NPL|New Plymouth||NZ
+NPO|Nanga Pinoh-Borneo Island|Nanga Pinoh|ID
+NPT|Newport|Newport State|US
+NQN|Neuquén|Presidente Perón|AR|1
+NQY|Newquay, Cornwall|Cornwall|GB
+NQZ|Astana|Nursultan Nazarbayev|KZ|1
+NRA|Narrandera||AU
+NRK|Norrköping||SE
+NRN|Weeze|Weeze (Niederrhein)|DE|1
+NRR|Ceiba|José Aponte de la Torre|PR
+NRT|Tóquio|Narita|JP|2|Narita
+NSH|Nowshahr||IR
+NSI|Yaoundé|Yaoundé Nsimalen|CM|1
+NSK|Norilsk|Alykel|RU|1
+NSN|Nelson||NZ
+NST|Nakhon Si Thammarat||TH
+NTE|Nantes|Nantes Atlantique|FR|1
+NTG|Nantong (Tongzhou)|Nantong Xingdong|CN
+NTL|Williamtown|Newcastle|AU|1
+NTN|Normanton||AU
+NTQ|Wajima|Noto Satoyama|JP
+NTX|Ranai-Natuna Besar Island|Ranai|ID
+NUE|Nuremberg||DE|1
+NUI|Nuiqsut||US
+NUM|Sharma|Neom Bay|SA|1
+NUX|Novy Urengoy||RU
+NVA|Neiva|Benito Salas|CO
+NVI|Navoi||UZ
+NVT|Navegantes|Ministro Victor Konder|BR|1
+NWI|Norwich, Norfolk|Norwich|GB
+NYA|Nyagan||RU
+NYI|Sunyani||GH
+NYK|Gathiuru|Nanyuki Civil|KE
+NYM|Nadym||RU
+NYO|Nyköping|Stockholm Skavsta|SE|1
+NYT|Naypyitaw|Nay Pyi Taw|MM|1
+NZC|Nazca|Maria Reiche Neuman|PE
+NZH|Manzhouli|Manzhouli Xijiao|CN
+NZL|Zhalantun|Zhalantun Genghis Khan|CN
+OAJ|Richlands|Albert J Ellis|US
+OAK|Oakland|Oakland San Francisco Bay|US|1
+OAL|Cacoal||BR
+OAX|Oaxaca|Xoxocotlán|MX|1
+OBO|Obihiro|Tokachi-Obihiro|JP
+OCC|Coca|Francisco de Orellana|EC
+OCE|Ocean City||US
+OCJ|Boscobel|Ian Fleming|JM
+OCS|Corisco Island|Corisco|GQ|1
+ODB|Córdoba||ES
+ODE|Odense|Odense Hans Christian Andersen|DK|1
+OEC|Oecussi-Ambeno|Oecusse Route of the Sandalwood|TL|1
+OER|Örnsköldsvik||SE
+OGD|Ogden|Ogden Hinckley|US
+OGG|Kahului||US|1
+OGL|Ogle|Eugene F. Correia|GY
+OGN|Yonaguni||JP
+OGS|Ogdensburg||US
+OGU|Ordu|Ordu–Giresun|TR
+OGX|Ouargla|Ain Beida|DZ
+OGZ|Beslan|Vladikavkaz Beslan|RU
+OHD|Ohrid|Ohrid St. Paul the Apostle|MK
+OHE|Mohe|Mohe Gulian|CN
+OHO|Okhotsk||RU
+OHS|Suhar||OM
+OIM|Izu Oshima|Oshima|JP
+OIR|Okushiri Island|Okushiri|JP
+OIT|Oita||JP
+OKA|Naha||JP|1
+OKC|Oklahoma City|OKC Will Rogers World|US|1
+OKD|Sapporo|Sapporo Okadama|JP
+OKE|Wadomari|Okinoerabu|JP
+OKI|Okinoshima|Oki Global Geopark|JP
+OKJ|Okayama|Okayama Momotaro|JP|1
+OKL|Oksibil||ID
+OKY|Oakey Army Aviation Centre||AU
+OLA|Ørland||NO
+OLB|Olbia (SS)|Olbia Costa Smeralda|IT|1
+OLF|Wolf Point|L M Clayton|US
+OLM|Olympia||US
+OLZ|Olyokminsk||RU
+OMA|Omaha|Eppley|US|1
+OMD|Oranjemund||NA
+OME|Nome||US
+OMH|Urmia||IR
+OMN|Zomin||UZ
+OMO|Mostar||BA|1
+OMR|Oradea||RO|1
+OMS|Omsk|Omsk Central|RU|1
+OND|Ondangwa||NA
+ONJ|Kitaakita|Odate Noshiro|JP
+ONQ|Zonguldak|Zonguldak Çaycuma|TR
+ONT|Ontario||US|1
+ONX|Colón|Enrique Adolfo Jimenez|PA
+OOL|Gold Coast||AU|1
+OOM|Cooma|Cooma Snowy Mountains|AU
+OPF|Miami|Miami-Opa Locka Executive|US
+OPO|Porto|Francisco de Sá Carneiro|PT|2
+OPP|Salinópolis||BR
+OPS|Sinop|Presidente João Batista Figueiredo|BR
+OPU|Balimo||PG
+ORB|Örebro||SE
+ORD|Chicago|O'Hare|US|2
+ORF|Norfolk||US|1
+ORH|Worcester||US
+ORK|Cork||IE|1
+ORN|Es-Sénia|Oran Es-Sénia (Ahmed Ben Bella)|DZ|1
+ORT|Northway||US
+ORU|Oruro|Juan Mendoza|BO|1
+ORY|Paris|Orly|FR|2|Paris (Orly, Val-de-Marne)
+OSD|Östersund|Åre Östersund|SE
+OSI|Osijek(Klisa)|Osijek|HR
+OSL|Oslo||NO|2|Oslo (Gardermoen)
+OSR|Mošnov|Leoš Janáček|CZ|1
+OSS|Osh||KG|1
+OST|Oostende|Ostend-Bruges|BE|1
+OSW|Orsk||RU
+OTH|North Bend|Southwest Oregon|US
+OTP|Bucareste|Bucharest Henri Coandă|RO|2|Otopeni
+OTZ|Kotzebue|Ralph Wien Memorial|US
+OUA|Ouagadougou|Ouagadougou Thomas Sankara|BF|1
+OUD|Ahl Angad|Oujda Angads|MA|1
+OUL|Oulu / Oulunsalo|Oulu|FI|1
+OUZ|Zouérate|Tazadit|MR
+OVB|Novosibirsk|Novosibirsk Tolmachevo|RU|1
+OVD|Ranón|Asturias|ES|1
+OVS|Sovetskiy||RU
+OWB|Owensboro|Owensboro Daviess County|US
+OXB|Bissau|Osvaldo Vieira|GW|1
+OYE|Oyem||GA
+OZC|Ozamiz|Labo|PH
+OZG|Zagora||MA|1
+OZZ|Ouarzazate||MA|1
+PAB|Bilaspur||IN
+PAC|Albrook|Marcos A. Gelabert|PA
+PAD|Büren|Paderborn Lippstadt|DE|1
+PAE|Everett|Seattle Paine Field|US
+PAG|Pagadian||PH
+PAH|Paducah|Barkley|US
+PAP|Port-au-Prince|Toussaint Louverture|HT|1
+PAT|Patna|Jay Prakash Narayan|IN
+PAV|Paulo Afonso||BR
+PAZ|Poza Rica|El Tajín National|MX
+PBC|Puebla|Hermanos Serdán|MX|1
+PBD|Porbandar||IN
+PBG|Plattsburgh||US
+PBH|Paro||BT|1
+PBM|Paramaribo|Johan Adolf Pengel|SR|1
+PBO|Paraburdoo||AU
+PBR|Puerto Barrios||GT
+PBU|Putao||MM
+PCL|Pucallpa|Cap FAP David Abenzur Rengifo|PE|1
+PCP|São Tomé & Príncipe|Principe|ST
+PCR|Puerto Carreño|German Olano|CO
+PDA|Puerto Inírida|Obando Cesar Gaviria Trujillo|CO
+PDG|Padang (Katapiang)|Minangkabau|ID|1
+PDK|Atlanta|DeKalb Peachtree|US
+PDL|Ponta Delgada|João Paulo II|PT|2
+PDO|Talang Gudang-Sumatra Island|Pendopo|ID
+PDP|Punta del Este|Capitan Corbeta CA Curbelo|UY|2
+PDS|Piedras Negras||MX
+PDT|Pendleton|Eastern Oregon|US
+PDV|Plovdiv||BG|1
+PDX|Portland||US|1
+PED|Pardubice||CZ|1
+PEE|Perm||RU|1
+PEG|Perugia (PG)|Perugia San Francesco d'Assisi – Umbria|IT|1
+PEI|Pereira|Matecaña|CO
+PEK|Pequim|Beijing Capital|CN|2|Beijing
+PEM|Puerto Maldonado|Padre Aldamiz|PE
+PEN|Penang||MY|1
+PER|Perth||AU|1
+PES|Petrozavodsk||RU
+PET|Pelotas|João Simões Lopes Neto|BR
+PEV|Pécs|Pécs-Pogány|HU|1
+PEW|Peshawar|Bacha Khan|PK|1
+PEX|Pechora||RU
+PEZ|Penza||RU
+PFB|Passo Fundo|Lauro Kurtz|BR
+PFO|Paphos||CY|1
+PGA|Page||US
+PGD|Punta Gorda||US
+PGF|Perpignan/Rivesaltes|Perpignan-Rivesaltes (Llabanère)|FR
+PGH|Pantnagar||IN
+PGK|Pangkal Pinang|Depati Amir|ID
+PGU|Khiyaroo|Persian Gulf|IR
+PGV|Greenville|Pitt-Greenville|US
+PGZ|Ponta Grossa||BR
+PHB|Parnaíba|Parnaíba - Prefeito Doutor João Silva Filho|BR
+PHC|Port Harcourt||NG|1
+PHE|Port Hedland||AU|1
+PHF|Newport News|Newport News Williamsburg|US
+PHG|Port Harcourt|Port Harcourt City|NG
+PHH|Pokhara||NP|1
+PHL|Filadélfia|Philadelphia|US|2|Philadelphia
+PHS|Phitsanulok||TH
+PHW|Phalaborwa|Hendrik Van Eck|ZA
+PHX|Phoenix|Phoenix Sky Harbor|US|1
+PHY|Phetchabun Airport|Phetchabun|TH
+PIA|Peoria|General Wayne A. Downing Peoria|US
+PIB|Moselle|Hattiesburg Laurel|US
+PIE|Pinellas Park|St. Petersburg Clearwater|US|1
+PIH|Pocatello||US
+PIK|Prestwick, South Ayrshire|Glasgow Prestwick|GB|1
+PIR|Pierre||US
+PIS|Poitiers/Biard|Poitiers-Biard|FR
+PIT|Pittsburgh||US|1
+PIU|Piura|PAF Captain Guillermo Concha Iberico|PE
+PIX|Pico Island|Pico|PT
+PIZ|Point Lay|Point Lay LRRS|US
+PJM|Puerto Jimenez||CR
+PKB|Parkersburg (Williamstown)|Mid Ohio Valley|US
+PKC|Petropavlovsk-Kamchatsky|Yelizovo|RU|1
+PKE|Parkes||AU
+PKR|Pokhara||NP
+PKU|Pekanbaru|Sultan Syarif Kasim II|ID
+PKV|Pskov|Princess Olga Pskov|RU
+PKX|Pequim|Beijing Daxing|CN|2|Beijing
+PKY|Palangkaraya|Tjilik Riwut|ID
+PKZ|Pakse||LA|1
+PLJ|Placencia||BZ
+PLM|Palembang|Sultan Mahmud Badaruddin II|ID
+PLN|Pellston||US
+PLO|Port Lincoln||AU
+PLQ|Palanga||LT|1
+PLS|Providenciales||TC|1
+PLW|Palu|Mutiara - SIS Al-Jufrie|ID
+PLX|Semey|Semei|KZ|1
+PLZ|Gqeberha (Port Elizabeth)|Chief Dawid Stuurman|ZA|1
+PMC|Puerto Montt|El Tepual|CL|1
+PMF|Parma (PR)|Parma|IT
+PMG|Ponta Porã||BR
+PMI|Palma de Mallorca||ES|1
+PMO|Palermo|Falcone–Borsellino|IT|1
+PMQ|Perito Moreno|Perito Moreno Jalil Hamer|AR
+PMR|Palmerston North||NZ
+PMV|Isla Margarita|Del Caribe Santiago Mariño|VE|1
+PMW|Palmas|Brigadeiro Lysias Rodrigues|BR
+PMY|Puerto Madryn|El Tehuelche|AR
+PNA|Pamplona||ES
+PNI|Pohnpei Island|Pohnpei|FM
+PNK|Pontianak|Supadio|ID|1
+PNL|Pantelleria (TP)|Pantelleria|IT
+PNP|Popondetta|Girua|PG
+PNQ|Pune||IN|1
+PNR|Pointe Noire|Antonio Agostinho-Neto|CG|1
+PNS|Pensacola||US|1
+PNT|Puerto Natales|Lieutenant Julio Gallardo|CL
+PNY|Puducherry (Pondicherry)|Pondicherry|IN
+PNZ|Petrolina|Senador Nilo Coelho|BR
+POA|Porto Alegre|Porto Alegre-Salgado Filho|BR|1
+POG|Port Gentil||GA|1
+POL|Pemba||MZ
+POM|Port Moresby|Port Moresby Jacksons|PG|1
+POP|Puerto Plata|Gregorio Luperon|DO
+POR|Pori||FI
+POS|Port of Spain|Piarco|TT|1
+POZ|Poznań|Poznań-Ławica|PL|1
+PPB|Presidente Prudente||BR
+PPG|Pago Pago||AS|1
+PPK|Petropavl||KZ|1
+PPN|Popayán|Guillermo León Valencia|CO
+PPP|Proserpine|Proserpine Whitsunday Coast|AU
+PPS|Puerto Princesa||PH|1
+PPT|Papeete|Fa'a'ā|PF|1
+PQC|Phu Quoc Island|Phú Quốc|VN|1
+PQI|Presque Isle||US
+PQQ|Port Macquarie||AU
+PRA|Parana|General Urquiza|AR
+PRC|Prescott||US
+PRG|Praga|Václav Havel|CZ|2|Prague
+PRI|Praslin Island||SC
+PRM|Portimão||PT
+PRN|Prishtina|Priština Adem Jashari|XK|1
+PSA|Pisa (PI)|Pisa|IT|1
+PSC|Pasco|Tri Cities|US
+PSD|Port Said||EG|1
+PSE|Ponce|Mercedita|PR
+PSG|Petersburg|Petersburg James A Johnson|US
+PSM|Portsmouth||US
+PSO|Chachagüí|Antonio Nariño|CO
+PSP|Palm Springs||US|1
+PSR|Pescara|Abruzzo|IT|1
+PSS|Posadas|Libertador Gral D Jose De San Martin|AR
+PSU|Putussibau-Borneo Island|Pangsuma|ID
+PSZ|Puerto Suárez|Capitán Av. Salvador Ogaya G.|BO
+PTG|Polokwane||ZA|1
+PTH|Port Heiden||US
+PTJ|Portland Airport|Portland|AU
+PTO|Pato Branco|Juvenal Loureiro Cardoso|BR
+PTP|Pointe-à-Pitre|Maryse Condé|GP|1
+PTU|Platinum||US
+PTY|Cidade do Panamá|Tocumen|PA|2|Tocumen
+PUB|Pueblo|Pueblo Memorial|US
+PUD|Puerto Deseado||AR
+PUF|Pau/Pyrénées (Uzein)|Pau Pyrénées|FR
+PUG|Port Augusta Airport|Port Augusta|AU
+PUJ|Punta Cana||DO|2
+PUQ|Punta Arenas|President Carlos Ibáñez|CL|1
+PUS|Busan|Gimhae|KR|1
+PUU|Puerto Asís|Tres De Mayo|CO
+PUW|Pullman|Pullman-Moscow|US
+PUY|Pula||HR|1
+PUZ|Puerto Cabezas||NI
+PVA|Providencia|El Embrujo|CO
+PVD|Providence/Warwick|Rhode Island T. F. Green|US|1
+PVG|Xangai|Shanghai Pudong|CN|2|Shanghai (Pudong)
+PVH|Porto Velho|Governador Jorge Teixeira de Oliveira|BR|1
+PVK|Preveza|Aktion National|GR
+PVR|Puerto Vallarta||MX|1
+PVU|Provo||US
+PWE|Apapelgino|Pevek|RU
+PWM|Portland|Portland International Jetport|US|1
+PWQ|Pavlodar||KZ|1
+PXM|Puerto Escondido||MX
+PXO|Vila Baleira|Porto Santo|PT
+PXR|Surin||TH
+PXU|Pleiku||VN
+PYJ|Yakutia|Polyarny|RU
+PYK|Karaj|Payam|IR|1
+PYT|Paracatu|Pedro Rabelo de Souza|BR
+PZB|Pietermaritzburg||ZA
+PZH|Fort Sandeman|Zhob|PK
+PZI|Panzhihua (Renhe)|Panzhihua Bao'anying|CN
+PZO|Guyana City|General Manuel Carlos Piar|VE|1
+PZU|Port Sudan|Port Sudan New|SD|1
+QBC|Bella Coola||CA
+QOW|Owerri|Sam Mbakwe International Cargo|NG
+QRO|Querétaro|Querétaro Intercontinental|MX|1
+QRW|Okpe|Warri|NG
+QSF|Sétif|Ain Arnat|DZ
+QSR|Salerno|Salerno Costa d'Amalfi|IT
+QSZ|Shache||CN
+QUO|Uyo|Akwa Ibom|NG
+RAB|Kokopo|Tokua|PG
+RAE|Arar||SA
+RAH|Rafha||SA
+RAI|Praia|Nelson Mandela|CV|2
+RAK|Marrakech|Marrakesh Menara|MA|2|Marrakesh
+RAO|Ribeirão Preto|Leite Lopes|BR
+RAP|Rapid City||US
+RAR|Avarua|Rarotonga|CK|1
+RAS|Rasht|Sardar-e-Jangal|IR
+RBA|Rabat|Rabat-Salé|MA|1
+RBB|Borba||BR
+RBR|Rio Branco|Rio Branco-Plácido de Castro|BR|1
+RBY|Ruby||US
+RCB|Richards Bay||ZA
+RCH|Riohacha|Almirante Padilla|CO
+RDD|Redding||US
+RDM|Redmond|Roberts Field|US
+RDO|Radom|Warsaw Radom|PL
+RDP|Durgapur|Kazi Nazrul Islam|IN
+RDU|Raleigh/Durham|Raleigh-Durham|US|1
+RDZ|Rodez/Marcillac|Rodez–Aveyron|FR
+REC|Recife|Recife/Guararapes - Gilberto Freyre|BR|1
+REG|Reggio Calabria||IT
+REL|Rawson|Almirante Marco Andres Zar|AR
+REN|Orenburg|Orenburg Central|RU
+RER|Retalhuleu||GT
+RES|Resistencia||AR|1
+REU|Reus||ES|1
+REW|Rewa||IN
+REX|Reynosa|General Lucio Blanco|MX
+RFD|Chicago/Rockford|Chicago Rockford|US
+RFP|Uturoa|Raiatea|PF
+RGA|Rio Grande|Gobernador Ramón Trejo Noel|AR
+RGI|Rangiroa Airport|Rangiroa|PF
+RGL|Rio Gallegos|Piloto Civil Norberto Fernández|AR|1
+RGN|Yangon||MM|1
+RGO|Hoemun-ri|Orang (Chongjin)|KP
+RHD|Termas de Río Hondo|Termas de Río Hondo international|AR
+RHI|Rhinelander|Rhinelander Oneida County|US
+RHO|Rhodes||GR|1
+RIA|Santa Maria||BR
+RIB|Riberalta|Capitán Av. Selin Zeitun Lopez|BO
+RIC|Richmond||US|1
+RIS|Rishiri||JP
+RIW|Riverton|Central Wyoming|US
+RIX|Riga||LV|1
+RIY|Mukalla(Riyan)|Riyan|YE|1
+RIZ|Rizhao (Donggang)|Rizhao Shanzihe|CN
+RJA|Madhurapudi|Rajahmundry|IN
+RJH|Rajshahi|Shah Makhdum|BD
+RJK|Rijeka(Omišalj)|Rijeka|HR|1
+RJL|Logroño|Logroño-Agoncillo|ES
+RJN|Rafsanjan||IR
+RKD|Rockland|Knox County|US
+RKE|Roskilde|Copenhagen Roskilde|DK
+RKS|Rock Springs|Southwest Wyoming|US
+RKT|Ras Al Khaimah||AE|1
+RKV|Reykjavík||IS
+RKZ|Xigazê (Samzhubzê)|Xigaze Peace|CN|1
+RLG|Laage|Rostock-Laage|DE
+RLK|Bayannur|Bayannur Tianjitai|CN
+RMA|Roma||AU
+RMF|Marsa Alam||EG|1
+RMI|Rimini (RN)|Federico Fellini|IT|1
+RML|Colombo|Colombo Ratmalana|LK|1
+RMO|Chişinău||MD|1
+RMQ|Taichung (Qingshui)|Taichung|TW|1
+RMU|Corvera|Region of Murcia|ES|1
+RMZ|Tobolsk|Tobolsk Remezov|RU
+RNB|Ronneby||SE
+RNJ|Yoron||JP
+RNN|Rønne|Bornholm|DK
+RNO|Reno|Reno Tahoe|US|1
+RNS|Saint-Jacques-de-la-Lande, Ille-et-Vilaine|Rennes-Saint-Jacques|FR
+ROA|Roanoke|Roanoke–Blacksburg|US
+ROB|Monrovia|Roberts|LR|1
+ROC|Rochester|Frederick Douglass Greater Rochester|US|1
+ROI|Roi Et||TH
+ROK|Rockhampton||AU
+ROO|Rondonópolis|Maestro Marinho Franco|BR
+ROP|Rota Island|Rota|MP|1
+ROR|Babelthuap Island|Roman Tmetuchl|PW|1
+ROS|Rosario|Rosario Islas Malvinas|AR|1
+ROT|Rotorua||NZ
+ROW|Roswell|Roswell Air Center|US
+RPR|Raipur|Swami Vivekananda|IN
+RQA|Ruoqiang Town|Ruoqiang Loulan|CN
+RRG|Port Mathurin|Sir Charles Gaetan Duval|MU
+RRS|Røros||NO
+RSA|Santa Rosa||AR
+RSD|Rock Sound||BS
+RSI|Hanak|Red Sea|SA|1
+RST|Rochester||US
+RSU|Yeosu||KR
+RSW|Fort Myers|Southwest Florida|US|1
+RTB|Coxen Hole|Juan Manuel Gálvez|HN|1
+RTM|Rotterdam|Rotterdam The Hague|NL|1
+RUA|Arua||UG
+RUH|Riyadh|King Khalid|SA|1
+RUN|Sainte-Marie|Roland Garros|RE|1
+RUR|Rurutu Airport|Rurutu|PF
+RUT|Rutland|Rutland - Southern Vermont|US
+RVK|Rørvik||NO
+RVN|Rovaniemi||FI|1
+RVY|Rivera/Santana do Livramento|Pres. Gral. Óscar D. Gestido Binational|UY
+RXS|Roxas City|Roxas|PH
+RYK|Rahim Yar Khan|Shaikh Zaid|PK
+RZE|Jasionka|Rzeszów-Jasionka|PL|1
+RZR|Ramsar||IR
+RZV|Rize|Rize–Artvin|TR
+SAB|Zion's Hill|Juancho E. Yrausquin|BQ
+SAF|Santa Fe||US
+SAG|Kakadi|Shirdi|IN|1
+SAH|Sanaa||YE|1
+SAI|Siem Reap|Siem Reap-Angkor|KH|1
+SAL|San Salvador (San Luis Talpa)|El Salvador|SV|1
+SAN|San Diego||US|1
+SAP|San Pedro Sula|Ramón Villeda Morales|HN|1
+SAQ|Andros Island|San Andros|BS
+SAT|San Antonio||US|1
+SAV|Savannah|Savannah Hilton Head|US|1
+SAW|Istambul|Istanbul Sabiha Gökçen|TR|2|Pendik, Istanbul
+SBA|Santa Barbara||US
+SBD|San Bernardino||US|1
+SBH|Gustavia|St. Jean|BL
+SBN|South Bend||US
+SBP|San Luis Obispo|San Luis County|US
+SBT|Sabetta||RU
+SBW|Sibu||MY
+SBY|Salisbury|Salisbury Ocean City Wicomico|US
+SBZ|Sibiu||RO|1
+SCC|Deadhorse||US
+SCE|State College||US
+SCK|Stockton|Stockton Metropolitan|US
+SCL|Santiago do Chile|Comodoro Arturo Merino Benítez|CL|2|Santiago
+SCN|Saarbrücken||DE
+SCO|Aktau||KZ|1
+SCQ|Santiago de Compostela|Santiago-Rosalía de Castro|ES|1
+SCR|Malung-Sälen|Scandinavian Mountains|SE|1
+SCT|Mori|Socotra|YE
+SCU|Santiago|Antonio Maceo|CU|1
+SCV|Suceava|Suceava Ștefan cel Mare|RO|1
+SCW|Syktyvkar||RU
+SDD|Lubango|Lubango Mukanka|AO
+SDE|Santiago del Estero|Vicecomodoro Angel D. La Paz Aragonés|AR
+SDF|Louisville|Louisville Muhammad Ali|US|1
+SDG|Sanandaj Airport|Sanandaj|IR
+SDJ|Natori|Sendai|JP|1
+SDK|Sandakan||MY
+SDL|Sundsvall/ Härnösand|Sundsvall-Härnösand|SE
+SDP|Sand Point||US
+SDQ|Santo Domingo|Las Américas|DO|2
+SDR|Santander|Seve Ballesteros-Santander|ES
+SDS|Sado||JP
+SDU|Rio de Janeiro|Santos Dumont|BR|2
+SDW|Chipi|Sindhudurg|IN
+SDY|Sidney|Sidney - Richland|US
+SEA|Seattle|Seattle–Tacoma|US|1
+SEB|Sabha||LY
+SEK|Srednekolymsk||RU
+SEN|Southend-on-Sea, Essex|London Southend|GB
+SET|Serra Talhada|Santa Magalhães|BR
+SEZ|Victoria|Seychelles|SC|1
+SFA|Sfax|Sfax Thyna|TN
+SFB|Orlando|Orlando Sanford|US|1
+SFG|Grand Case|Grand Case-l'Espérance|MF
+SFJ|Kangerlussuaq||GL
+SFN|Santa Fe|Sauce Viejo|AR
+SFO|San Francisco||US|1
+SFS|Olongapo|Subic Bay|PH|1
+SFT|Skellefteå||SE
+SGC|Surgut||RU|1
+SGD|Sønderborg||DK
+SGF|Springfield|Springfield Branson National|US
+SGN|Ho Chi Minh City|Tan Son Nhat|VN|1
+SGU|St George||US
+SHA|Xangai|Shanghai Hongqiao|CN|2|Shanghai (Minhang)
+SHB|Nakashibetsu||JP
+SHD|Weyers Cave|Shenandoah Valley|US
+SHE|Shenyang|Shenyang Taoxian|CN|1
+SHI|Miyakojima|Shimojishima|JP
+SHJ|Sharjah||AE|1
+SHL|Shillong||IN
+SHM|Shirahama|Nanki Shirahama|JP
+SHO|Mpaka|King Mswati III|SZ|1
+SHR|Sheridan|Sheridan County|US
+SHS|Jingzhou (Shashi)|Jingzhou Shashi|CN
+SHV|Shreveport||US
+SHW|Sharurah||SA
+SID|Ilha do Sal|Amílcar Cabral|CV|2|Espargos
+SIG|San Juan|Fernando Luis Ribas Dominicci|PR
+SIN|Singapura|Singapore Changi|SG|2|Singapore
+SIS|Sishen||ZA
+SIT|Sitka|Sitka Rocky Gutierrez|US
+SJC|San Jose|Mineta San Jose|US|1
+SJD|San José del Cabo|Los Cabos|MX|1
+SJE|San José Del Guaviare|Jorge E. Gonzalez Torres|CO
+SJI|San Jose||PH
+SJJ|Sarajevo||BA|1
+SJK|São José dos Campos|Professor Urbano Ernesto Stumpf|BR|2|São José Dos Campos
+SJL|São Gabriel da Cachoeira||BR
+SJO|San José (Alajuela)|Juan Santamaría|CR|1
+SJP|São José do Rio Preto|Prof. Eribelto Manoel Reino State|BR
+SJT|San Angelo|San Angelo Regional Mathis Field|US
+SJU|San Juan|Luis Munoz Marin|PR|1
+SJW|Shijiazhuang|Shijiazhuang Zhengding|CN|1
+SJZ|Velas|São Jorge|PT
+SKB|Basseterre|Robert L. Bradshaw|KN|1
+SKD|Samarkand||UZ|1
+SKG|Thessaloniki|Thessaloniki Macedonia|GR|1
+SKN|Hadsel|Stokmarknes|NO
+SKO|Sokoto|Sadiq Abubakar III|NG|1
+SKP|Ilinden|Skopje|MK|1
+SKT|Sialkot||PK|1
+SKX|Saransk||RU|1
+SKZ|Sukkur|Begum Nusrat Bhutto|PK
+SLA|Salta|Martín Miguel de Güemes|AR|1
+SLC|Salt Lake City||US|1
+SLD|Sliač||SK
+SLE|Salem|Salem-Willamette Valley|US
+SLK|Saranac Lake|Adirondack|US
+SLL|Salalah||OM|1
+SLM|Salamanca||ES
+SLN|Salina||US
+SLP|San Luis Potosí|Ponciano Arriaga|MX
+SLU|Castries|George F. L. Charles|LC
+SLW|Saltillo|Plan de Guadalupe|MX
+SLY|Salekhard||RU
+SLZ|São Luís|Marechal Cunha Machado|BR|1
+SMA|Vila do Porto|Santa Maria|PT
+SMF|Sacramento||US|1
+SMI|Samos Island|Samos|GR
+SML|Stella Maris||BS
+SMN|Salmon|Lemhi County|US
+SMR|Santa Marta|Simón Bolívar|CO
+SMS|Vohilava|Sainte Marie|MG
+SMT|Sorriso|Adolino Bedin|BR
+SMW|Smara||EH
+SMX|Santa Maria|Santa Maria Public|US
+SNA|Santa Ana|John Wayne Orange County|US|1
+SNB|Milikapiti|Snake Bay|AU
+SNC|Salinas/La Libertad|General Ulpiano Paez|EC|1
+SNE|Preguiça||CV
+SNN|Shannon||IE|1
+SNO|Sakon Nakhon Airport|Sakon Nakhon|TH
+SNP|St Paul Island||US
+SNU|Santa Clara|Abel Santamaria|CU|1
+SNV|Santa Elena de Uairén||VE
+SNW|Thandwe||MM
+SOB|Sármellék|Hévíz–Balaton|HU
+SOC|Surakarta|Adisoemarmo|ID|1
+SOD|Sorocaba||BR
+SOF|Sófia|Sofia|BG|2|Sofia
+SOJ|Sørkjosen||NO
+SOM|El Tigre|San Tomé|VE
+SON|Luganville|Santo Pekoa|VU
+SOQ|Sorong|Domine Eduard Osok|ID
+SOU|Southampton||GB
+SOW|Show Low||US
+SPC|Sta Cruz de la Palma, La Palma Island|La Palma|ES
+SPD|Saidpur||BD
+SPI|Springfield|Abraham Lincoln Capital|US
+SPN|I Fadang, Saipan|Saipan|MP
+SPP|Menongue||AO
+SPR|San Pedro|John Greif II|BZ
+SPS|Wichita Falls||US
+SPU|Split|Split Saint Jerome|HR|1
+SPX|Al Jiza|Sphinx|EG|1
+SPY|San Pedro Airport|San Pedro|CI
+SQD|Shangrao (Hengfeng)|Shangrao Sanqingshan|CN
+SQG|Sintang|Tebelian|ID
+SQJ|Sanming (Sha)|Sanming Shaxian|CN
+SQL|San Carlos||US
+SRA|Santa Rosa|Luis Alberto Lehr|BR
+SRE|Sucre|Alcantarí|BO|1
+SRG|Semarang|Jenderal Ahmad Yani|ID|1
+SRP|Leirvik|Stord|NO
+SRQ|Sarasota/Bradenton|Sarasota Bradenton|US|1
+SRT|Soroti||UG
+SRY|Sari|Sari Dasht-e Naz|IR
+SRZ|Santa Cruz|El Trompillo|BO
+SSA|Salvador|Deputado Luiz Eduardo Magalhães|BR|1
+SSG|Malabo||GQ|1
+SSH|Sharm El Sheikh||EG|1
+SSJ|Alstahaug|Sandnessjøen|NO
+SST|Santa Teresita||AR
+SSY|Mbanza Congo||AO
+STC|Saint Cloud||US
+STD|Santo Domingo|Mayor Buenaventura Vivas|VE
+STG|St George||US
+STI|Santiago|Cibao|DO|1
+STL|St Louis|St. Louis Lambert|US|1
+STM|Santarém|Santarém - Maestro Wilson Fonseca|BR
+STN|Londres|Stansted|GB|2|London, Essex
+STR|Stuttgart||DE|1
+STS|Santa Rosa|Charles M. Schulz Sonoma County|US
+STT|Charlotte Amalie|Cyril E. King|VI|1
+STV|Surat||IN|1
+STW|Stavropol|Stavropol Shpakovskoye|RU
+STX|Christiansted|Henry E. Rohlsen|VI
+SUB|Surabaya|Juanda|ID|1
+SUF|Lamezia Terme (CZ)|Lamezia Terme Sant'Eufemia|IT|1
+SUG|Surigao City|Surigao|PH
+SUI|Sukhumi|Vladislav Ardzinba Sukhum|GE|1
+SUJ|Satu Mare||RO
+SUN|Hailey|Friedman Memorial|US
+SUV|Nausori||FJ|1
+SUX|Sioux City|Sioux Gateway|US
+SVA|Savoonga||US
+SVB|Sambava||MG
+SVC|Silver City|Grant County|US
+SVD|Kingstown|Argyle|VC|1
+SVG|Stavanger||NO|1
+SVI|San Vicente Del Caguán|Eduardo Falla Solano|CO
+SVJ|Svolvær||NO
+SVL|Savonlinna||FI
+SVO|Moscow|Sheremetyevo|RU|1
+SVQ|Sevilha|Seville|ES|2|Seville
+SVX|Yekaterinburg|Koltsovo|RU|1
+SVZ|San Antonio del Tachira|Juan Vicente Gómez|VE
+SWA|Jieyang (Rongcheng)|Jieyang Chaoshan|CN|1
+SWF|Newburgh|New York Stewart|US
+SWO|Stillwater||US
+SXB|Strasbourg||FR|1
+SXM|Sint Maarten|Princess Juliana|SX|1
+SXR|Srinagar||IN|1
+SYD|Sydney|Sydney Kingsford Smith|AU|2|Sydney (Mascot)
+SYO|Shonai||JP
+SYQ|San Jose|Tobías Bolaños|CR
+SYR|Syracuse|Syracuse Hancock|US|1
+SYS|Saskylakh||RU
+SYX|Sanya (Tianya)|Sanya Phoenix|CN|1
+SYY|Stornoway, Western Isles|Stornoway|GB
+SYZ|Shiraz|Shiraz Shahid Dastghaib|IR|1
+SZA|Soyo||AO
+SZB|Subang|Sultan Abdul Aziz Shah|MY|1
+SZF|Samsun|Samsun-Çarşamba|TR
+SZG|Salzburg||AT|1
+SZH|Shuozhou|Shuozhou Zirun|CN
+SZK|Skukuza||ZA
+SZX|Shenzhen|Shenzhen Bao'an|CN|1
+SZY|Szymany|Olsztyn-Mazury|PL
+SZZ|Szczecin(Glewice)|Solidarity Szczecin–Goleniów|PL|1
+TAB|Scarborough|A.N.R. Robinson|TT|1
+TAC|Tacloban City|Daniel Z. Romualdez|PH
+TAE|Daegu||KR|1
+TAG|Panglao|Bohol-Panglao|PH|1
+TAH|Tanna Island|Whitegrass|VU
+TAI|Taiz||YE
+TAK|Takamatsu||JP|1
+TAM|Ciudad Madero|General Francisco Javier Mina|MX
+TAO|Qingdao (Jiaozhou)|Qingdao Jiaodong|CN|1
+TAP|Tapachula||MX
+TAS|Tashkent||UZ|1
+TAT|Poprad|Poprad-Tatry|SK
+TAY|Tartu||EE
+TAZ|Daşoguz|Dashoguz|TM|1
+TBB|Tuy Hoa|Dong Tac|VN
+TBH|Tablas Island|Tugdan|PH
+TBI|Cat Island|New Bight|BS
+TBJ|Tabarka|Tabarka-Aïn Draham|TN
+TBN|Fort Leonard Wood|Waynesville-St. Robert|US
+TBP|Tumbes|Captain Pedro Canga Rodríguez|PE
+TBS|Tbilisi||GE|1
+TBT|Tabatinga||BR
+TBU|Nuku'alofa|Fua'amotu|TO|1
+TBZ|Tabriz||IR|1
+TCA|Tennant Creek||AU
+TCB|Treasure Cay||BS
+TCO|Tumaco|La Florida|CO
+TCP|Taba||EG
+TCQ|Tacna|Coronel FAP Carlos Ciriani Santa Rosa|PE
+TCZ|Baoshan (Tengchong)|Tengchong Tuofeng|CN
+TDD|Trinidad|Teniente Av. Jorge Henrich Arauz|BO
+TDK|Taldykorgan||KZ
+TDX|Laem Ngop|Trat|TH
+TEB|Teterboro||US
+TEE|Tébessi|Cheikh Larbi Tébessi|DZ
+TEN|Tongren (Daxing)|Tongren Fenghuang|CN
+TEQ|Çorlu|Tekirdağ Çorlu|TR
+TER|Praia da Vitória|Lajes|PT
+TET|Tete||MZ|1
+TEX|Telluride||US
+TEZ|Tezpur Airport|Tezpur|IN
+TFF|Tefé||BR
+TFN|Tenerife|Tenerife Norte-Ciudad de La Laguna|ES|1
+TFS|Tenerife|Tenerife Sur|ES|1
+TFU|Chengdu (Jianyang)|Chengdu Tianfu|CN|1
+TGD|Podgorica||ME|1
+TGG|Kuala Terengganu|Sultan Mahmud|MY
+TGJ|Tiga||NC
+TGM|Recea|Târgu Mureş Transilvania|RO
+TGO|Tongliao||CN
+TGQ|Tangará da Serra||BR
+TGR|Touggourt|Touggourt Sidi Madhi|DZ
+TGT|Tanga||TZ
+TGU|Tegucigalpa|Toncontín|HN
+TGZ|Tuxtla Gutiérrez|Angel Albino Corzo|MX
+THE|Teresina|Senador Petrônio Portela|BR
+THG|Biloela|Thangool|AU
+THL|Tachileik||MM
+THN|Trollhättan|Trollhättan-Vänersborg|SE
+THQ|Tianshui (Maiji)|Tianshui Maijishan|CN
+THR|Tehran|Mehrabad|IR|1
+THS|Sukhothai Airport|Sukhothai|TH
+TIA|Rinas|Tirana|AL|1
+TIF|Taif||SA|1
+TIH|Tuherahera|Tikehau|PF
+TIJ|Tijuana|General Abelardo L. Rodriguez|MX|1
+TIM|Timika|Mozes Kilangin|ID
+TIN|Tindouf||DZ
+TIQ|Tinian Island|Francisco Manglona Borja / Tinian|MP
+TIR|Tirupati||IN|1
+TIU|Timaru Airport|Timaru|NZ
+TIV|Tivat||ME
+TIW|Tacoma|Tacoma Narrows|US
+TJA|Tarija|Capitan Oriel Lea Plaza|BO
+TJG|Tanta-Tabalong|Warukin|ID
+TJH|Toyooka|Konotori Tajima|JP
+TJK|Tokat||TR
+TJL|Três Lagoas|Plínio Alarcom|BR
+TJM|Tyumen|Roshchino|RU|1
+TJU|Kulob||TJ|1
+TKD|Sekondi-Takoradi|Takoradi|GH
+TKF|Truckee|Truckee Tahoe|US
+TKG|Bandar Lampung|Radin Inten II|ID
+TKK|Weno Island|Chuuk|FM|1
+TKN|Amagi|Tokunoshima|JP
+TKP|Takapoto Airport|Takapoto|PF
+TKS|Tokushima|Tokushima Awaodori|JP|1
+TKU|Turku||FI|1
+TKX|Takaroa Airport|Takaroa|PF
+TLC|Toluca|Adolfo López Mateos|MX|1
+TLE|Toliara||MG
+TLH|Tallahassee||US
+TLL|Tallinn|Lennart Meri Tallinn|EE|1
+TLM|Zenata|Zenata – Messali El Hadj|DZ|1
+TLN|Hyères, Var|Toulon-Hyères|FR
+TLQ|Turpan|Turpan Jiaohe|CN
+TLS|Toulouse/Blagnac|Toulouse-Blagnac|FR|1
+TLV|Tel Aviv|Ben Gurion|IL|2
+TME|Tame|Gustavo Vargas|CO
+TMH|Tanah Merah||ID
+TMJ|Termez||UZ
+TML|Tamale|Yakubu Tali|GH|1
+TMM|Toamasina|Toamasina Ambalamanasy|MG|1
+TMP|Tampere / Pirkkala|Tampere-Pirkkala|FI|1
+TMR|Tamanrasset|Aguenar – Hadj Bey Akhamok|DZ|1
+TMS|São Tomé||ST|1
+TMT|Oriximiná|Trombetas|BR
+TMW|Tamworth||AU
+TMX|Timimoun||DZ
+TNA|Jinan (Licheng)|Jinan Yaoqiang|CN|1
+TND|Trinidad|Alberto Delgado|CU
+TNE|Tanegashima|New Tanegashima|JP
+TNG|Tangier|Tangier Ibn Battuta|MA|1
+TNH|Tonghua|Tonghua Sanyuanpu|CN
+TNJ|Tanjung Pinang-Bintan Island|Raja Haji Fisabilillah|ID
+TNN|Tainan (Rende)|Tainan|TW|1
+TNR|Antananarivo|Ivato|MG|1
+TOD|Tioman Island|Tioman|MY
+TOE|Tozeur|Tozeur Nefta|TN
+TOF|Tomsk|Tomsk Kamov|RU|1
+TOL|Toledo|Eugene F. Kranz Toledo Express|US
+TOM|Timbuktu|Tombouktou|ML|1
+TOS|Tromsø||NO|1
+TOU|Touho||NC
+TOW|Toledo|Toledo - Luiz Dalcanale Filho|BR
+TOY|Toyama|Toyama Kitokito|JP
+TPA|Tampa||US|1
+TPE|Taoyuan|Taiwan Taoyuan|TW|1
+TPJ|Taplejung||NP
+TPP|Tarapoto|Cadete FAP Guillermo Del Castillo Paredes|PE
+TPQ|Tepic|Amado Nervo National|MX
+TPS|Trapani (TP)|Vincenzo Florio|IT
+TQO|Tulum|Felipe Carrillo Puerto|MX|1
+TRA|Tarama||JP
+TRC|Torreón|Francisco Sarabia Tinoco|MX
+TRD|Trondheim||NO|1
+TRE|Balemartine, Argyll and Bute|Tiree|GB
+TRF|Sandefjord(Torp)|Sandefjord|NO|1
+TRG|Tauranga||NZ
+TRI|Blountville|Tri-Cities Regional TN/VA|US
+TRK|Tarakan|Juwata|ID
+TRN|Turim|Turin|IT|2|Caselle Torinese (TO)
+TRR|Trincomalee|China Bay|LK
+TRS|Ronchi dei Legionari/Trieste|Trieste|IT|1
+TRT|Toraja||ID
+TRU|Trujillo|Capitán FAP Carlos Martínez de Pinillos|PE|1
+TRV|Thiruvananthapuram||IN|1
+TRW|South Tarawa|Bonriki|KI|1
+TRZ|Tiruchirappalli||IN|1
+TSA|Taipei (Songshan)|Taipei Songshan|TW|1
+TSF|Treviso (TV)|Treviso|IT|1
+TSJ|Tsushima||JP
+TSM|Taos||US
+TSN|Tianjin|Tianjin Binhai|CN|1
+TSR|Timişoara|Timișoara Traian Vuia|RO|1
+TST|Trang||TH
+TSV|Townsville||AU
+TTA|Tan Tan||MA
+TTE|Ternate|Sultan Babullah|ID
+TTJ|Tottori|Tottori Sand Dunes Conan|JP
+TTN|Ewing Township|Trenton Mercer|US
+TTT|Taitung City|Taitung|TW
+TTU|Tétouan|Sania Ramel|MA|1
+TUA|Tulcán|Lieutenant Colonel Luis A. Mantilla|EC
+TUB|Tubuai Airport|Tubuai|PF
+TUC|San Miguel de Tucumán|Teniente Benjamín Matienzo|AR|1
+TUF|Tours, Indre-et-Loire|Tours Val de Loire|FR
+TUG|Tuguegarao City|Tuguegarao|PH
+TUI|Turaif||SA
+TUK|Turbat||PK|1
+TUL|Tulsa||US|1
+TUN|Tunis|Tunis Carthage|TN|1
+TUO|Taupo||NZ
+TUP|Tupelo||US
+TUR|Tucuruí||BR
+TUS|Tucson||US|1
+TUU|Tabuk|Prince Sultan bin Abdulaziz|SA|1
+TVC|Traverse City|Cherry Capital|US
+TVF|Thief River Falls||US
+TVY|Dawei||MM
+TWF|Twin Falls|Joslin Field Magic Valley|US
+TWT|Bongao|Sanga Sanga|PH
+TWU|Tawau||MY
+TXE|Takengon|Rembele|ID
+TXK|Texarkana||US
+TXN|Huangshan|Huangshan Tunxi|CN|1
+TYF|Torsby||SE
+TYL|Talara|Captain Victor Montes Arias|PE
+TYN|Taiyuan|Taiyuan Wusu|CN|1
+TYR|Tyler|Tyler Pounds|US
+TYS|Knoxville/Maryville|McGhee Tyson|US|1
+TZA|Belize City|Sir Barry Bowen|BZ
+TZL|Dubrave Gornje|Tuzla|BA|1
+TZN|Andros|Congo Town|BS
+TZX|Trabzon||TR
+UAI|Suai|Commander in Chief of FALINTIL, Kay Rala Xanana Gusmão,|TL
+UAQ|San Juan|Domingo Faustino Sarmiento|AR
+UAR|Bouarfa||MA
+UBA|Uberaba|Mário de Almeida Franco|BR
+UBJ|Ube|Yamaguchi Ube|JP
+UBN|Ulaanbaatar (Sergelen)|Ulaanbaatar Chinggis Khaan|MN|1
+UBP|Ubon Ratchathani||TH
+UCB|Ulanqab|Ulanqab Jining|CN
+UCT|Ukhta||RU
+UDI|Uberlândia|Ten. Cel. Aviador César Bombonato|BR
+UDR|Udaipur|Maharana Pratap|IN
+UEL|Quelimane||MZ
+UEO|Kumejima||JP
+UET|Quetta||PK|1
+UFA|Ufa||RU|1
+UGA|Bulgan||MN
+UGC|Urgench||UZ|1
+UGU|Bilogai|Bilorai|ID
+UIB|Quibdó|El Caraño|CO
+UIH|Quy Nohn|Phu Cat|VN
+UIN|Quincy||US
+UIO|Quito|Mariscal Sucre|EC|2
+UKB|Kobe||JP|1
+UKE|Bhawanipatna|Utkela|IN
+UKK|Ust-Kamenogorsk (Oskemen)|Oskemen|KZ|1
+UKX|Ust-Kut||RU
+ULG|Ölgii|Ölgii Mongolei|MN
+ULH|Al-Ula||SA|1
+ULK|Lensk||RU
+ULO|Ulaangom||MN
+ULP|Quilpie Airport|Quilpie|AU
+ULU|Gulu||UG
+ULV|Ulyanovsk|Ulyanovsk Baratayevka|RU
+ULY|Cherdakly|Ulyanovsk Vostochny|RU
+UME|Umeå||SE|1
+UMU|Umuarama|Orlando de Carvalho|BR
+UNA|Una|Una-Comandatuba|BR
+UNI|Union Island||VC
+UNK|Unalakleet||US
+UNN|Ranong||TH
+UPG|Makassar|Sultan Hasanuddin|ID|1
+UPN|Uruapan|Uruapan - Licenciado y General Ignacio Lopez Rayon|MX
+URA|Uralsk|Manshuk Mametova|KZ|1
+URC|Ürümqi|Ürümqi Tianshan|CN|1
+URE|Kuressaare||EE
+URG|Uruguaiana|Rubem Berta|BR
+URJ|Uray||RU
+URT|Surat Thani||TH
+URY|Gurayat||SA
+USA|Concord|Concord-Padgett|US
+USH|Ushuaia|Ushuaia - Malvinas Argentinas|AR|2
+USK|Usinsk||RU
+USM|Na Thon (Ko Samui Island)|Samui|TH|1
+USN|Ulsan||KR
+USR|Ust-Nera||RU
+UST|St Augustine|Northeast Florida|US
+USU|Coron|Francisco B. Reyes (Busuanga)|PH
+UTH|Udon Thani||TH|1
+UTN|Upington||ZA
+UTO|Utopia Creek|Indian Mountain LRRS|US
+UTP|Rayong|U-Tapao–Rayong–Pattaya|TH|1
+UTT|Mthatha|K. D. Matanzima|ZA
+UUA|Bugulma||RU
+UUD|Ulan Ude|Baikal|RU|1
+UUS|Yuzhno-Sakhalinsk||RU|1
+UVE|Ouvéa||NC
+UVF|Vieux Fort|Hewanorra|LC|1
+UVI|União da Vitória|José Cleto|BR
+UYL|Nyala||SD
+UYN|Yulin|Yulin Yuyang|CN
+UYU|Quijarro|Joya Andina|BO|1
+VAA|Vaasa||FI|1
+VAI|Vanimo||PG
+VAL|Valença||BR
+VAM|Maamigili|Villa|MV
+VAN|Van|Van Ferit Melen|TR
+VAQ|Vanavara||RU
+VAR|Varna||BG|1
+VAS|Sivas|Sivas Nuri Demirağ|TR
+VAV|Vava'u Island|Vava'u|TO|1
+VAW|Vardø||NO
+VBS|Montichiari (BS)|Brescia Gabriele d'Annunzio|IT
+VBY|Visby||SE|1
+VCA|Can Tho||VN|1
+VCE|Veneza|Venice Marco Polo|IT|2|Venezia (VE)
+VCP|Campinas|Viracopos|BR|1
+VCS|Con Dao||VN
+VCT|Victoria||US
+VDC|Vitória da Conquista|Glauber de Andrade Rocha|BR
+VDE|El Hierro Island|El Hierro|ES
+VDH|Dong Hoi||VN
+VDM|Viedma / Carmen de Patagones|Gobernador Castello|AR
+VDO|Van Don||VN
+VDS|Vadsø||NO
+VDZ|Valdez|Valdez Pioneer Field|US
+VEL|Vernal||US
+VEO|Severo-Yeniseysk||RU
+VER|Veracruz|General Heriberto Jara|MX|1
+VFA|Victoria Falls||ZW|1
+VGA|Vijayawada||IN|1
+VGO|Vigo||ES
+VHM|Vilhelmina|Vilhelmina South Lapland|SE
+VIE|Viena|Vienna|AT|2|Vienna
+VIG|El Vigía|Juan Pablo Pérez Alfonso|VE
+VII|Vinh||VN
+VIJ|Spanish Town|Virgin Gorda|VG
+VIL|Dakhla||EH|1
+VIT|Alava|Vitoria|ES
+VIX|Vitória|Eurico de Aguiar Salles|BR|1
+VKG|Rach Gia||VN
+VKO|Moscow|Vnukovo|RU|1
+VKT|Vorkuta||RU
+VLC|Valencia||ES|1
+VLD|Valdosta||US
+VLI|Port Vila|Bauerfield|VU|1
+VLL|Valladolid||ES
+VLN|Valencia|Arturo Michelena|VE|1
+VLV|Valera|Dr. Antonio Nicolás Briceño|VE
+VMU|Baimuru||PG
+VNO|Vilnius||LT|1
+VNS|Varanasi|Lal Bahadur Shastri|IN|1
+VNX|Vilanculo|Vilankulo|MZ
+VOG|Volgograd||RU|1
+VOL|Nea Anchialos|Nea Anchialos National|GR
+VOZ|Voronezh||RU
+VPE|Ngiva|Ngjiva Pereira|AO
+VPN|Vopnafjörður||IS
+VPS|Valparaiso|Destin-Fort Walton Beach|US
+VPY|Chimoio||MZ
+VQS|Vieques|Antonio Rivera Rodriguez|PR
+VRA|Matanzas|Juan Gualberto Gomez|CU|1
+VRB|Vero Beach||US
+VRC|Virac||PH
+VRL|Vila Real||PT
+VRN|Caselle (VR)|Verona Villafranca Valerio Catullo|IT|1
+VSA|Villahermosa|Carlos Rovirosa Pérez|MX|1
+VSE|Viseu|Aerodromo Goncalves Lobato (Viseu|PT
+VST|Stockholm / Västerås|Stockholm Västerås|SE|1
+VTE|Vientiane|Wattay|LA|1
+VTU|Las Tunas|Hermanos Ameijeiras|CU
+VTZ|Visakhapatnam|Alluri Sitarama Raju|IN|1
+VUP|Valledupar|Alfonso López Pumarejo|CO
+VUS|Velikiy Ustyug||RU
+VVC|Villavicencio|Vanguardia|CO
+VVI|Santa Cruz de la Sierra|Viru Viru|BO|2|Santa Cruz
+VVO|Artyom|Vladivostok|RU|1
+VVZ|Illizi|Illizi Takhamalt|DZ
+VXC|Lichinga||MZ
+VXE|São Pedro|Cesaria Evora|CV|1
+VXO|Växjö|Växjö Kronoberg|SE
+VYI|Vilyuisk||RU
+WAE|Wadi Al Dawasir||SA
+WAG|Wanganui||NZ
+WAW|Varsóvia|Warsaw Chopin|PL|2|Warsaw
+WBM|Wapenamanda||PG
+WDH|Windhoek|Hosea Kutako|NA|1
+WDS|Shiyan (Maojian)|Shiyan Wudangshan|CN
+WEF|Weifang (Kuiwen)|Weifang Nanyuan|CN
+WEH|Weihai|Weihai Dashuibo|CN
+WEI|Weipa||AU
+WGA|Forest Hill|Wagga Wagga|AU
+WGE|Walgett Airport|Walgett|AU
+WGN|Shaoyang (Wugang)|Shaoyang Wugang|CN
+WHA|Wuhu|Wuhu Xuanzhou|CN
+WHK|Whakatāne||NZ
+WIC|Wick|Wick John O'Groats|GB
+WIL|Nairobi|Nairobi Wilson|KE
+WIN|Winton Airport|Winton|AU
+WJR|Wajir||KE
+WJU|Wonju||KR
+WKA|Wanaka||NZ
+WKJ|Wakkanai||JP
+WKK|Aleknagik|Aleknagik / New|US
+WLG|Wellington||NZ|1
+WLS|Wallis Island|Hihifo|WF|1
+WMI|Nowy Dwór Mazowiecki|Warsaw Modlin|PL|1
+WMN|Maroantsetra||MG
+WMT|Zunyi|Zunyi Maotai|CN
+WMX|Wamena||ID
+WNI|Wangi-wangi Island|Matahora|ID
+WNP|Naga||PH
+WNR|Windorah||AU
+WNS|Nawabashah|Shaheed Benazirabad|PK
+WNZ|Wenzhou (Longwan)|Wenzhou Longwan|CN|1
+WOS|Wonsan|Wonsan Kalma|KP
+WRE|Whangarei||NZ
+WRG|Wrangell||US
+WRO|Wrocław|Copernicus Wrocław|PL|1
+WSI|Sydney|Western Sydney International (Nancy-Bird Walton)|AU|1
+WST|Westerly|Westerly State|US
+WSZ|Westport||NZ
+WTB|Toowoomba|Toowoomba Wellcamp|AU|1
+WUA|Wuhai||CN
+WUH|Wuhan (Huangpi)|Wuhan Tianhe|CN|1
+WUN|Wiluna Airport|Wiluna|AU
+WUS|Wuyishan|Nanping Wuyishan|CN
+WUU|Wau||SS
+WUX|Wuxi|Sunan Shuofang|CN|1
+WUZ|Tangbu|Wuzhou Xijiang|CN
+WVB|Walvis Bay(Rooikop)|Walvis Bay|NA|1
+WWK|Wewak||PG
+WYA|Whyalla||AU
+WYS|West Yellowstone|Yellowstone|US
+XAI|Xinyang|Xinyang Minggang|CN
+XAP|Chapecó|Serafin Enoss Bertaso|BR
+XBJ|Birjand||IR|1
+XCH|Flying Fish Cove|Christmas Island|CX
+XCR|Chalons en Champagne|Chalons Vatry|FR
+XFN|Xiangyang (Xiangzhou)|Xiangyang Liuji|CN
+XIC|Liangshan (Xichang)|Xichang Qingshan|CN
+XIL|Xilinhot||CN
+XIY|Xi'an|Xi'an Xianyang|CN|1
+XKS|Kasabonika||CA
+XMH|Manihi Airport|Manihi|PF
+XMN|Xiamen|Xiamen Gaoqi|CN|1
+XMS|Macas|Coronel E Carvajal|EC
+XNA|Fayetteville/Springdale/Rogers|Northwest Arkansas National|US
+XNN|Haidong (Huzhu Tu Autonomous County)|Xining Caojiabao|CN|1
+XPL|Palmerola||HN|1
+XQP|Quepos|Quepos Managua|CR
+XQU|Qualicum Beach||CA
+XRY|Jerez de la Frontera|Jerez|ES
+XSC|South Caicos||TC
+XSP|Seletar||SG
+XTG|Thargomindah||AU
+XUZ|Xuzhou|Xuzhou Guanyin|CN
+XWA|Williston|Williston Basin|US
+YAA|Anahim Lake||CA
+YAG|Fort Frances||CA
+YAK|Yakutat||US
+YAM|Sault Ste Marie||CA
+YAP|Yap Island|Yap|FM|1
+YAY|St. Anthony||CA
+YAZ|Tofino|Tofino / Long Beach|CA
+YBC|Baie-Comeau||CA
+YBG|Saguenay|Saguenay-Bagotville|CA
+YBK|Baker Lake||CA
+YBL|Campbell River||CA
+YBP|Yibin (Cuiping)|Yibin Wuliangye|CN
+YBR|Brandon||CA
+YBX|Blanc-Sablon|Lourdes-de-Blanc-Sablon|CA
+YBY|Bonnyville||CA
+YCB|Cambridge Bay||CA
+YCD|Nanaimo||CA
+YCG|Castlegar|Castlegar/West Kootenay|CA
+YCM|Niagara-on-the-Lake|Niagara District|CA
+YCU|Yuncheng (Yanhu)|Yuncheng Yanhu|CN|1
+YDA|Dawson City||CA
+YDF|Deer Lake||CA
+YDN|Dauphin|Dauphin Barker|CA
+YEG|Edmonton||CA|1
+YEI|Yenişehir|Bursa Yenişehir|TR
+YEV|Inuvik|Inuvik Mike Zubko|CA
+YFB|Iqaluit||CA
+YFC|Fredericton||CA
+YFS|Fort Simpson||CA
+YGJ|Yonago|Yonago Kitaro|JP
+YGL|La Grande Rivière||CA
+YGP|Gaspé|Michel-Pouliot Gaspé|CA
+YGR|Les Îles-de-la-Madeleine|Îles-de-la-Madeleine|CA
+YGV|Havre-Saint-Pierre||CA
+YGW|Kuujjuarapik||CA
+YHM|Hamilton|John C. Munro Hamilton|CA|1
+YHU|Montréal|Montréal / Saint-Hubert Metropolitan|CA
+YHY|Hay River|Hay River / Merlyn Carter|CA
+YHZ|Halifax|Halifax / Stanfield|CA|1
+YIA|Yogyakarta||ID|1
+YIC|Yichun|Yichun Mingyueshan|CN
+YIE|Arxan|Arxan Yi'ershi|CN
+YIF|St-Augustin|St Augustin|CA
+YIH|Yichang (Xiaoting)|Yichang Sanxia|CN
+YIN|Ili (Yining / Ghulja)|Ili Yining|CN
+YIV|Island Lake||CA
+YIW|Yiwu/Jinhua|Yiwu|CN|1
+YKA|Kamloops|Kamloops John Moose Fulton Field|CA
+YKF|Breslau|Region of Waterloo|CA
+YKH|Yingkou (Laobian)|Yingkou Lanqi|CN
+YKL|Schefferville||CA
+YKM|Yakima|Yakima Air Terminal McAllister Field|US
+YKO|Hakkari|Hakkari Yüksekova|TR
+YKS|Yakutsk|Platon Oyunsky Yakutsk|RU|1
+YLK|Barrie|Barrie-Lake Simcoe|CA
+YLL|Lloydminster||CA
+YLW|Kelowna||CA|1
+YLX|Yulin|Yulin Fumian|CN
+YMM|Fort McMurray||CA
+YMO|Moosonee||CA
+YMS|Yurimaguas|Moises Benzaquen Rengifo|PE
+YMT|Chibougamau|Chapais|CA
+YMX|Montréal|Montreal Mirabel|CA
+YNA|Natashquan||CA
+YNB|Yanbu|Prince Abdulmohsen Bin Abdulaziz|SA|1
+YND|Gatineau|Ottawa / Gatineau|CA
+YNJ|Yanji|Yanji Chaoyangchuan|CN
+YNL|Points North Landing||CA
+YNT|Yantai|Yantai Penglai|CN|1
+YNY|Gonghang-ro|Yangyang|KR|1
+YNZ|Yancheng (Tinghu)|Yancheng Nanyang|CN|1
+YOJ|High Level||CA
+YOL|Yola||NG
+YOW|Ottawa|Ottawa Macdonald-Cartier|CA|1
+YPA|Prince Albert|Prince Albert Glass Field|CA
+YPE|Peace River||CA
+YPL|Pickle Lake||CA
+YPN|Port-Menier||CA
+YPQ|Peterborough||CA
+YPR|Prince Rupert||CA
+YPW|Powell River||CA
+YPX|Puvirnituq||CA
+YPY|Fort Chipewyan||CA
+YPZ|Burns Lake||CA
+YQA|Gravenhurst|Muskoka|CA
+YQB|Quebec|Quebec Jean Lesage|CA|2
+YQD|The Pas||CA
+YQG|Windsor||CA|1
+YQH|Watson Lake||CA
+YQK|Kenora||CA
+YQL|Lethbridge|Lethbridge County|CA
+YQM|Moncton|Greater Moncton Roméo LeBlanc|CA
+YQN|Nakina||CA
+YQQ|Comox|Comox Valley|CA
+YQR|Regina||CA
+YQT|Thunder Bay||CA
+YQU|Grande Prairie||CA
+YQX|Gander||CA
+YQY|Sydney|Sydney / J.A. Douglas McCurdy|CA
+YQZ|Quesnel||CA
+YRB|Resolute Bay||CA
+YRJ|Roberval||CA
+YRL|Red Lake||CA
+YRT|Rankin Inlet||CA
+YSB|Sudbury||CA
+YSF|Stony Rapids||CA
+YSJ|Saint John||CA
+YSM|Fort Smith||CA
+YSQ|Qian Gorlos Mongol Autonomous County|Songyuan Chaganhu|CN
+YTH|Thompson||CA
+YTS|Timmins|Timmins/Victor M. Power|CA
+YTY|Yangzhou|Yangzhou Taizhou|CN
+YTZ|Toronto|Billy Bishop Toronto City|CA|2
+YUL|Montreal|Montreal / Pierre Elliott Trudeau|CA|2|Montréal
+YUM|Yuma||US
+YUS|Yushu (Batang)|Yushu Batang|CN
+YUX|Sanirajak|Hall Beach|CA
+YUY|Rouyn-Noranda|Rouyn Noranda|CA
+YVB|Bonaventure||CA
+YVC|La Ronge||CA
+YVO|Val-d'Or||CA
+YVP|Kuujjuaq||CA
+YVQ|Norman Wells||CA
+YVR|Vancouver||CA|1
+YVV|Wiarton||CA
+YWG|Winnipeg|Winnipeg / James Armstrong Richardson|CA|1
+YWK|Wabush||CA
+YWL|Williams Lake||CA
+YXC|Cranbrook|Cranbrook/Canadian Rockies|CA
+YXE|Saskatoon|Saskatoon John G. Diefenbaker|CA|1
+YXH|Medicine Hat||CA
+YXJ|Fort Saint John|Fort St John / North Peace|CA
+YXL|Sioux Lookout||CA
+YXS|Prince George|Prince George (International)|CA
+YXT|Terrace|Northwest|CA
+YXU|London||CA
+YXX|Abbotsford||CA
+YXY|Whitehorse|Whitehorse / Erik Nielsen|CA
+YYA|Yueyang (Yueyanglou)|Yueyang Sanhe|CN
+YYB|North Bay|North Bay Jack Garland|CA
+YYC|Calgary||CA|1
+YYD|Smithers||CA
+YYE|Fort Nelson||CA
+YYF|Penticton||CA
+YYG|Charlottetown||CA
+YYJ|Victoria||CA|1
+YYL|Lynn Lake||CA
+YYQ|Churchill||CA
+YYR|Goose Bay||CA
+YYT|St. John's||CA|1
+YYY|Mont-Joli|Mont Joli|CA
+YYZ|Toronto|Toronto Pearson|CA|2
+YZF|Yellowknife||CA
+YZP|Sandspit||CA
+YZS|Coral Harbour||CA
+YZT|Port Hardy||CA
+YZU|Whitecourt||CA
+YZV|Sept-Îles||CA
+YZY|Zhangye (Ganzhou)|Zhangye Ganzhou|CN
+ZAD|Zadar||HR|1
+ZAG|Velika Gorica|Zagreb Franjo Tuđman|HR|1
+ZAH|Zahedan||IR|1
+ZAL|Valdivia|Pichoy|CL
+ZAM|Zamboanga||PH|1
+ZAT|Zhaotong|Zhaotong Zhaoyang|CN
+ZAZ|Zaragoza||ES|1
+ZBF|South Tetagouche|Bathurst|CA
+ZBR|Konarak|Chabahar Konarak|IR
+ZCL|Zacatecas|General Leobardo C. Ruiz|MX
+ZCO|Temuco|La Araucanía|CL|1
+ZEL|Bella Bella|Bella Bella (Campbell Island)|CA
+ZHA|Zhanjiang|Zhanjiang Wuchuan|CN|1
+ZHY|Zhongwei (Shapotou)|Zhongwei Shapotou|CN
+ZIA|Moscow|Zhukovsky|RU|1
+ZIG|Ziguinchor||SN
+ZIH|Ixtapa|Ixtapa-Zihuatanejo|MX|1
+ZIX|Zhigansk||RU
+ZKP|Zyryanka||RU
+ZLO|Manzanillo|Playa de Oro|MX
+ZMT|Masset||CA
+ZND|Zinder||NE
+ZNE|Newman||AU
+ZNZ|Zanzibar|Abeid Amani Karume|TZ|1
+ZOS|Osorno|Cañal Bajo Carlos Hott Siebert|CL
+ZQN|Queenstown||NZ|1
+ZQZ|Zhangjiakou|Zhangjiakou Ningyuan|CN
+ZRH|Zurique|Zürich|CH|2|Zurich
+ZSA|San Salvador||BS|1
+ZSE|Saint-Pierre|Saint-Pierre Pierrefonds|RE|1
+ZSJ|Sandy Lake||CA
+ZTH|Zakynthos||GR|1
+ZUH|Zhuhai (Jinwan)|Zhuhai Jinwan|CN|1
+ZYI|Zunyi|Zunyi Xinzhou|CN
+ZYL|Sylhet|Osmany|BD|1</script>
+<script type="application/json" id="snap">{"q":{"from":"São Paulo (SAO)","to":"Lisboa (LIS)","when":"year","trip":"rt","nmin":"7","nmax":"10","d1":"","d2":"","flex":"3","ad":"1","ch":"0","direct":false,"bag":false,"self":false,"air":"LA,JJ"},"ms":[{"a":"2027-01-01","b":"2027-01-31","st":"ok","f":[{"price":5548,"url":"https://kiwi.com/u/kp72z2pbvg","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-25T17:55:00","b":"2027-01-26T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-04T08:50:00","b":"2027-02-04T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5548,"url":"https://kiwi.com/u/v3gqp4t59z","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-25T17:55:00","b":"2027-01-26T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-04T13:50:00","b":"2027-02-04T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":5548,"url":"https://kiwi.com/u/p4g66jyyzh","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-26T22:40:00","b":"2027-01-27T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-06T08:50:00","b":"2027-02-06T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71400},{"price":5548,"url":"https://kiwi.com/u/6xvhwzwfg8","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-26T22:40:00","b":"2027-01-27T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-05T14:35:00","b":"2027-02-05T21:45:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71400},{"price":5548,"url":"https://kiwi.com/u/vh9z9673j4","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-26T22:40:00","b":"2027-01-27T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-05T08:50:00","b":"2027-02-05T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71400},{"price":5548,"url":"https://kiwi.com/u/d2rxnp23bz","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-30T22:10:00","b":"2027-01-31T10:55:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-08T08:50:00","b":"2027-02-08T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71700},{"price":5548,"url":"https://kiwi.com/u/pz49ry59ur","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-26T22:40:00","b":"2027-01-27T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-06T13:50:00","b":"2027-02-06T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71700},{"price":5548,"url":"https://kiwi.com/u/hm32664dcc","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-01-30T22:10:00","b":"2027-01-31T10:55:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-02-08T13:50:00","b":"2027-02-08T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":72000}]},{"a":"2027-02-01","b":"2027-02-28","st":"ok","f":[{"price":4913,"url":"https://kiwi.com/u/dq5zt49mn4","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-02T08:50:00","b":"2027-03-02T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":4914,"url":"https://kiwi.com/u/jq3kuv955u","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-25T17:55:00","b":"2027-02-26T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-06T08:50:00","b":"2027-03-06T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":4914,"url":"https://kiwi.com/u/xkx9tw8sng","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-01T08:50:00","b":"2027-03-01T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":4914,"url":"https://kiwi.com/u/rwnjdygwny","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-03T08:50:00","b":"2027-03-03T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":4914,"url":"https://kiwi.com/u/2rmjzkjwhz","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-25T17:55:00","b":"2027-02-26T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-06T13:50:00","b":"2027-03-06T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":4914,"url":"https://kiwi.com/u/wd6rnpmdbs","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-02T13:50:00","b":"2027-03-02T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":4914,"url":"https://kiwi.com/u/qr3xrqh5yh","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-03T13:50:00","b":"2027-03-03T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":4914,"url":"https://kiwi.com/u/gubsd7ssx5","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-02-20T17:50:00","b":"2027-02-21T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-01T13:50:00","b":"2027-03-01T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100}]},{"a":"2027-03-01","b":"2027-03-31","st":"ok","f":[{"price":4913,"url":"https://kiwi.com/u/rdjmvxs7ks","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-08T17:55:00","b":"2027-03-09T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-19T08:50:00","b":"2027-03-19T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":4913,"url":"https://kiwi.com/u/usbkwrr3b9","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-08T17:55:00","b":"2027-03-09T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-19T14:35:00","b":"2027-03-19T21:45:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":4914,"url":"https://kiwi.com/u/t8b4xpkbb7","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-26T17:55:00","b":"2027-03-27T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-04T09:40:00","b":"2027-04-04T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69300},{"price":4914,"url":"https://kiwi.com/u/uj9nzk6m3x","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-19T17:55:00","b":"2027-03-20T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-29T09:40:00","b":"2027-03-29T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69300},{"price":4914,"url":"https://kiwi.com/u/rggvz9zupt","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-19T17:55:00","b":"2027-03-20T06:20:00","d":33900,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-30T09:25:00","b":"2027-03-30T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69300},{"price":4914,"url":"https://kiwi.com/u/yrcq3hzd7q","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-23T17:50:00","b":"2027-03-24T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-03-31T09:30:00","b":"2027-03-31T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":4914,"url":"https://kiwi.com/u/m89c9usfqy","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-29T17:40:00","b":"2027-03-30T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-06T09:25:00","b":"2027-04-06T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":4914,"url":"https://kiwi.com/u/dmmrwvm3z2","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-03-28T17:40:00","b":"2027-03-29T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-08T09:35:00","b":"2027-04-08T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-04-01","b":"2027-04-30","st":"ok","f":[{"price":4959,"url":"https://kiwi.com/u/jbumgfjux9","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-06T17:40:00","b":"2027-04-07T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-16T09:25:00","b":"2027-04-16T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":4959,"url":"https://kiwi.com/u/vffmq6j4vs","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-28T17:40:00","b":"2027-04-29T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-08T09:40:00","b":"2027-05-08T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":4959,"url":"https://kiwi.com/u/km4xfjqmb2","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-28T17:40:00","b":"2027-04-29T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-08T14:50:00","b":"2027-05-08T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":4959,"url":"https://kiwi.com/u/57sfbnstp6","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-06T17:40:00","b":"2027-04-07T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-16T14:50:00","b":"2027-04-16T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":4959,"url":"https://kiwi.com/u/xrn5wgnkht","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-06T22:40:00","b":"2027-04-07T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-16T14:50:00","b":"2027-04-16T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":72000},{"price":4976,"url":"https://kiwi.com/u/32sb6nj44f","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-06T22:40:00","b":"2027-04-07T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-16T09:25:00","b":"2027-04-16T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5208,"url":"https://kiwi.com/u/35fy99bhrd","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-08T17:40:00","b":"2027-04-09T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-16T09:25:00","b":"2027-04-16T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5208,"url":"https://kiwi.com/u/g6tzymf2w9","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-04-01T17:40:00","b":"2027-04-02T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-04-12T09:40:00","b":"2027-04-12T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-05-01","b":"2027-05-31","st":"ok","f":[{"price":4959,"url":"https://kiwi.com/u/6tvu7nnum8","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-03T22:40:00","b":"2027-05-04T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-14T14:50:00","b":"2027-05-14T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":72000},{"price":4976,"url":"https://kiwi.com/u/ufgjd34q57","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-03T22:40:00","b":"2027-05-04T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-14T09:25:00","b":"2027-05-14T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5067,"url":"https://kiwi.com/u/75nuws8byb","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","FOR","LIS"],"a":"2027-05-03T00:05:00","b":"2027-05-03T17:00:00","d":46500,"s":1,"c":["LATAM Airlines"],"f":"LA4776, LA8150","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-11T09:25:00","b":"2027-05-11T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":81900},{"price":5208,"url":"https://kiwi.com/u/ht4g2r6ts3","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-05T17:40:00","b":"2027-05-06T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-16T09:40:00","b":"2027-05-16T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5209,"url":"https://kiwi.com/u/hvnryt96w4","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-10T22:40:00","b":"2027-05-11T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-18T09:25:00","b":"2027-05-18T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5209,"url":"https://kiwi.com/u/n9h4zsubq7","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-10T22:40:00","b":"2027-05-11T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-18T14:50:00","b":"2027-05-18T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":72000},{"price":5216,"url":"https://kiwi.com/u/ymujxhunn3","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-03T22:40:00","b":"2027-05-04T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-11T09:25:00","b":"2027-05-11T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5216,"url":"https://kiwi.com/u/u6ukuutxuf","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-05-03T22:40:00","b":"2027-05-04T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-05-11T14:50:00","b":"2027-05-11T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":72000}]},{"a":"2027-06-01","b":"2027-06-30","st":"ok","f":[{"price":5441,"url":"https://kiwi.com/u/7x7d2p2yb9","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-07T17:40:00","b":"2027-06-08T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-17T09:35:00","b":"2027-06-17T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/6cr3c4u8cp","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-01T17:40:00","b":"2027-06-02T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-10T09:35:00","b":"2027-06-10T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/rt4g9gqzgs","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-01T17:40:00","b":"2027-06-02T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-11T08:55:00","b":"2027-06-11T14:45:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/hqpr6hbmj6","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-08T17:40:00","b":"2027-06-09T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-16T09:30:00","b":"2027-06-16T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/4guykzy868","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-01T17:40:00","b":"2027-06-02T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-11T14:50:00","b":"2027-06-11T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":5442,"url":"https://kiwi.com/u/pfjt3s32rs","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-07T22:40:00","b":"2027-06-08T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-17T09:35:00","b":"2027-06-17T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5442,"url":"https://kiwi.com/u/rmryxft49z","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-08T22:40:00","b":"2027-06-09T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-16T09:30:00","b":"2027-06-16T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5442,"url":"https://kiwi.com/u/8f5mc9kc7k","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-06-01T22:40:00","b":"2027-06-02T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-06-10T09:35:00","b":"2027-06-10T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500}]},{"a":"2027-07-01","b":"2027-07-31","st":"ok","f":[{"price":6149,"url":"https://kiwi.com/u/d5b9xuzd26","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-31T17:40:00","b":"2027-08-01T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-10T06:35:00","b":"2027-08-10T17:50:00","d":54900,"s":1,"c":["LATAM Airlines"],"f":"LA1533, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":89100},{"price":6332,"url":"https://kiwi.com/u/ssugp5h9kd","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-29T17:40:00","b":"2027-07-30T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-09T06:35:00","b":"2027-08-09T17:50:00","d":54900,"s":1,"c":["LATAM Airlines"],"f":"LA1533, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":89100},{"price":6332,"url":"https://kiwi.com/u/c2hyvgqvnm","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-30T22:40:00","b":"2027-07-31T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-09T06:35:00","b":"2027-08-09T17:50:00","d":54900,"s":1,"c":["LATAM Airlines"],"f":"LA1533, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":90000},{"price":6332,"url":"https://kiwi.com/u/wqjkuq2hwm","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-29T22:40:00","b":"2027-07-30T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-09T06:35:00","b":"2027-08-09T17:50:00","d":54900,"s":1,"c":["LATAM Airlines"],"f":"LA1533, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":90000},{"price":6343,"url":"https://kiwi.com/u/sdg8gtu6mn","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-31T17:40:00","b":"2027-08-01T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-10T08:25:00","b":"2027-08-10T17:50:00","d":48300,"s":1,"c":["LATAM Airlines"],"f":"LA1595, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":82500},{"price":6343,"url":"https://kiwi.com/u/6xkwfmgy5u","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-30T17:40:00","b":"2027-07-31T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","MAD","GRU"],"a":"2027-08-09T06:35:00","b":"2027-08-09T17:50:00","d":54900,"s":1,"c":["LATAM Airlines"],"f":"LA1533, LA1525","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":89100},{"price":6357,"url":"https://kiwi.com/u/n2ztzqbs9j","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-05T17:40:00","b":"2027-07-06T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-07-13T09:25:00","b":"2027-07-13T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":6365,"url":"https://kiwi.com/u/qwt8tbmnh4","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-07-04T17:40:00","b":"2027-07-05T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-07-13T09:25:00","b":"2027-07-13T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-08-01","b":"2027-08-31","st":"ok","f":[{"price":5434,"url":"https://kiwi.com/u/nkmdd8wwk3","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-07T17:40:00","b":"2027-08-08T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-18T09:30:00","b":"2027-08-18T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5434,"url":"https://kiwi.com/u/2bcqm3mkdz","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-10T17:40:00","b":"2027-08-11T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-18T09:30:00","b":"2027-08-18T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/p27hkzcpvy","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-13T17:40:00","b":"2027-08-14T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-24T09:25:00","b":"2027-08-24T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/jgn5w3wtjf","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-10T22:40:00","b":"2027-08-11T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-18T09:30:00","b":"2027-08-18T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5441,"url":"https://kiwi.com/u/2jk6ps9mc8","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-19T17:40:00","b":"2027-08-20T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-30T09:40:00","b":"2027-08-30T15:30:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/6wkckv3xhv","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-21T17:40:00","b":"2027-08-22T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-09-01T09:30:00","b":"2027-09-01T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/37xz2qv3wv","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-17T17:40:00","b":"2027-08-18T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-25T09:30:00","b":"2027-08-25T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/pwng8zxjz8","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-08-20T17:40:00","b":"2027-08-21T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-08-28T09:25:00","b":"2027-08-28T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-09-01","b":"2027-09-30","st":"ok","f":[{"price":5434,"url":"https://kiwi.com/u/2qhdqdqv9x","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-22T17:40:00","b":"2027-09-23T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-02T09:25:00","b":"2027-10-02T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5434,"url":"https://kiwi.com/u/ygxxjw4f5v","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-21T17:40:00","b":"2027-09-22T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-09-29T09:30:00","b":"2027-09-29T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/n8butw72xh","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-24T17:40:00","b":"2027-09-25T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-05T09:25:00","b":"2027-10-05T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/s8gr5dd4ky","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-24T17:40:00","b":"2027-09-25T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-03T09:25:00","b":"2027-10-03T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/yzpqxmr7rf","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-21T22:40:00","b":"2027-09-22T12:25:00","d":35100,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-09-29T09:30:00","b":"2027-09-29T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70500},{"price":5441,"url":"https://kiwi.com/u/dtqwqvhrpv","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-28T17:40:00","b":"2027-09-29T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-08T09:25:00","b":"2027-10-08T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/5r63vyq6m7","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-24T17:40:00","b":"2027-09-25T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-02T09:25:00","b":"2027-10-02T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5442,"url":"https://kiwi.com/u/gsgssugbx5","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-09-21T17:40:00","b":"2027-09-22T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-09-30T09:35:00","b":"2027-09-30T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-10-01","b":"2027-10-31","st":"ok","f":[{"price":5434,"url":"https://kiwi.com/u/wgcu2pcnf5","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-06T17:40:00","b":"2027-10-07T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-15T09:25:00","b":"2027-10-15T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5434,"url":"https://kiwi.com/u/u94k29cm4z","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-04T17:40:00","b":"2027-10-05T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-13T09:30:00","b":"2027-10-13T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5434,"url":"https://kiwi.com/u/7c3s8t9w43","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-11T17:40:00","b":"2027-10-12T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-20T09:30:00","b":"2027-10-20T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5434,"url":"https://kiwi.com/u/nk77n8uvbv","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-15T17:40:00","b":"2027-10-16T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-23T09:25:00","b":"2027-10-23T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/3umpnys3dt","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-15T17:40:00","b":"2027-10-16T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-26T09:25:00","b":"2027-10-26T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5436,"url":"https://kiwi.com/u/ucwf5h74vj","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-18T17:40:00","b":"2027-10-19T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-26T09:25:00","b":"2027-10-26T15:15:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/63wcptywzd","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-16T17:40:00","b":"2027-10-17T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-27T09:30:00","b":"2027-10-27T15:20:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600},{"price":5441,"url":"https://kiwi.com/u/wxvcuyqx6v","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-10-19T17:40:00","b":"2027-10-20T07:10:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-10-28T09:35:00","b":"2027-10-28T15:25:00","d":35400,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":69600}]},{"a":"2027-11-01","b":"2027-11-30","st":"ok","f":[{"price":5441,"url":"https://kiwi.com/u/hnmwr7g92s","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T17:50:00","b":"2027-11-06T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-14T08:50:00","b":"2027-11-14T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":5441,"url":"https://kiwi.com/u/hrj3pg9mrj","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T17:50:00","b":"2027-11-06T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-13T08:50:00","b":"2027-11-13T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":70800},{"price":5441,"url":"https://kiwi.com/u/7g5s5t7mm6","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T17:50:00","b":"2027-11-06T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-13T13:50:00","b":"2027-11-13T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":5441,"url":"https://kiwi.com/u/tmzb7b4bp5","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T17:50:00","b":"2027-11-06T06:20:00","d":34200,"s":0,"c":["LATAM Airlines"],"f":"LA8146","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-14T13:50:00","b":"2027-11-14T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71100},{"price":5442,"url":"https://kiwi.com/u/35bdyy7ujv","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T22:40:00","b":"2027-11-06T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-13T08:50:00","b":"2027-11-13T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71400},{"price":5442,"url":"https://kiwi.com/u/bbsp7635v6","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T22:40:00","b":"2027-11-06T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-14T08:50:00","b":"2027-11-14T16:00:00","d":36600,"s":0,"c":["LATAM Airlines"],"f":"LA8147","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71400},{"price":5442,"url":"https://kiwi.com/u/u4yrjfsvjb","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T22:40:00","b":"2027-11-06T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-13T13:50:00","b":"2027-11-13T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71700},{"price":5442,"url":"https://kiwi.com/u/r7uf9299bj","bag":{"personalItem":1,"cabinBag":0,"checkedBag":0},"o":{"r":["GRU","LIS"],"a":"2027-11-05T22:40:00","b":"2027-11-06T11:20:00","d":34800,"s":0,"c":["LATAM Airlines"],"f":"LA8148","fc":"São Paulo","tc":"Lisboa","tk":"Portugal","w":[]},"i":{"r":["LIS","GRU"],"a":"2027-11-14T13:50:00","b":"2027-11-14T21:05:00","d":36900,"s":0,"c":["LATAM Airlines"],"f":"LA8149","fc":"Lisboa","tc":"São Paulo","tk":"Brasil","w":[]},"t":71700}]},{"a":"2027-12-01","b":"2027-12-31","st":"ok","f":[]}],"sel":1,"dates":null,"at":1798138596957,"alt":{"p":4406,"c":"Azul","n":true}}</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],ML=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],W=['dom','seg','ter','qua','qui','sex','sáb'];
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR'),cap=s=>s[0].toUpperCase()+s.slice(1);
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dmy=s=>s.split('-').reverse().join('/');
+const day=s=>{const[y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=day(s);return W[d.getDay()]+', '+d.getDate()+' '+M[d.getMonth()]},hm=s=>s.slice(11,16),dur=s=>Math.floor(s/3600)+'h'+p2(Math.round(s%3600/60));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* --- Cidades e aeroportos (OurAirports, domínio público) --- */
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const land=(()=>{try{const d=new Intl.DisplayNames('pt-BR',{type:'region'});return c=>d.of(c)}catch{return c=>c}})();
+const GR={SAO:'GRU CGH VCP',RIO:'GIG SDU',BUE:'EZE AEP',LON:'LHR LGW STN LTN LCY',PAR:'CDG ORY BVA',NYC:'JFK EWR LGA',MIL:'MXP LIN BGY',ROM:'FCO CIA',TYO:'HND NRT',WAS:'IAD DCA BWI',CHI:'ORD MDW',OSA:'KIX ITM',SEL:'ICN GMP',BJS:'PEK PKX',SHA:'PVG SHA'};
+const DB=$('air-db').textContent.split('\n').map(l=>{const[k,c,n='',cc,big,alt='']=l.split('|');return{k,c,n,cc,big:+big||0,alt}}),BY=Object.fromEntries(DB.map(a=>[a.k,a]));
+const IN={};for(const[g,m]of Object.entries(GR)){const l=m.split(' ').filter(k=>BY[k]);l.forEach(k=>IN[k]=g);const f=BY[l[0]];DB.push({k:g,c:f.c,n:'Todos os aeroportos',cc:f.cc,big:2,alt:f.alt,all:l})}
+const CITY=Object.fromEntries(DB.filter(a=>a.all).map(a=>[a.k,a]));
+for(const a of DB){a.p=land(a.cc)||a.cc;a.nc=norm(a.c);a.x=[a.nc,norm(a.alt),norm(a.n)];a.np=norm(a.p)}
+const POP='SAO RIO BSB CNF SSA REC FOR POA CWB FLN LIS MIA BUE SCL'.split(' ').map(k=>CITY[k]||BY[k]).filter(Boolean);
+const label=a=>a.c+' ('+a.k+')';
+function find(t){const s=norm(t);if(!s)return POP;const o=[];
+  for(const a of DB){let v=0;if(a.k.toLowerCase()==s)v=100;else if(a.nc==s||a.x[1]==s)v=90;else if(a.nc.startsWith(s))v=70;else if(a.x[1]&&a.x[1].startsWith(s))v=60;else if(a.x.some(x=>(' '+x).includes(' '+s)))v=45;else if(s.length>3&&a.np.startsWith(s))v=30;else if(s.length>3&&a.x.some(x=>x.includes(s)))v=15;
+    if(v)o.push([v+(a.cc=='BR'?12:0)+a.big*8+(POP.includes(a)?6:0)+(a.all?6:0),a])}
+  o.sort((x,y)=>y[0]-x[0]||x[1].c.localeCompare(y[1].c));
+  const r=[],seen=new Set(),add=a=>{if(!seen.has(a.k)){seen.add(a.k);r.push(a)}};
+  for(const[,a]of o){add(a);if(a.all&&(a.nc.startsWith(s)||a.x[1].startsWith(s)||a.k.toLowerCase()==s))a.all.forEach(k=>add(BY[k]));if(r.length>11)break}return r}
+// texto do campo -> o que a busca entende: código entre parênteses, cidade conhecida ou o próprio texto
+function code(t){const m=/\(([A-Za-z]{3})\)\s*$/.exec(t);if(m)return m[1].toUpperCase();const s=norm(t);if(/^[a-z]{3}$/.test(s)&&(BY[s.toUpperCase()]||CITY[s.toUpperCase()]))return s.toUpperCase();
+  const a=find(t)[0];return a&&s&&(a.nc==s||a.x[1]==s)?a.k:t}
+function combo(id){const i=$(id),u=$(id+'-o');let L=[],at=-1;
+  const close=()=>{u.hidden=true;at=-1;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')};
+  const mark=n=>{at=n;[...u.children].forEach((e,k)=>e.setAttribute('aria-selected',k==n));if(L[n]){i.setAttribute('aria-activedescendant',id+'-'+n);u.children[n].scrollIntoView({block:'nearest'})}};
+  const open=t=>{L=find(t);u.innerHTML=L.length?L.map((a,k)=>`<li role="option" id="${id}-${k}" data-n="${k}" class="${!a.all&&L.some(x=>x.all&&x.k==IN[a.k])?'in':''}"><span>${esc(a.c)}<small>${esc([a.n,a.p].filter(Boolean).join(', '))}</small></span><b>${a.k}</b></li>`).join(''):'<li class="no" role="option" aria-disabled="true">Nenhum aeroporto com esse nome. Tente a cidade vizinha ou o código.</li>';u.hidden=false;u.scrollTop=0;i.setAttribute('aria-expanded','true');mark(t&&L.length?0:-1)};
+  const take=n=>{if(!L[n])return;i.value=label(L[n]);close();ls.set('rp-form',read())};
+  i.addEventListener('focus',()=>{i.select();open('')});i.addEventListener('click',()=>{if(u.hidden)open('')});i.addEventListener('input',()=>open(i.value));
+  i.addEventListener('keydown',e=>{const n=L.length;if(e.key=='Escape')close();else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(u.hidden)open('');else if(n)mark(e.key=='ArrowDown'?(at+1)%n:(at<=0?n:at)-1)}else if(e.key=='Enter'&&!u.hidden&&at>=0){e.preventDefault();take(at)}else if(e.key=='Tab'&&!u.hidden&&at>=0)take(at)});
+  i.addEventListener('blur',()=>{close();const k=code(i.value),a=BY[k]||CITY[k];if(a&&i.value!=label(a)&&i.value.trim())i.value=label(a)});
+  u.addEventListener('mousedown',e=>e.preventDefault());u.addEventListener('click',e=>{const l=e.target.closest('[data-n]');if(l)take(+l.dataset.n)});}
+
+/* --- Fonte de preços: conector Kiwi.com no Claude, ou acesso direto fora dele --- */
+class Err extends Error{constructor(c,m){super(m||c);this.code=c}}
+let mcp;
+async function raw(a){
+  if(window.claude?.use){
+    mcp??=await claude.use('mcp');
+    if(!mcp){mcp=undefined;throw new Err('server_not_connected')}
+    const r=await mcp.callTool('Kiwi.com','search-flight',a);
+    let p=r.payload??r.structuredContent;if(typeof p=='string')p=JSON.parse(p);return p;
+  }
+  const r=await fetch('https://mcp.kiwi.com/',{method:'POST',signal:AbortSignal.timeout(45000),headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search-flight',arguments:a}})});
+  if(!r.ok){const e=new Err('http','HTTP '+r.status);e.retryable=r.status==429||r.status>499;throw e}
+  const t=await r.text(),l=t.split('\n').find(x=>x.startsWith('data:')),j=JSON.parse(l?l.slice(5):t);
+  if(j.error||j.result?.isError)throw new Err('tool_error',j.error?.message||j.result?.content?.[0]?.text);
+  return j.result.structuredContent??JSON.parse(j.result.content[0].text);
+}
+async function call(a){
+  for(let n=0;;n++)try{const p=await raw(a);if(p?.error)throw new Err('tool_error',p.error);return (p?.itineraries||[]).filter(i=>i.price>0&&i.outbound).map(slim).sort((x,y)=>Math.round(x.price)-Math.round(y.price)||x.t-y.t)}
+  catch(e){if(n<2&&(e.retryable||e.name=='TimeoutError'))await wait(Math.min(e.retryAfterMs||1500*(n+1),15000));else throw e}
+}
+// esperas entre voos: noite (inclui 3h da manhã), espera longa e troca de aeroporto
+function gaps(g){const o=[];for(let k=1;k<g.length;k++){const x=new Date(g[k-1].arrivalTime),y=new Date(g[k].departureTime),h=(y-x)/36e5,n=new Date(x);n.setHours(3,0,0,0);if(n<x)n.setDate(n.getDate()+1);
+  if(g[k-1].to!=g[k].from)o.push('Troca de aeroporto: '+g[k-1].to+' para '+g[k].from);if(h>=4&&n<y)o.push('Passa a noite em '+g[k].from+' ('+Math.round(h)+'h)');else if(h>=6)o.push('Espera de '+Math.round(h)+'h em '+g[k].from)}return o}
+const leg=l=>l&&{r:l.route,a:l.departureTime,b:l.arrivalTime,d:l.durationSeconds,s:l.stops,c:[...new Set((l.segments||[]).map(s=>s.carrierName||s.carrier))],f:(l.segments||[]).map(s=>s.flightNumber).join(', '),fc:l.segments?.[0]?.fromCity,tc:l.segments?.at(-1)?.toCity,tk:l.segments?.at(-1)?.toCountry,w:gaps(l.segments||[])};
+const slim=i=>({price:i.price,url:/^https:\/\//.test(i.bookingUrl)?i.bookingUrl:'',bag:i.baggage,o:leg(i.outbound),i:leg(i.inbound),t:i.totalDurationSeconds});
+async function pool(items,n,fn){let k=0;await Promise.all(Array.from({length:n},async()=>{while(k<items.length)await fn(items[k++])}))}
+
+/* --- Consulta --- */
+const F=['from','to','when','trip','nmin','nmax','d1','d2','flex','ad','ch','direct','bag','self','air'];
+const read=()=>Object.fromEntries(F.map(i=>[i,$(i).type=='checkbox'?$(i).checked:$(i).value.trim()]));
+const fill=q=>{for(const i of F)if(q&&i in q)$(i).type=='checkbox'?$(i).checked=q[i]:$(i).value=q[i];const n=$('nmin').value+'-'+$('nmax').value;$('dur').value=[...$('dur').options].some(o=>o.value==n)?n:'c';ui()};
+const base=q=>{const a={flyFrom:code(q.from),flyTo:code(q.to),currency:'BRL',locale:'pt',adults:+q.ad,children:+q.ch,allow_self_transfer:q.self,sort:'price'};
+  if(q.air)a.select_airlines=q.air;if(q.direct)a.max_sector_stopovers=0;
+  if(q.bag){a.adults_hold_bags=Array(+q.ad).fill(1);if(+q.ch)a.children_hold_bags=Array(+q.ch).fill(1)}return a};
+const nights=q=>q.trip=='rt'?{nights_in_dst_from:+q.nmin,nights_in_dst_to:+q.nmax}:{};
+const months=()=>{const n=new Date(),last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),s=last-n.getDate()<10?1:0;
+  return Array.from({length:12},(_,k)=>{const a=new Date(n.getFullYear(),n.getMonth()+s+k,1),b=new Date(a.getFullYear(),a.getMonth()+1,0);if(a<n)a.setTime(+new Date(n.getFullYear(),n.getMonth(),n.getDate()+1));return{a:iso(a),b:iso(b),st:'wait',f:[]}})};
+const pax=q=>{const n=+q.ad+ +q.ch;return n>1?'total para '+n+' pessoas':'por pessoa'};
+let all=false,LF=[],S={q:null,ms:[],sel:0,dates:null,at:0},run=0,cal=null,pick=null,busy=false;
+const good=()=>S.ms.filter(m=>m.f.length),best=()=>good().reduce((x,m)=>!x||m.f[0].price<x.f[0].price?m:x,null);
+const mn=m=>ML[+m.a.slice(5,7)-1],my=m=>mn(m)+' de '+m.a.slice(0,4);
+
+function err(e){const m=String(e.message||'');return e.name=='TimeoutError'?'A Kiwi demorou demais para responder.':e instanceof TypeError||/fetch|network|load failed/i.test(m)?'Não consegui falar com a Kiwi. Confira sua internet.':'A Kiwi não respondeu como esperado.'}
+// erro junto do campo, com foco nele
+function bad(id,m){const i=$(id),b=i.closest('[data-f],label');clean();i.closest('details')?.setAttribute('open','');i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby','ferr');b.insertAdjacentHTML('beforeend','<p class="ferr" id="ferr" role="alert">'+esc(m)+'</p>');i.focus({preventScroll:true});$(id+'-o')&&($(id+'-o').hidden=true,i.setAttribute('aria-expanded','false'));b.scrollIntoView({block:'center'})}
+function clean(){$('ferr')?.remove();document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')})}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const go=(id)=>$(id).scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'});
+const start=()=>{$('head').focus({preventScroll:true});go('res')};
+function step(n,t){$('pg').hidden=!t;if(t){$('pg').max=t;$('pg').value=n}}
+function say(h){$('note').hidden=!h;$('note').innerHTML=h||''}
+function fail(e){
+  if(['server_not_connected','needs_reauth','not_granted','capability_disabled','selection_required','consent_required','approval_required','server_not_found'].includes(e.code))
+    say('<b>Conecte a Kiwi.com para buscar preços ao vivo.</b> É gratuito e não pede cadastro: no Claude, abra <a href="https://claude.ai/customize/connectors">Personalizar → Conectores</a>, procure “Kiwi.com” e conecte. Depois volte aqui, busque de novo e permita o acesso.');
+  else say('<b class="err">A busca falhou.</b> '+err(e)+' <button type="button" class="lk" id="again">Tentar de novo</button>');
+}
+const fatal=e=>e.code&&!['tool_error','http','upstream_error','server_unavailable','rate_limited'].includes(e.code);
+
+async function yearSearch(q){
+  const id=++run;all=false;S={q,ms:months(),sel:-1,dates:null,at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  let err,done=0;
+  const one=async m=>{if(id!=run||(err&&fatal(err)))return;try{m.f=await call({...base(q),departureDate:dmy(m.a),departureDateTo:dmy(m.b),...nights(q)});m.st='ok'}catch(e){m.st='err';err=e}
+    if(id==run){done++;step(done,12);draw()}};
+  step(0,12);await one(S.ms[0]);await pool(S.ms.slice(1),4,one);
+  if(id!=run)return;
+  const b=best();
+  if(!b){if(err)fail(err);else say('<b>Nenhum voo encontrado.</b> Confira os nomes das cidades ou use o código do aeroporto (ex.: GRU). Se marcou “só voo direto”, tente sem ele.')}
+  else{S.sel=S.ms.indexOf(b);if(q.air)try{const a=(await call({...base({...q,air:''}),departureDate:dmy(b.a),departureDateTo:dmy(b.b),...nights(q)}))[0];if(id!=run)return;if(a)S.alt={p:a.price,c:a.o.c.join(' + '),n:!a.o.c.concat(a.i?.c||[]).every(c=>c.toLowerCase().includes(AN[q.air].toLowerCase()))}}catch{}
+    ls.set('rp-last',S);track();
+    const n=S.ms.filter(m=>m.st=='err').length;if(n)say('<b class="err">'+n+(n>1?' meses não responderam':' mês não respondeu')+'.</b> A comparação está incompleta; busque de novo para completar.')}
+  if(id!=run)return;S.bad=!b&&!!err;step(0,0);setBusy(false);draw();
+}
+async function dateSearch(q){
+  const id=++run,fx=+q.flex;$('pg').hidden=false;$('pg').removeAttribute('value');all=false;S={q,ms:[],sel:-1,dates:[],at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  // a janela de datas nunca começa no passado
+  const rng=s=>{const a=day(s),b=day(s),t=new Date();a.setDate(a.getDate()-fx);b.setDate(b.getDate()+fx);const h=new Date(t.getFullYear(),t.getMonth(),t.getDate());return[dmy(iso(a<h?h:a)),dmy(iso(b))]};
+  const a=base(q);[a.departureDate,a.departureDateTo]=rng(q.d1);if(q.trip=='rt')[a.returnDate,a.returnDateTo]=rng(q.d2);
+  try{const f=await call(a);if(id!=run)return;S.dates=f;if(!f.length)say('<b>Nenhum voo nessas datas.</b> Aumente a flexibilidade ou confira os nomes das cidades.');else ls.set('rp-last',S)}catch(e){if(id!=run)return;S.bad=true;fail(e)}
+  step(0,0);setBusy(false);draw();
+}
+async function calendar(){
+  const m=S.ms[S.sel];if(!m||busy)return;const id=run,q=S.q,c={m,d:{}};cal=c;pick=null;
+  const ds=[];for(let d=day(m.a);iso(d)<=m.b;d.setDate(d.getDate()+1))ds.push(iso(d));ds.forEach(d=>c.d[d]=null);draw();
+  let err;await pool(ds,4,async d=>{if(id!=run||cal!=c||(err&&fatal(err)))return;try{c.d[d]=await call({...base(q),departureDate:dmy(d),...nights(q)})}catch(e){c.d[d]='err';err=e}if(cal==c)drawCal()});
+  if(cal==c){c.done=true;if(err)fail(err);drawCal()}
+}
+function setBusy(b){busy=b;$('go').disabled=b;ui()}
+
+/* --- Links para o site da companhia (formatos sem documentação oficial; abrem a busca, não a tarifa) --- */
+const SITE={
+  LATAM(a,b,i,v,q,mi){return'https://www.latamairlines.com/br/pt/oferta-voos?'+new URLSearchParams({origin:a,destination:b,outbound:i+'T12:00:00.000Z',...(v&&{inbound:v+'T12:00:00.000Z'}),adt:q.ad,chd:q.ch,inf:0,trip:v?'RT':'OW',cabin:'Economy',redemption:!!mi,sort:'RECOMMENDED'})},
+  Azul(a,b,i,v,q){const us=s=>s.slice(5,7)+'/'+s.slice(8,10)+'/'+s.slice(0,4),p=[['c[0].ds',a],['c[0].std',us(i)],['c[0].as',b]];if(v)p.push(['c[1].ds',b],['c[1].std',us(v)],['c[1].as',a]);
+    p.push(['p[0].t','ADT'],['p[0].c',q.ad],['p[0].cp','false']);if(+q.ch)p.push(['p[1].t','CHD'],['p[1].c',q.ch],['p[1].cp','false']);p.push(['f.dl',3],['f.dr',3],['cc','BRL']);return'https://www.voeazul.com.br/br/pt/home/selecao-voo?'+new URLSearchParams(p)},
+  Gol(a,b,i,v,q){const br=s=>s.split('-').reverse().join('-');return'https://b2c.voegol.com.br/compra/busca-parceiros?'+new URLSearchParams({pv:'br',tipo:v?'RT':'OW',de:a,para:b,ida:br(i),...(v&&{volta:br(v)}),ADT:q.ad,CHD:q.ch,INF:0})}};
+const CO={LA:'LATAM',JJ:'LATAM',AD:'Azul',G3:'Gol'},METRO={GRU:'SAO',CGH:'SAO',VCP:'SAO',GIG:'RIO',SDU:'RIO'};
+const who=l=>{const s=[...new Set(l.f.split(', ').map(f=>CO[f.slice(0,2)]))];return s.length==1?s[0]:undefined};
+function sites(x,q,mi){
+  const o=x.o,i=x.i,A=o.r[0],B=o.r.at(-1),w=who(o),d=l=>l.a.slice(0,10);
+  if(!i)return w?[{n:w,t:'Abrir na '+w,u:SITE[w](A,B,d(o),null,q,mi)}]:[];
+  const wi=who(i);
+  if(w&&w==wi){const m=(p,z)=>p!=z&&w!='Gol'&&METRO[p]&&METRO[p]==METRO[z]?METRO[p]:p;return[{n:w,t:'Abrir na '+w,u:SITE[w](m(A,i.r.at(-1)),m(B,i.r[0]),d(o),d(i),q,mi)}]}
+  return[w&&{n:w,t:'Ida na '+w,u:SITE[w](A,B,d(o),null,q,mi)},wi&&{n:wi,t:'Volta na '+wi,u:SITE[wi](i.r[0],i.r.at(-1),d(i),null,q,mi)}].filter(Boolean);
+}
+// mês sem oferta: abre a companhia no dia 10, com o mínimo de noites pedido
+function siteMonth(m,q){const n=AN[q.air]||'LATAM',a=code(q.from),b=code(q.to),d=day(m.a);if(!/^[A-Z]{3}$/.test(a)||!/^[A-Z]{3}$/.test(b))return;if(d.getDate()<10)d.setDate(10);const i=iso(d);d.setDate(d.getDate()+(+q.nmin||0));return{n,u:SITE[n](a,b,i,q.trip=='rt'?iso(d):null,q)}}
+// Google Flights: a busca vai no tfs da URL (protobuf em base64, formato sem documentação oficial)
+function google(x,q){
+  const vi=n=>n>127?[n&127|128,...vi(n>>7)]:[n],N=(k,v)=>[...vi(k<<3),...vi(v)],B=(k,v)=>{const b=typeof v=='string'?[...new TextEncoder().encode(v)]:v;return[...vi(k<<3|2),...vi(b.length),...b]};
+  const a=x.o.r[0],b=x.o.r.at(-1),al=q.air?[q.air.slice(0,2)]:[],P=(d,f,t)=>B(3,[...B(2,d.slice(0,10)),...(q.direct?N(5,0):[]),...al.flatMap(c=>B(6,c)),...B(13,B(2,f)),...B(14,B(2,t))]);
+  const m=[...P(x.o.a,a,b),...(x.i?P(x.i.a,b,a):[]),...B(8,[...Array(+q.ad||1).fill(1),...Array(+q.ch||0).fill(2)]),...N(9,1),...N(19,x.i?1:2)];
+  return'https://www.google.com/travel/flights/search?'+new URLSearchParams({tfs:btoa(String.fromCharCode(...m)).replace(/\+/g,'-').replace(/\//g,'_'),hl:'pt-BR',curr:'BRL'});
+}
+const glink=(x,c)=>`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(google(x,S.q))}">Conferir no Google Flights</a>`;
+// Airbnb na cidade de destino: entra no dia em que o voo chega, sai no dia da volta (formato sem documentação oficial)
+function airbnb(x,q){const a=x.o.b.slice(0,10),b=x.i?.a.slice(0,10),c=x.o.tc||x.o.r.at(-1);
+  return'https://www.airbnb.com.br/s/'+encodeURIComponent([c,x.o.tk].filter(Boolean).join(', '))+'/homes?'+new URLSearchParams({...(b>a&&{checkin:a,checkout:b}),adults:q.ad,...(+q.ch&&{children:q.ch})})}
+const alink=(x,c)=>`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(airbnb(x,S.q))}">Ver hospedagem no Airbnb</a>`;
+const links=(x,c)=>sites(x,S.q).map(l=>`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(l.u)}">${l.t}</a>`).join('');
+
+/* --- Tela --- */
+function ui(){const y=$('when').value=='year',rt=$('trip').value=='rt';$('dur-l').hidden=!y||!rt;
+  document.querySelectorAll('.nights').forEach(e=>e.hidden=!y||!rt||$('dur').value!='c');document.querySelectorAll('.date').forEach(e=>e.hidden=y);if(!rt)document.querySelector('.back').hidden=true;
+  $('go').textContent=busy?'Buscando…':y?'Comparar 12 meses':'Buscar nestas datas';$('d1').required=!y;$('d2').required=!y&&rt;const hj=iso(new Date());$('d1').min=hj;$('d2').min=$('d1').value>hj?$('d1').value:hj;
+  const a=+$('ad').value||1,c=+$('ch').value||0;$('moresum').textContent=[a+(a>1?' adultos':' adulto'),c&&c+(c>1?' crianças':' criança'),$('direct').checked&&'só voo direto',$('bag').checked&&'com mala',$('self').checked&&'bilhetes separados'].filter(Boolean).join(', ')}
+function when(){const d=new Date(S.at);return(S.bad?'Última tentativa em ':busy?'Busca iniciada em ':'Preços da Kiwi consultados em ')+d.toLocaleDateString('pt-BR')+' às '+p2(d.getHours())+':'+p2(d.getMinutes())}
+const AN={'LA,JJ':'LATAM',AD:'Azul',G3:'Gol'};
+function trip(q){return(AN[q.air]?'voos '+AN[q.air]+', ':'todas as companhias, ')+(q.trip=='rt'?'ida e volta'+(S.dates?'':', '+(q.nmin==q.nmax?q.nmin:q.nmin+' a '+q.nmax)+' noites'):'só ida')+(q.direct?', voo direto':'')+(q.bag?', com mala despachada':'')+', '+pax(q)}
+function draw(){
+  const q=S.q;if(!q)return;const yr=!S.dates;$('year').hidden=!yr||S.bad;$('edit').hidden=busy;const any=S.dates?.[0]||best()?.f[0],city=any?any.o.fc+' → '+any.o.tc+(any.o.tk?', '+any.o.tk:''):q.from+' → '+q.to;
+  if(!yr){$('head').textContent=S.dates.length?'A partir de '+brl(S.dates[0].price):busy?'Buscando voos…':S.bad?'Não deu para consultar':'Sem resultados';$('sub').textContent=city+', '+trip(q)+'. '+when()+'.'}
+  else{const b=best(),g=good(),ps=g.map(m=>m.f[0].price).sort((x,y)=>x-y),h=ps.length>>1,med=ps.length%2?ps[h]:(ps[h-1]+ps[h])/2,far=p=>p>3*med,hi=Math.max(0,...ps.filter(p=>!far(p))),tie=b?g.filter(m=>Math.round(m.f[0].price)==Math.round(b.f[0].price)):[];
+    $('head').textContent=busy?'Comparando os próximos 12 meses…':tie.length>1?cap(tie.map(my).join(', ').replace(/, ([^,]*)$/,' e $1'))+' empatam como os mais baratos':b&&g.length<2?'Só '+my(b)+' tem oferta na Kiwi':b?cap(my(b))+' é o mês mais barato':S.bad?'Não deu para consultar':'Sem resultados';
+    $('sub').textContent=city+', '+trip(q)+'. '+when()+'.';
+    $('bars').innerHTML=S.ms.map((m,k)=>{const p=m.f[0]?.price,u=!p&&m.st=='ok'&&!busy&&siteMonth(m,q);if(u)return`<a class="none" target="_blank" rel="noopener" href="${esc(u.u)}"><span>${M[+m.a.slice(5,7)-1]} ${m.a.slice(0,4)}</span><span>sem oferta na Kiwi</span><span>ver na ${u.n}</span></a>`;return`<button type="button" data-k="${k}" class="${!busy&&tie.includes(m)?'b':''}${p&&far(p)?' far':''}" aria-pressed="${k==S.sel}" ${p?'':'disabled'}><span>${M[+m.a.slice(5,7)-1]} ${m.a.slice(0,4)}</span><span><i style="width:${p?Math.min(100,p/hi*100):0}%"></i></span><span>${p?brl(p):m.st=='wait'?(busy?'…':'—'):m.st=='err'?'falhou':'sem oferta'}</span></button>`}).join('');
+    const sm=S.ms[S.sel]?.f.length?S.ms[S.sel]:b;$('pass').innerHTML=b&&!busy?(f=>`<div class="pass"><b>${sm==b?'Menor preço encontrado':'Menor preço de '+my(sm)}</b><div class="rt">${esc(f.o.r[0])} → ${esc(f.o.r.at(-1))}</div>${LG('Ida',f.o)}${f.i?LG('Volta',f.i):''}<div>${esc(f.o.c.join(' + '))}</div>${tags(f)}<div class="pr">${brl(f.price)}</div><div>preço na Kiwi, ${pax(q)}</div>${links(f,'')}${f.url?`<a class="btn ${sites(f,q).length?'alt':''}" target="_blank" rel="noopener" href="${esc(f.url)}">Ver oferta na Kiwi.com</a>`:''}${glink(f,'alt')}${alink(f,'alt')}</div>`)(sm.f[0]):'';
+    $('facts').innerHTML=b&&!busy&&g.length>1?`<div><b>${Math.round((1-b.f[0].price/med)*100)}%</b><span>abaixo de um mês típico (${brl(med)})</span></div><div><b>${brl(hi-b.f[0].price)}</b><span>de economia sobre o mês mais caro${ps.some(far)?', sem contar os fora da curva':''}</span></div>${S.alt?`<div style="grid-column:1/-1"><b>${S.alt.n&&S.alt.p<b.f[0].price?brl(S.alt.p):AN[q.air]+' é a mais barata'}</b><span>${S.alt.n&&S.alt.p<b.f[0].price?'em '+esc(S.alt.c)+', a opção mais barata entre todas as companhias em '+my(b):'entre todas as companhias em '+my(b)}</span></div>`:''}`:'';
+    $('save').hidden=!b||busy}
+  points();
+  const m=S.ms[S.sel];$('detail').hidden=!(m||S.dates?.length);$('calgo').hidden=!m;drawCal();
+}
+const tags=x=>[...(x.o.w||[]),...(x.i?.w||[])].map(w=>`<span class="tag">${esc(w)}</span>`).join('');
+const LG=(n,l)=>`<div>${n}: ${fd(l.a)}, ${hm(l.a)} → ${hm(l.b)}${l.a.slice(0,10)!=l.b.slice(0,10)?' ('+fd(l.b)+')':''}, ${st(l.s)}</div>`;
+const st=n=>n?n+(n>1?' conexões':' conexão'):'direto';
+function drawCal(){
+  const c=cal&&cal.m==S.ms[S.sel]?cal:null;$('calbox').hidden=!c;$('calgo').disabled=!!c;
+  if(c){const e=Object.entries(c.d),v=e.filter(([,f])=>f?.[0]?.price).map(([,f])=>f[0].price),lo=Math.min(...v),hi=Math.max(...v),n=e.filter(([,f])=>f).length;
+    $('calgo').textContent=c.done?'Preços por dia':'Consultando '+n+' de '+e.length+'…';
+    const t=[lo+(hi-lo)*.1,lo+(hi-lo)*.35];
+    $('cal').innerHTML=W.map(w=>`<div>${w}</div>`).join('')+'<div></div>'.repeat(day(e[0][0]).getDay())+e.map(([d,f])=>{const p=f&&f!='err'&&f[0]?.price;return`<button type="button" data-d="${d}" ${p?'':'disabled'} aria-pressed="${pick==d}" class="${p?(p<=t[0]?'k1':p<=t[1]?'k2':'k3'):''}">${+d.slice(8)}<b>${p?Math.round(p).toLocaleString('pt-BR'):f===null?'…':'—'}</b></button>`}).join('');
+    $('key').innerHTML='<span><i style="background:var(--c1)"></i>mais baratos</span><span><i style="background:var(--c2)"></i>intermediários</span><span><i style="background:var(--c3)"></i>mais caros</span><span>Valores em R$. Toque em um dia para ver os voos.</span>';
+  }else $('calgo').textContent='Ver preço dia a dia';
+  drawList();
+}
+function drawList(){
+  const m=S.ms[S.sel],f=[...(pick&&cal?.d[pick]||S.dates||m?.f||[])],k=$('sort').value;
+  $('dhead').textContent=pick?'Voos com ida em '+fd(pick):m?'Voos mais baratos de '+my(m):'Voos encontrados';
+  const so={price:(a,b)=>Math.round(a.price)-Math.round(b.price),dur:(a,b)=>a.t-b.t,stops:(a,b)=>a.o.s+(a.i?.s||0)-b.o.s-(b.i?.s||0),date:(a,b)=>a.o.a<b.o.a?-1:1};f.sort((a,b)=>so[k](a,b)||Math.round(a.price)-Math.round(b.price)||a.t-b.t);
+  const L=(n,l)=>`<div class="leg"><b>${n}</b><span>${esc(l.r.join(' → '))}</span><span>${dur(l.d)} de viagem<br><small>Voo ${esc(l.f)}</small></span></div>`;
+  LF=f;const sh=all?f.length:Math.min(5,f.length),H=l=>hm(l.a)+' → '+hm(l.b)+(l.a.slice(0,10)!=l.b.slice(0,10)?' <small>+'+Math.round((day(l.b)-day(l.a))/864e5)+' dia</small>':'')+', '+st(l.s);
+  $('list').innerHTML=f.slice(0,sh).map((x,n)=>`<details class="fl"><summary><span><b class="wh">${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${x.i?'Ida ':''}${H(x.o)}${x.i?'<br>Volta '+H(x.i):''}<br><small>${esc([...new Set([...x.o.c,...(x.i?.c||[])])].join(' + '))}</small>${tags(x)?'<br>'+tags(x):''}</span><span class="pc"><b>${brl(x.price)}</b><small>na Kiwi</small></span></summary>
+<div class="in2">${L('Ida',x.o)}${x.i?L('Volta',x.i):''}<small>${x.bag?'Inclui: '+(['personalItem','cabinBag','checkedBag'].map((b,i)=>x.bag[b]?['item pessoal','mala de mão','mala despachada'][i]+(x.bag[b]>1?' ('+x.bag[b]+')':''):'').filter(Boolean).join(', ')||'nenhuma bagagem informada')+'. ':''}Preço ${pax(S.q)}.</small><div class="act">${links(x,'main')}${x.url?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.url)}">Ver na Kiwi</a>`:''}${glink(x,'')}${alink(x,'')}<button type="button" class="btn" data-p="${n}">Comparar com pontos</button></div></div></details>`).join('');
+  $('moref').hidden=sh>=f.length;$('moref').textContent='Mostrar mais '+(f.length-sh)+(f.length-sh>1?' voos':' voo');
+}
+
+/* --- Dinheiro ou pontos --- */
+const PG=[['latam','LATAM Pass','https://www.latamairlines.com/br/pt'],['smiles','Smiles (Gol)','https://www.smiles.com.br/'],['azul','Azul Fidelidade','https://www.voeazul.com.br/']];
+let PF=null,PV=ls.get('rp-pts',{});
+const PH=PG.map(([k,n,u])=>`<div class="pg"><div><b>${n}</b><br><a href="${u}" target="_blank" rel="noopener">Abrir o site</a></div>`+[['m','Pontos'],['t','Taxas (R$)'],['c','Milheiro (R$)']].map(([f,l])=>`<label class="f">${l}<input id="${k}-${f}" type="number" inputmode="decimal" min="0" step="any" value="${+PV[k+'-'+f]||''}"></label>`).join('')+`<div class="o" id="${k}-o"></div></div>`);
+$('prog').innerHTML=PH[0]+`<details ${PG.slice(1).some(([k])=>PV[k+'-c']||PV[k+'-m'])?'open':''}><summary>Comparar também com Smiles e Azul Fidelidade</summary>${PH.slice(1).join('')}</details>`;
+function points(f){
+  if(f){PF=f;for(const[k]of PG)for(const x of['m','t']){$(k+'-'+x).value='';delete PV[k+'-'+x]}ls.set('rp-pts',PV)}
+  const x=PF||S.dates?.[0]||best()?.f[0];$('pts').hidden=!x||busy;if(!x)return;
+  {const l=sites(x,S.q,true).filter(l=>l.n=='LATAM');$('milhas').innerHTML=l.map(l=>`<a class="btn main" target="_blank" rel="noopener" href="${esc(l.u)}">${l.t.replace('Abrir','Ver este voo')} em milhas</a>`).join(' ');}
+  $('ptsub').textContent=x.o.r[0]+' → '+x.o.r.at(-1)+', ida '+fd(x.o.a)+(x.i?', volta '+fd(x.i.a):'')+', '+x.o.c.join(' + ')+': '+brl(x.price)+' em dinheiro ('+pax(S.q)+'). Use pontos e taxas da viagem inteira.';
+  let top=null;
+  for(const[k,n]of PG){const m=+$(k+'-m').value,t=+$(k+'-t').value,c=+$(k+'-c').value,o=$(k+'-o');
+    if(m>0&&c>0){const tot=m/1000*c+t;if(!top||tot<top.tot)top={n,tot};o.innerHTML='<b>'+brl(tot)+' no total</b><br><small>'+(x.price>t?'Cada 1.000 pontos rendem '+brl((x.price-t)/m*1000):'Só as taxas já custam mais que o dinheiro')+'</small>'}
+    else if(c>0)o.innerHTML=x.price>t?'<small>Vale a pena abaixo de</small><br><b>'+(Math.floor((x.price-t)/c)*1000).toLocaleString('pt-BR')+' pontos</b>':'<small>Só as taxas já custam mais que o dinheiro</small>';
+    else o.innerHTML='<small>'+(m>0?'Informe o milheiro para comparar':'Informe o milheiro para ver o limite de pontos')+'</small>'}
+  const d=top&&x.price-top.tot;$('verd').textContent=!top?'':Math.round(d)>0?'Use pontos: '+top.n+' sai '+brl(d)+' mais barato que pagar em dinheiro.':Math.round(d)<0?'Pague em dinheiro: sai '+brl(-d)+' mais barato que a melhor opção em pontos ('+top.n+').':'Empate: dinheiro e pontos ('+top.n+') custam o mesmo.';
+}
+$('prog').oninput=e=>{PV[e.target.id]=e.target.value;ls.set('rp-pts',PV);points()};
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b){points(LF[+b.dataset.p]);go('pts')}};
+
+/* --- Rotas salvas --- */
+const key=q=>JSON.stringify(['from','to','trip','nmin','nmax','ad','ch','direct','bag','self','air'].map(k=>k=='air'?q.air||'':k=='from'||k=='to'?code(q[k]):typeof q[k]=='string'?q[k].toLowerCase():q[k]));
+// Guardadas no navegador e, dentro do Claude, na área privada da pessoa (um documento por rota).
+// r.u > 0: mudança local que ainda não chegou à conta; vence a cópia da conta até chegar.
+const rid=q=>{let a=5381,b=52711;for(const c of key(q)){const n=c.charCodeAt(0);a=a*33^n;b=b*31^n}return'r'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+const pack=r=>({q:r.q,h:r.h,goal:r.goal||0,at:r.at,born:r.born});
+// histórico: tudo do último dia consultado e o menor preço de cada dia anterior
+const hist=(a,b)=>{const l=[...new Map([...a,...b].map(x=>[x.at,x])).values()].sort((x,y)=>x.at-y.at),dd=x=>iso(new Date(x.at)),z=dd(l.at(-1)),m={};
+  for(const x of l){const k=dd(x);if(k!=z&&!(m[k]?.p<=x.p))m[k]=x}return[...Object.values(m),...l.filter(x=>dd(x)==z)].slice(-120)};
+let R=ls.get('rp-saved',[]).map(r=>r.id?r:{id:rid(r.q),q:r.q,goal:r.goal||0,at:r.at,born:r.at,u:1,h:[...(r.prev?[{at:1,p:r.prev,m:r.m}]:[]),{at:r.at,p:r.now,m:r.m}]}),col=null,gone=new Set();
+const keep=()=>ls.set('rp-saved',R.map(r=>({...pack(r),id:r.id,u:r.u||0})));
+async function push(r){if(!col||r.w)return;r.w=true;
+  try{while(r.u&&!gone.has(r.id)){const u=r.u;await col.doc(r.id).set(pack(r));if(r.u==u)r.u=0}if(gone.has(r.id))await col.doc(r.id).delete()}
+  catch{$('where').textContent='Não consegui salvar na sua conta agora; a mudança está guardada neste navegador.'}
+  r.w=false;keep()}
+function touch(r){r.u=(r.u||0)+1;keep();push(r)}
+function track(){const r=R.find(r=>r.id==rid(S.q)),b=best();if(r&&b){r.h=hist(r.h,[{at:S.at,p:b.f[0].price,m:my(b)}]);r.at=S.at;touch(r);drawSaved()}}
+function drawSaved(force){const e=document.activeElement;if(!force&&e?.dataset.g&&$('saved').contains(e))return;
+  $('saved').innerHTML=R.length?R.map(r=>{const n=r.h.at(-1),v=r.h.at(-2),d=v?Math.round(n.p)-Math.round(v.p):0,lo=r.h.reduce((a,x)=>x.p<a.p?x:a),dt=t=>new Date(t).toLocaleDateString('pt-BR'),de=t=>t==1?' desde a consulta anterior':dt(t)==dt(n.at)?' desde as '+p2(new Date(t).getHours())+':'+p2(new Date(t).getMinutes()):' desde '+dt(t); // at 1 = preço antigo, guardado sem data
+    return`<div class="sv"><div><b>${esc(r.q.from)} → ${esc(r.q.to)}${AN[r.q.air]?' ('+AN[r.q.air]+')':''}</b><br>${brl(n.p)} em ${esc(n.m)}<br><small>${dt(n.at)}: ${!v?'primeira consulta':d<0?'caiu '+brl(-d)+de(v.at):d>0?'subiu '+brl(d)+de(v.at):'sem mudança'+de(v.at)}${r.h.length>2?'<br>Menor já visto: '+brl(lo.p)+(lo.at==1?'':' em '+dt(lo.at)):''}</small>${r.goal&&n.p<=r.goal?'<br><span class="hit">Atingiu o preço-alvo</span>':''}</div><label class="f">Preço-alvo (R$)<input data-g="${esc(r.id)}" type="number" inputmode="numeric" min="0" value="${+r.goal||''}" placeholder="Ex.: ${Math.round(n.p*.9)}"></label><div class="tools"><button type="button" data-r="${esc(r.id)}">Reconsultar</button><button type="button" data-x="${esc(r.id)}">Remover</button></div></div>`}).join(''):'<p>Nenhuma rota salva ainda. Compare os 12 meses e toque em “Salvar rota e acompanhar”.</p>'}
+async function account(){
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=await user?.id();if(!db||!id)return;
+  let first=true;const c=db.collection('data/users/'+id);
+  c.onSnapshot(s=>{
+    if(s.metadata.fromCache)return;
+    const cloud=s.docs.filter(d=>!gone.has(d.id)&&d.data()?.h?.length).map(d=>({...structuredClone(d.data()),id:d.id,u:0})),by=Object.fromEntries(cloud.map(r=>[r.id,r])),mine=R.filter(r=>r.u);
+    // no primeiro contato, junta o histórico dos dois lados
+    if(first)for(const r of mine){const o=by[r.id];if(o){r.h=hist(o.h,r.h);r.born=Math.min(o.born,r.born);r.goal||=o.goal;r.at=Math.max(r.at,o.at)}}
+    R=[...mine,...cloud.filter(r=>!mine.some(m=>m.id==r.id))].sort((a,b)=>b.born-a.born);keep();drawSaved();
+    if(first){first=false;col=c;$('where').textContent='Ficam na sua conta do Claude, em qualquer aparelho.';mine.forEach(push);gone.forEach(g=>c.doc(g).delete().catch(()=>{}))}
+  },()=>{col=null;$('where').textContent='Sem acesso à sua conta agora; as mudanças ficam neste navegador.'});
+}
+
+$('form').onsubmit=e=>{e.preventDefault();if(busy)return;const q=read(),hj=iso(new Date());
+  if(!q.from)return bad('from','Informe de onde você sai.');if(!q.to)return bad('to','Informe para onde você vai.');
+  if(q.when=='dates'){if(!q.d1)return bad('d1','Escolha a data de ida.');if(q.d1<hj)return bad('d1','Essa data já passou.');if(q.trip=='rt'&&!q.d2)return bad('d2','Escolha a data de volta.')}
+  if(!(+q.ad>=1))return bad('ad','Precisa de pelo menos 1 adulto.');if(+q.ch<0)return bad('ch','Use 0 ou mais.');
+  if(q.trip=='rt'&&q.when=='year'&&(q.nmin===''||q.nmax===''||+q.nmin<0||+q.nmin>+q.nmax))return bad('nmax','Precisa ser igual ou maior que o mínimo.');
+  if(q.when=='dates'&&q.trip=='rt'&&q.d2<q.d1)return bad('d2','A volta precisa ser depois da ida.');
+  if(code(q.from)==code(q.to))return bad('to','Origem e destino são iguais. Escolha outro destino.');
+  if(+q.ad+ +q.ch>9)return bad('ad','O limite é de 9 passageiros por busca.');
+  q.when=='year'?yearSearch(q):dateSearch(q)};
+$('form').oninput=e=>{clean();if(e.target.id=='dur'&&$('dur').value!='c')[$('nmin').value,$('nmax').value]=$('dur').value.split('-');ui();ls.set('rp-form',read())};
+// a volta parte da ida: vazia ou anterior a ela, vai para o dia seguinte e acompanha a ida até a pessoa escolher outra
+let auto=false;
+$('d1').addEventListener('change',()=>{const a=$('d1').value,b=$('d2').value;if(!a||a<iso(new Date()))return;if(!b||b<a||auto){const d=day(a);d.setDate(d.getDate()+1);$('d2').value=iso(d);auto=true}ui();ls.set('rp-form',read())});
+$('d2').addEventListener('input',()=>{auto=false});
+$('edit').onclick=()=>{scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});};
+$('note').onclick=e=>{if(e.target.id=='again'&&S.q&&!busy)S.dates?dateSearch(S.q):yearSearch(S.q)};
+$('moref').onclick=()=>{const n=$('list').children.length;all=true;drawList();$('list').children[n]?.querySelector('summary').focus()};
+$('swap').onclick=()=>{clean();[$('from').value,$('to').value]=[$('to').value,$('from').value];ls.set('rp-form',read())};
+$('bars').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!busy){S.sel=+b.dataset.k;pick=null;all=false;draw();go('detail')}};
+$('calgo').onclick=calendar;$('sort').onchange=drawList;
+$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){pick=pick==b.dataset.d?null:b.dataset.d;all=false;drawCal()}};
+$('save').onclick=()=>{const b=best();if(!b)return;const id=rid(S.q);if(!R.some(r=>r.id==id)){gone.delete(id);const r={id,q:S.q,goal:0,at:S.at,born:Date.now(),h:[{at:S.at,p:b.f[0].price,m:my(b)}]};R.unshift(r);touch(r)}drawSaved();$('save').textContent='Rota salva';setTimeout(()=>$('save').textContent='Salvar rota e acompanhar',2500)};
+$('saved').onclick=e=>{const d=e.target.dataset,r=R.find(r=>r.id==(d.x||d.r));if(!r)return;if(d.x){gone.add(r.id);R=R.filter(x=>x!=r);keep();drawSaved();if(!r.w)col?.doc(r.id).delete().catch(()=>{$('where').textContent='Não consegui remover da sua conta agora. Tente de novo mais tarde.'})}else if(!busy){fill({air:'',...r.q,when:'year'});yearSearch(read())}};
+$('saved').onchange=e=>{const r=R.find(r=>r.id==e.target.dataset.g);if(r){r.goal=Math.max(0,+e.target.value||0);touch(r);drawSaved(true)}};
+$('saved').addEventListener('focusout',()=>setTimeout(drawSaved));
+
+combo('from');combo('to');
+const mine=ls.get('rp-last',null),snap=mine||JSON.parse($('snap').textContent);
+if(snap){S=snap;fill(S.q)}
+const form=ls.get('rp-form',null);if(form)fill(form);
+ui();if(S.q){draw();if(!mine)say('Exemplo com uma consulta real. Troque as cidades acima e busque para ver os preços de agora.')}else{$('head').textContent='Informe origem e destino';$('detail').hidden=$('year').hidden=true}
+drawSaved();
+if(window.claude?.use)account().catch(()=>{});
+}
+</script></body></html>
