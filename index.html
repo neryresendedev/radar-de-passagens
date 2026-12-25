@@ -3532,8 +3532,11 @@ async function calendar(){
 function setBusy(b){busy=b;$('go').disabled=b;ui()}
 
 /* --- Links para o site da companhia (formatos sem documentação oficial; abrem a busca, não a tarifa) --- */
+// No celular, o link direto abre o app da LATAM, que ignora a volta. No site, VIA é uma página nossa que segue para a LATAM sem toque, e aí o navegador não chama o app.
+const VIA='latam.html',phone=/iPhone|iPad|Android/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const web=u=>VIA&&phone?VIA+'#'+u.split('?')[1]:u;
 const SITE={
-  LATAM(a,b,i,v,q,mi){return'https://www.latamairlines.com/br/pt/oferta-voos?'+new URLSearchParams({origin:a,destination:b,outbound:i+'T12:00:00.000Z',...(v&&{inbound:v+'T12:00:00.000Z'}),adt:q.ad,chd:q.ch,inf:0,trip:v?'RT':'OW',cabin:'Economy',redemption:!!mi,sort:'RECOMMENDED'})},
+  LATAM(a,b,i,v,q,mi){return web('https://www.latamairlines.com/br/pt/oferta-voos?'+new URLSearchParams({origin:a,destination:b,outbound:i+'T12:00:00.000Z',...(v&&{inbound:v+'T12:00:00.000Z'}),adt:q.ad,chd:q.ch,inf:0,trip:v?'RT':'OW',cabin:'Economy',redemption:!!mi,sort:'RECOMMENDED'}))},
   Azul(a,b,i,v,q){const us=s=>s.slice(5,7)+'/'+s.slice(8,10)+'/'+s.slice(0,4),p=[['c[0].ds',a],['c[0].std',us(i)],['c[0].as',b]];if(v)p.push(['c[1].ds',b],['c[1].std',us(v)],['c[1].as',a]);
     p.push(['p[0].t','ADT'],['p[0].c',q.ad],['p[0].cp','false']);if(+q.ch)p.push(['p[1].t','CHD'],['p[1].c',q.ch],['p[1].cp','false']);p.push(['f.dl',3],['f.dr',3],['cc','BRL']);return'https://www.voeazul.com.br/br/pt/home/selecao-voo?'+new URLSearchParams(p)},
   Gol(a,b,i,v,q){const br=s=>s.split('-').reverse().join('-');return'https://b2c.voegol.com.br/compra/busca-parceiros?'+new URLSearchParams({pv:'br',tipo:v?'RT':'OW',de:a,para:b,ida:br(i),...(v&&{volta:br(v)}),ADT:q.ad,CHD:q.ch,INF:0})}};

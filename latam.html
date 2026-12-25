@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Abrindo a LATAM</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;align-content:center;padding:24px;font:18px/1.5 Verdana,sans-serif;background:#ffcd00;color:#16171a}
+h1{font-size:28px;line-height:1.1;margin:0 0 12px}p{margin:0 0 12px;max-width:34em}a{color:inherit;font-weight:700;display:inline-block;padding:10px 0}
+</style></head><body><main>
+<h1 id="t">Abrindo o site da LATAM…</h1>
+<p id="s">Vamos pelo navegador porque o aplicativo costuma trazer só a ida.</p>
+<a id="v" href="./">Voltar ao Radar</a>
+</main>
+<script>
+// Só monta endereços da busca da LATAM, com os campos conhecidos: não serve para redirecionar a outro site.
+{
+const p=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams();
+for(const k of['origin','destination','outbound','inbound','adt','chd','inf','trip','cabin','redemption','sort'])if(p.has(k))q.set(k,p.get(k));
+if(/^[A-Z]{3}$/.test(q.get('origin'))&&/^[A-Z]{3}$/.test(q.get('destination')))setTimeout(()=>location.replace('https://www.latamairlines.com/br/pt/oferta-voos?'+q),900);
+else{document.getElementById('t').textContent='Link incompleto';document.getElementById('s').textContent='Volte ao Radar e escolha o voo de novo.'}
+}
+</script></body></html>
