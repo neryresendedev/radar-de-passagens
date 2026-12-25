@@ -69,14 +69,15 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 .soft{background:var(--soft)}
 .sv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.sv input{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.gr{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:12px 24px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.gr>:first-child{align-self:center}
+.gr input,.sv input{border-color:var(--line);background:var(--bg);color:var(--ink)}
 .hit{color:var(--best);font-weight:700}.err{color:var(--warn)}
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}.tips p{color:var(--mute);margin-top:6px}
 .pg{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:8px 16px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.pg input{border-color:var(--line);background:var(--bg);color:var(--ink)}.pg a{color:var(--best);display:inline-flex;align-items:center;min-height:44px}.pg .o{align-self:center}.pg .o small{color:var(--mute);font-size:14px}
 @media(max-width:820px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.pg>:first-child,.pg .o{grid-column:1/-1}.pg label{font-size:13px}}
 @media(max-width:820px){.two,.tips{grid-template-columns:minmax(0,1fr)}.side{order:-1}#more,.go{grid-column:1/-1}}
 @media(max-width:560px){header .top{margin-bottom:12px}header svg{width:40px;height:40px}form{gap:10px;position:relative}#from-l,#to-l{grid-column:1/-1}.sw{position:absolute;right:0;top:0;padding:0;z-index:2}#swap{width:auto;min-height:0;height:44px;margin-top:-14px;padding:0 0 0 24px;border:0;font-size:22px}
-.mid{gap:10px}.mid>*{flex-basis:calc(50% - 5px)}.leg{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}.sv{grid-template-columns:minmax(0,1fr)}#bars button{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}#cal{gap:2px}#cal button{font-size:13px;min-height:52px}#cal button b{font-size:13px}.band{padding-inline:16px}.act .btn,#moref{width:100%}}
+.mid{gap:10px}.mid>*{flex-basis:calc(50% - 5px)}.leg{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}.sv{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.gr>:first-child{grid-column:1/-1}.gr .btn{padding-inline:8px}#bars button{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}#cal{gap:2px}#cal button{font-size:13px;min-height:52px}#cal button b{font-size:13px}.band{padding-inline:16px}.act .btn,#moref{width:100%}}
 @media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
 </style></head><body>
 <header class="band"><div class="in">
@@ -108,6 +109,7 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 <h2 id="head" tabindex="-1"></h2><progress id="pg" max="12" value="0" aria-label="Meses consultados" hidden></progress><p class="lede" id="sub"></p><button type="button" id="edit" class="lk">Alterar busca</button>
 <div class="two" id="year"><div id="bars"></div><div class="side"><div id="pass"></div><div class="facts" id="facts"></div><button type="button" id="save">Salvar rota e acompanhar</button></div></div>
 </div></section>
+<section class="band" id="gg" style="padding-top:0" hidden><div class="in"><h3 id="ggh"></h3><p class="lede">O Google costuma ter preços diferentes dos da Kiwi. Abra cada um, veja o menor valor e anote aqui.</p><div id="ggl" style="margin-top:16px"></div><p id="ggv" role="status" style="font-size:20px;font-weight:700"></p></div></section>
 <section class="band" id="detail" style="padding-top:0"><div class="in">
 <div class="row"><h3 id="dhead"></h3><div class="tools"><button id="calgo" type="button">Ver preço dia a dia</button><label class="f">Ordenar<select id="sort"><option value="price">Menor preço</option><option value="dur">Menor duração</option><option value="stops">Menos conexões</option><option value="date">Data de ida</option></select></label></div></div>
 <div id="calbox" hidden><div id="cal"></div><div class="key" id="key"></div></div>
@@ -3583,7 +3585,7 @@ function draw(){
     const sm=S.ms[S.sel]?.f.length?S.ms[S.sel]:b;$('pass').innerHTML=b&&!busy?(f=>`<div class="pass"><b>${sm==b?'Menor preço encontrado':'Menor preço de '+my(sm)}</b><div class="rt">${esc(f.o.r[0])} → ${esc(f.o.r.at(-1))}</div>${LG('Ida',f.o)}${f.i?LG('Volta',f.i):''}<div>${esc(f.o.c.join(' + '))}</div>${tags(f)}<div class="pr">${brl(f.price)}</div><div>preço na Kiwi, ${pax(q)}</div>${links(f,'')}${f.url?`<a class="btn ${sites(f,q).length?'alt':''}" target="_blank" rel="noopener" href="${esc(f.url)}">Ver oferta na Kiwi.com</a>`:''}${glink(f,'alt')}${alink(f,'alt')}</div>`)(sm.f[0]):'';
     $('facts').innerHTML=b&&!busy&&g.length>1?`<div><b>${Math.round((1-b.f[0].price/med)*100)}%</b><span>abaixo de um mês típico (${brl(med)})</span></div><div><b>${brl(hi-b.f[0].price)}</b><span>de economia sobre o mês mais caro${ps.some(far)?', sem contar os fora da curva':''}</span></div>${S.alt?`<div style="grid-column:1/-1"><b>${S.alt.n&&S.alt.p<b.f[0].price?brl(S.alt.p):AN[q.air]+' é a mais barata'}</b><span>${S.alt.n&&S.alt.p<b.f[0].price?'em '+esc(S.alt.c)+', a opção mais barata entre todas as companhias em '+my(b):'entre todas as companhias em '+my(b)}</span></div>`:''}`:'';
     $('save').hidden=!b||busy}
-  points();
+  googles();points();
   const m=S.ms[S.sel];$('detail').hidden=!(m||S.dates?.length);$('calgo').hidden=!m;drawCal();
 }
 const tags=x=>[...(x.o.w||[]),...(x.i?.w||[])].map(w=>`<span class="tag">${esc(w)}</span>`).join('');
@@ -3609,6 +3611,21 @@ function drawList(){
 <div class="in2">${L('Ida',x.o)}${x.i?L('Volta',x.i):''}<small>${x.bag?'Inclui: '+(['personalItem','cabinBag','checkedBag'].map((b,i)=>x.bag[b]?['item pessoal','mala de mão','mala despachada'][i]+(x.bag[b]>1?' ('+x.bag[b]+')':''):'').filter(Boolean).join(', ')||'nenhuma bagagem informada')+'. ':''}Preço ${pax(S.q)}.</small><div class="act">${links(x,'main')}${x.url?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.url)}">Ver na Kiwi</a>`:''}${glink(x,'')}${alink(x,'')}<button type="button" class="btn" data-p="${n}">Comparar com pontos</button></div></div></details>`).join('');
   $('moref').hidden=sh>=f.length;$('moref').textContent='Mostrar mais '+(f.length-sh)+(f.length-sh>1?' voos':' voo');
 }
+
+/* --- Conferência no Google: a pessoa abre e anota; o Radar compara (o Google não permite consulta automática à busca) --- */
+let GP=Object.fromEntries(Object.entries(ls.get('rp-gg',{})).filter(([,v])=>Date.now()-v.at<2*864e5)),GF=[];
+const gk=x=>new URL(google(x,S.q)).searchParams.get('tfs');
+function googles(){
+  GF=busy?[]:S.dates?S.dates.slice(0,1):good().slice().sort((a,b)=>a.f[0].price-b.f[0].price).slice(0,3).map(m=>m.f[0]);
+  $('gg').hidden=!GF.length;if(!GF.length)return;
+  $('ggh').textContent=GF.length>1?'Confira os '+GF.length+' meses mais baratos no Google':'Confira este voo no Google';
+  $('ggl').innerHTML=GF.map((x,n)=>`<div class="gr"><div><b>${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${brl(x.price)} na Kiwi</div><a class="btn" target="_blank" rel="noopener" href="${esc(google(x,S.q))}" aria-label="Abrir ${fd(x.o.a)} no Google Flights">Abrir no Google</a><label class="f">Preço no Google (R$)<input id="gg-${n}" type="number" inputmode="numeric" min="0" value="${+GP[gk(x)]?.p||''}"></label></div>`).join('');verdict();
+}
+function verdict(){
+  const g=GF.map(x=>({x,p:+GP[gk(x)]?.p||0})).filter(o=>o.p).sort((a,b)=>a.p-b.p)[0],k=GF.reduce((a,x)=>x.price<a.price?x:a),d=g?Math.round(k.price)-g.p:0;
+  $('ggv').textContent=!g?'':d>0?'Melhor preço: '+brl(g.p)+' no Google, ida '+fd(g.x.o.a)+'. São '+brl(d)+' a menos que o melhor da Kiwi ('+pax(S.q)+').':d<0?'A Kiwi segue melhor: '+brl(k.price)+', ida '+fd(k.o.a)+'. São '+brl(-d)+' a menos que no Google.':'Empate: o melhor preço é '+brl(g.p)+' nos dois.';
+}
+$('ggl').oninput=e=>{const x=GF[+e.target.id.slice(3)],p=Math.max(0,+e.target.value||0);if(!x)return;if(p)GP[gk(x)]={p,at:Date.now()};else delete GP[gk(x)];ls.set('rp-gg',GP);verdict()};
 
 /* --- Dinheiro ou pontos --- */
 const PG=[['latam','LATAM Pass','https://www.latamairlines.com/br/pt'],['smiles','Smiles (Gol)','https://www.smiles.com.br/'],['azul','Azul Fidelidade','https://www.voeazul.com.br/']];
