@@ -236,7 +236,7 @@ test('data exata: consulta só o dia escolhido e oferece dias próximos se não 
   await p.click('[data-w=dates]'); assert.equal(await p.getAttribute('[data-w=dates]', 'aria-pressed'), 'true'); await p.fill('#d1', add(h, 40)); await p.fill('#d2', add(h, 47)); await buscar(p); await fim(p);
   assert.deepEqual([pedidos[0].departureDate, pedidos[0].departureDateTo, pedidos[0].returnDate, pedidos[0].returnDateTo], [br(add(h, 40)), br(add(h, 40)), br(add(h, 47)), br(add(h, 47))]);
   assert.ok(await p.locator('.fl').first().evaluate(e => e.open)); await p.reload(); assert.equal(await p.inputValue('#d1'), add(h, 40));
-  vazio = true; await p.click('#go'); await fim(p); const n = pedidos.length; await p.click('#near'); await fim(p); assert.match(await p.innerText('#sub'), /± 3 dias/); assert.equal(pedidos[n].departureDate, br(add(h, 37))); assert.deepEqual(erros, []);
+  vazio = true; await p.click('#go'); await fim(p); await p.waitForFunction(() => !/Consultando/.test(document.getElementById('cos').textContent)); await p.waitForTimeout(150); const n = pedidos.length; await p.click('#near'); await fim(p); assert.match(await p.innerText('#sub'), /± 3 dias/); assert.equal(pedidos[n].departureDate, br(add(h, 37))); assert.deepEqual(erros, []);
 });
 test('flexibilidade antiga guardada não atrapalha a data exata', async () => {
   const {p} = await abrir(); await p.evaluate(() => localStorage.setItem('rp-form', JSON.stringify({when: 'year', flex: '3'}))); await p.reload(); await p.click('[data-w=dates]'); assert.equal(await p.inputValue('#flex'), '0');
