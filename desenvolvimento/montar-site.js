@@ -13,6 +13,10 @@ const arq = path.join(__dirname, 'ponte.txt'), ponte = fs.existsSync(arq) ? fs.r
 if (ponte && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ponte)) throw new Error('ponte.txt: use o endereço que termina em /exec');
 s = troca(s, "const AVIA=''", `const AVIA='${ponte}'`);
 if (ponte) s = troca(troca(s, 'sem vínculo com Kiwi.com, LATAM', 'sem vínculo societário com Kiwi.com, Aviasales, LATAM'), 'Suas buscas vão para a Kiwi.com, que fornece os preços;', 'Suas buscas vão para a Kiwi.com e, por um serviço nosso no Google, para a Aviasales, que fornecem os preços;');
+// WhatsApp da empresa parceira, só números com 55 e DDD; sem o arquivo, a cotação com pontos fica desligada
+const arz = path.join(__dirname, 'whatsapp.txt'), zap = process.env.ZAP || (fs.existsSync(arz) ? fs.readFileSync(arz, 'utf8').trim() : '');
+if (zap && zap !== 'demo' && !/^55\d{10,11}$/.test(zap)) throw new Error('whatsapp.txt: use só números, como 5534999999999');
+s = troca(s, "const ZAP=''", `const ZAP='${zap}'`);
 s = troca(s, "const VIA=''", "const VIA='latam.html'");
 fs.mkdirSync(out, {recursive: true}); fs.writeFileSync(path.join(out, 'index.html'), s);
 fs.copyFileSync(path.join(__dirname, 'latam.html'), path.join(out, 'latam.html'));

@@ -71,13 +71,15 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 #wide{margin-top:16px;padding:16px;border:2px solid var(--best);border-radius:8px}#wide b{font-size:20px;line-height:1.25;display:block}#wide p{margin:4px 0 12px}#wide.q{border-color:var(--line)}#wide.q p{margin:0}#wide .btn{width:100%}
 .gr{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:12px 24px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.gr>:first-child{align-self:center}
 .gr input,.sv input{border-color:var(--line);background:var(--bg);color:var(--ink)}
-.hit{color:var(--best);font-weight:700}.err{color:var(--warn)}
+.cia{padding:16px 0;border-top:1px solid var(--line)}.cia .hd{display:flex;justify-content:space-between;gap:16px;align-items:start}.cia .hd>:last-child{text-align:right;white-space:nowrap}.cia b{font-size:20px;line-height:1.25}.cia small,#hub small{color:var(--mute);font-size:14px}#hub{margin-top:8px;padding:16px;border:2px solid var(--best);border-radius:8px}#hub p{margin:4px 0 12px}
+.fold>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;font-weight:700}.sub{margin-top:28px}#calc{margin-top:12px}
+.kw{color:var(--best);display:inline-flex;align-items:center;min-height:44px}.hit{color:var(--best);font-weight:700}.err{color:var(--warn)}
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}.tips p{color:var(--mute);margin-top:6px}
 .pg{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:8px 16px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.pg input{border-color:var(--line);background:var(--bg);color:var(--ink)}.pg a{color:var(--best);display:inline-flex;align-items:center;min-height:44px}.pg .o{align-self:center}.pg .o small{color:var(--mute);font-size:14px}
 @media(max-width:820px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}.pg>:first-child,.pg .o{grid-column:1/-1}.pg label{font-size:13px}}
 @media(max-width:820px){.two,.tips{grid-template-columns:minmax(0,1fr)}.side{order:-1}#more,.go{grid-column:1/-1}}
 @media(max-width:560px){header .top{margin-bottom:12px}header svg{width:40px;height:40px}form{gap:10px;position:relative}#from-l,#to-l{grid-column:1/-1}.sw{position:absolute;right:0;top:0;padding:0;z-index:2}#swap{width:auto;min-height:0;height:44px;margin-top:-14px;padding:0 0 0 24px;border:0;font-size:22px}
-.mid{gap:10px}.mid>:not(.seg){flex-basis:calc(50% - 5px)}.leg{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}.sv{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.gr>:first-child{grid-column:1/-1}.gr .btn{padding-inline:8px}#bars button{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}#cal{gap:2px}#cal button{font-size:13px;min-height:52px}#cal button b{font-size:13px}.band{padding-inline:16px}.act .btn,#moref{width:100%}}
+.mid{gap:10px}.mid>:not(.seg){flex-basis:calc(50% - 5px)}.leg{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:2px 10px}.sv{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.gr>:first-child{grid-column:1/-1}.gr .btn{padding-inline:8px}#bars button{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}#cal{gap:2px}#cal button{font-size:13px;min-height:52px}#cal button b{font-size:13px}.band{padding-inline:16px}.act .btn,#moref{width:100%}.cia .act .btn{width:auto;flex:1 1 40%;padding-inline:8px}.cia .act .main{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
 </style></head><body>
 <header class="band"><div class="in">
@@ -96,7 +98,7 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 <label class="f date">Ida<input id="d1" type="date"></label>
 <label class="f date back">Volta<input id="d2" type="date"></label>
 <label class="f date">Flexibilidade<select id="flex"><option value="0" selected>Só essas datas</option><option value="1">± 1 dia</option><option value="3">± 3 dias</option><option value="7">± 7 dias</option></select></label>
-<label class="f">Companhia<select id="air"><option value="LA,JJ">LATAM</option><option value="">Todas</option><option value="AD">Azul</option><option value="G3">Gol</option></select></label></div>
+<label class="f">Companhia<select id="air"><option value="">Todas</option><option value="LA,JJ">LATAM</option><option value="AD">Azul</option><option value="G3">Gol</option></select></label></div>
 <details id="more"><summary><span id="moresum">1 adulto</span><b>Alterar</b></summary><div class="opts">
 <label class="f">Adultos<input id="ad" type="number" inputmode="numeric" min="1" max="9" value="1"></label>
 <label class="f">Crianças<input id="ch" type="number" inputmode="numeric" min="0" max="8" value="0"></label>
@@ -107,15 +109,17 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 <section class="band" id="res"><div class="in">
 <div id="note" role="status" hidden></div>
 <h2 id="head" tabindex="-1"></h2><progress id="pg" max="12" value="0" aria-label="Meses consultados" hidden></progress><p class="lede" id="sub"></p><button type="button" id="edit" class="lk">Alterar busca</button>
-<div class="two" id="year"><div id="bars"></div><div class="side"><div id="pass"></div><div id="wide" role="status" hidden></div><div class="facts" id="facts"></div><button type="button" id="save">Salvar rota e acompanhar</button></div></div>
+<div class="two" id="year"><div id="bars"></div><div class="side"><div id="pass"></div><div class="facts" id="facts"></div><button type="button" id="save">Salvar rota e acompanhar</button></div></div>
 </div></section>
-<section class="band" id="gg" style="padding-top:0" hidden><div class="in"><h3 id="ggh"></h3><p class="lede">O mesmo voo costuma sair mais barato no Google do que na Kiwi. Abra cada um, veja o menor valor e anote aqui.</p><div id="ggl" style="margin-top:16px"></div><p id="ggv" role="status" style="font-size:20px;font-weight:700"></p></div></section>
-<section class="band" id="av" style="padding-top:0" hidden><div class="in"><h3>Também visto na Aviasales</h3><p class="lede" id="avs"></p><div id="avl" style="margin-top:16px"></div><p id="avv" role="status" style="font-size:20px;font-weight:700"></p><p id="avc" style="color:var(--mute);font-size:14px"></p></div></section>
+<section class="band" id="co" style="padding-top:0" hidden><div class="in"><h3 id="coh"></h3><p class="lede" id="cos" role="status"></p><div id="col" style="margin-top:16px"></div><div id="hub" hidden></div></div></section>
+<section class="band" id="pts" style="padding-top:0"><div class="in"><h3>Quer comprar com pontos?</h3><div id="zap" hidden><p class="lede">Pode sair mais barato. Peça uma cotação no WhatsApp e compare com o valor desta página antes de fechar.</p><div id="zapb" class="tools" style="margin-top:16px"></div><p style="color:var(--mute);font-size:14px;margin-top:12px;max-width:68ch">O atendimento é de uma empresa parceira, que define o preço e emite a passagem. Ela recebe a mensagem que você enviar e o seu número do WhatsApp. O cademeuvoo pode receber pela indicação.</p></div><details id="calc" class="fold"><summary>Já tem pontos? Faça a conta</summary><p class="lede" id="ptsub"></p><ol class="how"><li>Abra o voo na LATAM, entre na sua conta e marque “Usar milhas”. Pesquise ida e volta juntas: costuma sair por menos milhas.</li><li>Copie aqui as milhas e as taxas. No milheiro, use quanto você paga ou pagaria por 1.000.</li></ol><p id="milhas" class="tools"></p><div id="prog"></div><p id="verd" role="status" style="font-size:20px;font-weight:700;padding-top:16px;border-top:1px solid var(--line)"></p></details></div></section>
 <section class="band" id="detail" style="padding-top:0"><div class="in">
 <div class="row"><h3 id="dhead"></h3><div class="tools"><button id="calgo" type="button">Ver preço dia a dia</button><label class="f">Ordenar<select id="sort"><option value="price">Menor preço</option><option value="dur">Menor duração</option><option value="stops">Menos conexões</option><option value="date">Data de ida</option></select></label></div></div>
 <div id="calbox" hidden><div id="cal"></div><div class="key" id="key"></div></div>
 <div id="list"></div><button type="button" id="moref" hidden></button></div></section>
-<section class="band" id="pts" style="padding-top:0"><div class="in"><h3>Dinheiro ou pontos?</h3><p class="lede" id="ptsub"></p><ol class="how"><li>Abra o voo na LATAM, entre na sua conta e marque “Usar milhas”. Pesquise ida e volta juntas: costuma sair por menos milhas.</li><li>Copie aqui as milhas e as taxas. No milheiro, use quanto você paga ou pagaria por 1.000.</li></ol><p id="milhas" class="tools"></p><div id="prog"></div><p id="verd" role="status" style="font-size:20px;font-weight:700;padding-top:16px;border-top:1px solid var(--line)"></p></div></section>
+<section class="band" id="mais" style="padding-top:0" hidden><div class="in"><details class="fold" id="maisd"><summary>Outras ofertas e comparações</summary><p class="lede">Preços da Kiwi e da Aviasales, sites que vendem passagens de várias companhias. Podem custar menos, mas confira as regras de troca e reembolso.</p><div id="wide" role="status" hidden></div><section class="sub" id="av" hidden><h3>Também visto na Aviasales</h3><p class="lede" id="avs"></p><div id="avl" style="margin-top:16px"></div><p id="avv" role="status" style="font-size:20px;font-weight:700"></p><p id="avc" style="color:var(--mute);font-size:14px"></p></section>
+<section class="sub" id="gg" hidden><h3 id="ggh"></h3><p class="lede">O mesmo voo costuma sair mais barato no Google do que na Kiwi. Abra cada um, veja o menor valor e anote aqui.</p><div id="ggl" style="margin-top:16px"></div><p id="ggv" role="status" style="font-size:20px;font-weight:700"></p></section>
+</details></div></section>
 <section class="band soft"><div class="in"><h3>Rotas salvas</h3><p class="lede"><span id="where">Ficam neste navegador.</span> Defina um preço-alvo e reconsulte para saber se o valor caiu.</p><div id="saved" style="margin-top:16px"></div></div></section>
 <section class="band"><div class="in"><h3>Como ler os resultados</h3><div class="tips">
 <div><b>O mês mais barato</b><p>Comparamos a menor tarifa à venda agora em cada um dos próximos 12 meses. Não é histórico nem previsão: os valores mudam ao longo do dia.</p></div>
@@ -3518,7 +3522,7 @@ async function scan(q,ms,ok,tick){
 }
 const wider=q=>q.air||!q.self?{...q,air:'',self:true}:null;
 async function yearSearch(q){
-  const id=++run,ok=()=>id==run;all=false;S={q,ms:months(),sel:-1,dates:null,at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  const id=++run,ok=()=>id==run;all=false;S={q,ms:months(),sel:-1,dates:null,at:Date.now(),live:true};cal=pick=PF=null;setBusy(true);say('');draw();start();
   let done=0;step(0,13);
   const err=await scan(q,S.ms,ok,()=>{step(++done,13);draw()});
   if(!ok())return;
@@ -3527,30 +3531,30 @@ async function yearSearch(q){
   else{S.sel=S.ms.indexOf(b);track();
     const n=S.ms.filter(m=>m.st=='err').length;if(n)say('<b class="err">'+n+(n>1?' meses não responderam':' mês não respondeu')+'.</b> A comparação está incompleta; busque de novo para completar.')}
   if(q2)S.wst='wait';step(0,0);setBusy(false);draw();if(b)keepLast();avStart();
-  if(!q2)return;
-  const mine=S,ms=months();await scan(q2,ms,ok);if(!ok())return;
+  const mine=S;await coStart();if(!ok()||!q2)return;
+  const ms=months();await scan(q2,ms,ok);if(!ok())return;
   const w=ms.filter(m=>m.f.length).sort((x,y)=>x.f[0].price-y.f[0].price)[0];mine.wst=w?'ok':'no';if(w)mine.other={q:q2,ms,dates:null,sel:ms.indexOf(w)};
-  drawWide();avia();if(b||w)keepLast();
+  drawWide();avia();fold();if(b||w)keepLast();
 }
-const keepLast=()=>ls.set('rp-last',{...S,wst:S.wst=='wait'?undefined:S.wst});
+const keepLast=()=>ls.set('rp-last',{...S,live:undefined,wst:S.wst=='wait'?undefined:S.wst});
 // troca entre a busca pedida e a versão com todas as companhias, já consultada
-function swapView(){const o=S.other;if(!o||busy)return;const back={q:S.q,ms:S.ms,dates:S.dates,sel:S.sel};S={...o,at:S.at,av:S.av,wst:'ok',back:!S.back,other:back};cal=pick=PF=null;all=false;say('');fill(S.q);ls.set('rp-form',read());keepLast();draw();start()}
+function swapView(){const o=S.other;if(!o||busy)return;const back={q:S.q,ms:S.ms,dates:S.dates,sel:S.sel};S={...o,at:S.at,live:S.live,rg:S.rg,av:S.av,wst:'ok',back:!S.back,other:back};cal=pick=PF=null;all=false;say('');fill(S.q);ls.set('rp-form',read());keepLast();draw();start()}
 function drawWide(){
   const e=$('wide'),lo=v=>v&&(v.dates?v.dates[0]:v.ms.map(m=>m.f[0]).filter(Boolean).sort((a,b)=>a.price-b.price)[0]),o=lo(S.other),b=lo(S);
-  (S.dates?$('edit'):$('pass')).after(e);e.hidden=busy||!S.wst||(!o&&S.wst!='wait');if(e.hidden)return;
+  e.hidden=busy||!S.wst||(!o&&S.wst!='wait');if(e.hidden)return;
   const mo=o&&cap(ML[+o.o.a.slice(5,7)-1])+' de '+o.o.a.slice(0,4),d=o&&b?Math.round(b.price)-Math.round(o.price):0,btn=t=>'<button type="button" class="btn" id="wgo">'+t+'</button>';
   const less=S.back||(o&&(!b||d>0));e.className=less&&!S.back?'':'q';
   e.innerHTML=S.wst=='wait'?'<p>Procurando mais barato em todas as companhias…</p>':S.back?'<p style="margin-bottom:12px">Mostrando todas as companhias. Com bilhetes separados, se um voo atrasar, a companhia seguinte pode não remarcar de graça.</p>'+btn('Voltar para a busca anterior'):less?'<b>'+(b?'Dá para pagar '+brl(d)+' a menos':'Há voos com outras companhias')+'</b><p>'+brl(o.price)+(S.dates?'':' em '+mo.toLowerCase())+', em '+esc([...new Set([...o.o.c,...(o.i?.c||[])])].join(' + '))+'. Pode exigir bilhetes separados, que têm mais risco.</p>'+btn('Ver todas as companhias'):'<p>Dentro da Kiwi, nenhuma outra combinação saiu mais barata. No Google ou na companhia, o mesmo voo pode custar menos.</p>';
 }
 $('wide').onclick=e=>{if(e.target.id=='wgo')swapView()};
 async function dateSearch(q){
-  const id=++run,fx=+q.flex;$('pg').hidden=false;$('pg').removeAttribute('value');all=false;S={q,ms:[],sel:-1,dates:[],at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  const id=++run,fx=+q.flex;$('pg').hidden=false;$('pg').removeAttribute('value');all=false;S={q,ms:[],sel:-1,dates:[],at:Date.now(),live:true};cal=pick=PF=null;setBusy(true);say('');draw();start();
   // a janela de datas nunca começa no passado
   const rng=s=>{const a=day(s),b=day(s),t=new Date();a.setDate(a.getDate()-fx);b.setDate(b.getDate()+fx);const h=new Date(t.getFullYear(),t.getMonth(),t.getDate());return[dmy(iso(a<h?h:a)),dmy(iso(b))]};
-  const a=base(q);[a.departureDate,a.departureDateTo]=rng(q.d1);if(q.trip=='rt')[a.returnDate,a.returnDateTo]=rng(q.d2);
+  const a=base(q);[a.departureDate,a.departureDateTo]=rng(q.d1);if(q.trip=='rt')[a.returnDate,a.returnDateTo]=rng(q.d2);S.rg=Object.fromEntries(['departureDate','departureDateTo','returnDate','returnDateTo'].filter(k=>a[k]).map(k=>[k,a[k]]));
   try{const f=await call(a);if(id!=run)return;S.dates=f;if(!f.length)say('<b>Nenhum voo nessas datas com esses filtros.</b> '+(fx<3?'<button type="button" class="lk" id="near">Procurar 3 dias antes e depois</button>':'Confira os nomes das cidades.'));else keepLast()}catch(e){if(id!=run)return;S.bad=true;fail(e)}
-  const q2=!S.bad&&wider(q),mine=S;if(q2)S.wst='wait';step(0,0);setBusy(false);draw();avStart();
-  if(q2){let f=[];try{f=await call({...a,...base(q2),select_airlines:undefined})}catch{}if(id!=run)return;mine.wst=f.length?'ok':'no';if(f.length){mine.other={q:q2,ms:[],dates:f,sel:-1};keepLast()}drawWide();avia()}
+  const q2=!S.bad&&wider(q),mine=S;if(q2)S.wst='wait';step(0,0);setBusy(false);draw();avStart();await coStart();if(id!=run)return;
+  if(q2){let f=[];try{f=await call({...a,...base(q2),select_airlines:undefined})}catch{}if(id!=run)return;mine.wst=f.length?'ok':'no';if(f.length){mine.other={q:q2,ms:[],dates:f,sel:-1};keepLast()}drawWide();avia();fold()}
 }
 async function calendar(){
   const m=S.ms[S.sel];if(!m||busy)return;const id=run,q=S.q,c={m,d:{}};cal=c;pick=null;
@@ -3609,10 +3613,10 @@ function draw(){
     $('head').textContent=busy?'Comparando os próximos 12 meses…':tie.length>1?cap(tie.map(my).join(', ').replace(/, ([^,]*)$/,' e $1'))+' empatam como os mais baratos':b&&g.length<2?'Só '+my(b)+' tem oferta na Kiwi':b?cap(my(b))+' é o mês mais barato':S.bad?'Não deu para consultar':'Sem resultados';
     $('sub').textContent=city+', '+trip(q)+'. '+when()+'.';
     $('bars').innerHTML=S.ms.map((m,k)=>{const p=m.f[0]?.price,u=!p&&m.st=='ok'&&!busy&&siteMonth(m,q);if(u)return`<a class="none" target="_blank" rel="noopener" href="${esc(u.u)}"><span>${M[+m.a.slice(5,7)-1]} ${m.a.slice(0,4)}</span><span>sem oferta na Kiwi</span><span>ver na ${u.n}</span></a>`;return`<button type="button" data-k="${k}" class="${!busy&&tie.includes(m)?'b':''}${p&&far(p)?' far':''}" aria-pressed="${k==S.sel}" ${p?'':'disabled'}><span>${M[+m.a.slice(5,7)-1]} ${m.a.slice(0,4)}</span><span><i style="width:${p?Math.min(100,p/hi*100):0}%"></i></span><span>${p?brl(p):m.st=='wait'?(busy?'…':'—'):m.st=='err'?'falhou':'sem oferta'}</span></button>`}).join('');
-    const sm=S.ms[S.sel]?.f.length?S.ms[S.sel]:b;$('pass').innerHTML=b&&!busy?(f=>`<div class="pass"><b>${sm==b?'Menor preço encontrado':'Menor preço de '+my(sm)}</b><div class="rt">${esc(f.o.r[0])} → ${esc(f.o.r.at(-1))}</div>${LG('Ida',f.o)}${f.i?LG('Volta',f.i):''}<div>${esc([...new Set([...f.o.c,...(f.i?.c||[])])].join(' + '))}</div>${tags(f)}<div class="pr">${brl(f.price)}</div><div>preço na Kiwi, ${pax(q)}</div><div id="gpn"></div>${glink(f,'')}${links(f,'alt')}${f.url?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(f.url)}">Ver oferta na Kiwi.com</a>`:''}${alink(f,'alt')}</div>`)(sm.f[0]):'';
+    const sm=S.ms[S.sel]?.f.length?S.ms[S.sel]:b;$('pass').innerHTML=b&&!busy?(f=>`<div class="pass"><b>${sm==b?'Menor preço encontrado':'Menor preço de '+my(sm)}</b><div class="rt">${esc(f.o.r[0])} → ${esc(f.o.r.at(-1))}</div>${LG('Ida',f.o)}${f.i?LG('Volta',f.i):''}<div>${esc([...new Set([...f.o.c,...(f.i?.c||[])])].join(' + '))}</div>${tags(f)}<div class="pr"><small style="display:block;font-size:16px;font-weight:400">por volta de</small>${brl(f.price)}</div><div>${pax(q)}; confirme no site antes de comprar</div><div id="gpn"></div>${links(f,'')}${glink(f,sites(f,q).length?'alt':'')}${zlink(f,'alt')}${alink(f,'alt')}</div>`)(sm.f[0]):'';
     $('facts').innerHTML=b&&!busy&&g.length>1?`<div><b>${Math.round((1-b.f[0].price/med)*100)}%</b><span>abaixo de um mês típico (${brl(med)})</span></div><div><b>${brl(hi-b.f[0].price)}</b><span>de economia sobre o mês mais caro${ps.some(far)?', sem contar os fora da curva':''}</span></div>`:'';
     $('save').hidden=!b||busy}
-  drawWide();googles();avia();points();
+  drawWide();googles();avia();drawCo();points();fold();
   const m=S.ms[S.sel];$('detail').hidden=!(m||S.dates?.length);$('calgo').hidden=!m;drawCal();
 }
 const risky=x=>S.q?.self?[...(x.o.s||x.i?.s?['Pode ter bilhetes separados']:[]),...[x.o.mc,x.i?.mc].filter(c=>c&&c[0]<180).map(c=>'Conexão de '+dur(c[0]*60)+' em '+c[1])]:[];
@@ -3635,10 +3639,38 @@ function drawList(){
   const so={price:(a,b)=>Math.round(a.price)-Math.round(b.price),dur:(a,b)=>a.t-b.t,stops:(a,b)=>a.o.s+(a.i?.s||0)-b.o.s-(b.i?.s||0),date:(a,b)=>a.o.a<b.o.a?-1:1};f.sort((a,b)=>so[k](a,b)||Math.round(a.price)-Math.round(b.price)||a.t-b.t);
   const L=(n,l)=>`<div class="leg"><b>${n}</b><span>${esc(l.r.join(' → '))}</span><span>${dur(l.d)} de viagem<br><small>Voo ${esc(l.f)}</small></span></div>`;
   LF=f;const sh=all?f.length:Math.min(5,f.length),H=l=>hm(l.a)+' → '+hm(l.b)+(l.a.slice(0,10)!=l.b.slice(0,10)?' <small>+'+Math.round((day(l.b)-day(l.a))/864e5)+' dia</small>':'')+', '+st(l.s);
-  $('list').innerHTML=f.slice(0,sh).map((x,n)=>`<details class="fl" ${S.dates&&!n?'open':''}><summary><span><b class="wh">${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${x.i?'Ida ':''}${H(x.o)}${x.i?'<br>Volta '+H(x.i):''}<br><small>${esc([...new Set([...x.o.c,...(x.i?.c||[])])].join(' + '))}</small>${tags(x)?'<br>'+tags(x):''}</span><span class="pc"><b>${brl(x.price)}</b><small>na Kiwi</small></span></summary>
-<div class="in2">${L('Ida',x.o)}${x.i?L('Volta',x.i):''}<small>${x.bag?'Inclui: '+(['personalItem','cabinBag','checkedBag'].map((b,i)=>x.bag[b]?['item pessoal','mala de mão','mala despachada'][i]+(x.bag[b]>1?' ('+x.bag[b]+')':''):'').filter(Boolean).join(', ')||'nenhuma bagagem informada')+'. ':''}Preço ${pax(S.q)}.</small><div class="act">${links(x,'main')}${x.url?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.url)}">Ver na Kiwi</a>`:''}${glink(x,'')}${alink(x,'')}<button type="button" class="btn" data-p="${n}">Comparar com pontos</button></div></div></details>`).join('');
+  $('list').innerHTML=f.slice(0,sh).map((x,n)=>`<details class="fl" ${S.dates&&!n?'open':''}><summary><span><b class="wh">${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${x.i?'Ida ':''}${H(x.o)}${x.i?'<br>Volta '+H(x.i):''}<br><small>${esc([...new Set([...x.o.c,...(x.i?.c||[])])].join(' + '))}</small>${tags(x)?'<br>'+tags(x):''}</span><span class="pc"><small>por volta de</small><b>${brl(x.price)}</b></span></summary>
+<div class="in2">${L('Ida',x.o)}${x.i?L('Volta',x.i):''}<small>${x.bag?'Inclui: '+(['personalItem','cabinBag','checkedBag'].map((b,i)=>x.bag[b]?['item pessoal','mala de mão','mala despachada'][i]+(x.bag[b]>1?' ('+x.bag[b]+')':''):'').filter(Boolean).join(', ')||'nenhuma bagagem informada')+'. ':''}Preço ${pax(S.q)}.</small><div class="act">${links(x,'main')}${glink(x,'')}${zlink(x,'')}${alink(x,'')}<button type="button" class="btn" data-p="${n}">Calcular com meus pontos</button></div>${x.url?`<p style="margin-top:8px"><a class="kw" target="_blank" rel="noopener" href="${esc(x.url)}">Ver esta oferta na Kiwi.com</a></p>`:''}</div></details>`).join('');
   $('moref').hidden=sh>=f.length;$('moref').textContent='Mostrar mais '+(f.length-sh)+(f.length-sh>1?' voos':' voo');
 }
+
+/* --- Cotação com pontos: abre o WhatsApp da empresa parceira com o pedido pronto. Vazio = desligado; 'demo' = a pessoa escolhe o contato --- */
+const ZAP='';
+function zap(x){
+  const q=S.q,L=(n,l)=>n+': '+fd(l.a)+' de '+l.a.slice(0,4)+', '+hm(l.a)+' (voo '+l.f+')',c=+q.ch,co=[...new Set([...x.o.c,...(x.i?.c||[])])].join(' + ');
+  const t=['Olá! Vim pelo cademeuvoo e quero cotar esta viagem com pontos.','','Rota: '+x.o.fc+' ('+x.o.r[0]+') para '+x.o.tc+' ('+x.o.r.at(-1)+')',L('Ida',x.o),x.i&&L('Volta',x.i),'Companhia: '+co,'Passageiros: '+q.ad+(+q.ad>1?' adultos':' adulto')+(c?' e '+c+(c>1?' crianças':' criança'):''),q.bag&&'Com mala despachada','Preço em dinheiro: por volta de '+brl(x.price)+' ('+pax(q)+')','','Código: CMV-'+Math.random().toString(36).slice(2,7).toUpperCase()];
+  return'https://wa.me/'+(ZAP=='demo'?'':ZAP)+'?text='+encodeURIComponent(t.filter(v=>typeof v=='string').join('\n'))}
+const zlink=(x,c)=>ZAP?`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(zap(x))}">Cotar com pontos</a>`:'';
+
+/* --- Quem faz este voo: a menor tarifa de cada companhia no mês ou nas datas escolhidas --- */
+const BRCO=[['LATAM','LA,JJ'],['Azul','AD'],['Gol','G3']],coKey=()=>S.dates?'d':S.ms[S.sel]?.a;
+async function coStart(){
+  const k=coKey(),mine=S,id=run,q=S.q,m=S.ms[S.sel];if(!S.live||!k||S.bad||S.co?.[k])return;(S.co??={})[k]='wait';drawCo();
+  const g=S.dates?S.rg:{departureDate:dmy(m.a),departureDateTo:dmy(m.b),...nights(q)};
+  const l=await Promise.all(BRCO.filter(([,c])=>!q.air||q.air==c).map(async([n,c])=>{try{return{n,c,x:(await call({...base({...q,air:c,self:false}),...g})).find(x=>who(x.o)==n&&(!x.i||who(x.i)==n))||null}}catch{return{n,c,e:1}}}));
+  mine.co[k]=l;if(id==run&&mine==S){drawCo();if(best()||S.dates?.length)keepLast()}
+}
+function drawCo(){
+  const q=S.q,k=coKey(),r=S.co?.[k],m=S.ms[S.sel];$('co').hidden=busy||(!r&&$('hub').hidden);if($('co').hidden)return;
+  $('coh').textContent=r?'Quem faz este voo'+(m&&!S.dates?' em '+my(m):''):'Outra forma de ir';if(!r||r=='wait'){$('cos').textContent=r?'Consultando as companhias…':'';$('col').innerHTML='';return}
+  // companhias estrangeiras que aparecem na busca: o caminho confiável é o Google Flights
+  const seen=new Set(),ot=q.air?[]:(S.dates||m?.f||[]).filter(x=>{const c=[...new Set([...x.o.c,...(x.i?.c||[])])];if(c.length!=1||who(x.o)||seen.has(c[0]))return false;seen.add(c[0]);return true}).slice(0,3).map(x=>({n:x.o.c[0],x}));
+  const l=[...r.filter(o=>o.x),...ot].sort((a,b)=>Math.round(a.x.price)-Math.round(b.x.price)),no=r.filter(o=>!o.x&&!o.e).map(o=>o.n),er=r.filter(o=>o.e).map(o=>o.n),e=a=>a.join(', ').replace(/, ([^,]*)$/,' e $1');
+  $('cos').textContent=[l.length?'Menor preço que encontrei em cada uma, '+pax(q)+'. O valor final é o do site da companhia.':'',no.length?'Sem voo encontrado: '+e(no)+'.':'',er.length?'Não consegui consultar: '+e(er)+'.':''].filter(Boolean).join(' ');
+  $('col').innerHTML=l.map(({n,c,x})=>{const Q=c?{...q,air:c}:q,s=c?sites(x,Q):[];return`<div class="cia"><div class="hd"><div><b>${esc(n)}</b><br>${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}<br><small>${x.i?'Ida '+st(x.o.s)+', volta '+st(x.i.s):st(x.o.s)}</small></div><div><small>por volta de</small><br><b>${brl(x.price)}</b></div></div><div class="act">${s.map(l=>`<a class="btn main" target="_blank" rel="noopener" href="${esc(l.u)}">${l.t}</a>`).join('')}<a class="btn ${s.length?'':'main'}" target="_blank" rel="noopener" href="${esc(google(x,Q))}" aria-label="Ver ${esc(n)} no Google Flights">Google Flights</a>${zlink(x,'')}</div></div>`}).join('');
+}
+// as comparações ficam recolhidas; abrem sozinhas só quando a busca principal não achou nada
+function fold(){const h=['wide','av','gg'].every(i=>$(i).hidden);$('mais').hidden=busy||h;if(!h&&!busy&&(S.back||!S.dates?.length&&!best()))$('maisd').open=true}
 
 /* --- Conferência no Google: a pessoa abre e anota; o site compara (o Google não permite consulta automática à busca) --- */
 let GP=Object.fromEntries(Object.entries(ls.get('rp-gg',{})).filter(([,v])=>Date.now()-v.at<2*864e5)),GF=[];
@@ -3670,15 +3702,18 @@ async function avStart(){
   const hub=(BY[de]||CITY[de])?.cc=='BR'&&!SP.includes(de)&&!SP.includes(para);
   const[m,h]=await Promise.allSettled([avGet(de,para,q,dt),hub?avGet('SAO',para,q,dt):Promise.reject()]);if(id!=run)return;
   S.av={v:m.value?.v||[],h:h.value?.v[0]||null,com:!!(m.value||h.value)?.com};if(S.back)S.other.av=S.av;
-  avia();if(S.dates?.length||S.other||best())keepLast()}
+  avia();fold();if(S.dates?.length||S.other||best())keepLast()}
 const ago=d=>{const n=Math.round((day(iso(new Date()))-day(d))/864e5);return n<1?'visto hoje':n<2?'visto ontem':'visto há '+n+' dias'};
 function avia(){
-  const a=S.av,q=S.q,on=!busy&&a&&(a.v.length||a.h);$('av').hidden=!on;if(!on)return;
+  const a=S.av,q=S.q,on=!busy&&a&&(a.v.length||a.h);$('av').hidden=!on;$('hub').hidden=true;if(!on)return drawCo();
   const row=(x,t)=>`<div class="gr"><div>${t?`<b>${t}</b><br>`:''}<b>${fd(x.sai)}${x.volta?' a '+fd(x.volta):''}</b><br><small>${esc(CIA[x.cia]||x.cia)}, ${esc(x.de)} → ${esc(x.para)}, ${x.volta&&+x.escv!=+x.esc?'ida: '+st(+x.esc)+', volta: '+st(+x.escv):st(+x.esc)}</small></div><a class="btn" target="_blank" rel="noopener${a.com?' sponsored':''}" href="${esc(x.url)}" aria-label="Conferir ${fd(x.sai)} na Aviasales">Conferir preço</a><div><b>${brl(x.p)}</b>${x.visto?`<br><small>${ago(x.visto)}</small>`:''}</div></div>`;
   const one=+q.ad+ +q.ch==1&&!q.bag,min=o=>o?Math.min(Infinity,...(o.dates||o.ms.flatMap(m=>m.f)).map(f=>f.price)):Infinity,k=Math.min(min(S),min(S.other)),city=t=>t.replace(/\s*\(.*$/,'');
   // São Paulo só entra quando ajuda: sem preço da cidade da pessoa ou mais barato que ele
   const h=a.h&&a.h.p<Math.min(one?k:Infinity,a.v[0]?.p??Infinity)?a.h:null,b=a.v[0];
-  if(!b&&!h){$('av').hidden=true;return}
+  if(!b&&!h){$('av').hidden=true;return drawCo()}
+  if(h){const v=min(S),c=one&&v<Infinity?Math.round(v)-Math.round(h.p):0,x={o:{r:[h.de,h.para],a:h.sai},i:h.volta?{a:h.volta}:null};$('hub').hidden=false;
+    $('hub').innerHTML=`<b>Saindo de São Paulo: por volta de <span style="white-space:nowrap">${brl(h.p)}</span></b><p>${fd(h.sai)}${h.volta?' a '+fd(h.volta):''}, ${esc(CIA[h.cia]||h.cia)}, por adulto. ${c>0?'São '+brl(c)+' a menos que o melhor preço acima, saindo de '+esc(city(q.from))+'. ':''}Some a ida até lá antes de decidir.${h.visto?' <small>Preço '+ago(h.visto)+'.</small>':''}</p><a class="btn" target="_blank" rel="noopener" href="${esc(google(x,{...q,air:''}))}">Ver no Google Flights</a>`}
+  drawCo();
   $('avs').textContent='Preços por adulto que apareceram em buscas recentes, em todas as companhias e sem contar mala despachada. Não são ao vivo: confira antes de decidir. A Aviasales costuma abrir em inglês e em dólar; aqui o valor já está em reais.'+(b?'':' Não há preço recente saindo de '+city(q.from)+'.');
   $('avl').innerHTML=a.v.map(x=>row(x)).join('')+(h?row(h,'Saindo de São Paulo'):'');
   const d=one&&k<Infinity?Math.round(k):0;
@@ -3695,6 +3730,7 @@ function points(f){
   if(f){PF=f;for(const[k]of PG)for(const x of['m','t']){$(k+'-'+x).value='';delete PV[k+'-'+x]}ls.set('rp-pts',PV)}
   const x=PF||S.dates?.[0]||best()?.f[0];$('pts').hidden=!x||busy;if(!x)return;
   {const l=sites(x,S.q,true).filter(l=>l.n=='LATAM');$('milhas').innerHTML=l.map(l=>`<a class="btn main" target="_blank" rel="noopener" href="${esc(l.u)}">${l.t.replace('Abrir','Ver este voo')} em milhas</a>`).join(' ');}
+  $('zap').hidden=!ZAP;$('zapb').innerHTML=zlink(x,'main');
   $('ptsub').textContent=x.o.r[0]+' → '+x.o.r.at(-1)+', ida '+fd(x.o.a)+(x.i?', volta '+fd(x.i.a):'')+', '+x.o.c.join(' + ')+': '+brl(x.price)+' em dinheiro ('+pax(S.q)+'). Use pontos e taxas da viagem inteira.';
   let top=null;
   for(const[k,n]of PG){const m=+$(k+'-m').value,t=+$(k+'-t').value,c=+$(k+'-c').value,o=$(k+'-o');
@@ -3704,7 +3740,7 @@ function points(f){
   const d=top&&x.price-top.tot;$('verd').textContent=!top?'':Math.round(d)>0?'Use pontos: '+top.n+' sai '+brl(d)+' mais barato que pagar em dinheiro.':Math.round(d)<0?'Pague em dinheiro: sai '+brl(-d)+' mais barato que a melhor opção em pontos ('+top.n+').':'Empate: dinheiro e pontos ('+top.n+') custam o mesmo.';
 }
 $('prog').oninput=e=>{PV[e.target.id]=e.target.value;ls.set('rp-pts',PV);points()};
-$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b){points(LF[+b.dataset.p]);go('pts')}};
+$('list').onclick=e=>{const b=e.target.closest('[data-p]');if(b){points(LF[+b.dataset.p]);$('calc').open=true;go('calc')}};
 
 /* --- Rotas salvas --- */
 const key=q=>JSON.stringify(['from','to','trip','nmin','nmax','ad','ch','direct','bag','self','air'].map(k=>k=='air'?q.air||'':k=='from'||k=='to'?code(q[k]):typeof q[k]=='string'?q[k].toLowerCase():q[k]));
@@ -3758,7 +3794,7 @@ $('edit').onclick=()=>{scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});}
 $('note').onclick=e=>{if(e.target.id=='near'&&!busy){fill({...S.q,flex:'3'});ls.set('rp-form',read());dateSearch(read());return}if(e.target.id=='again'&&S.q&&!busy)S.dates?dateSearch(S.q):yearSearch(S.q)};
 $('moref').onclick=()=>{const n=$('list').children.length;all=true;drawList();$('list').children[n]?.querySelector('summary').focus()};
 $('swap').onclick=()=>{clean();[$('from').value,$('to').value]=[$('to').value,$('from').value];ls.set('rp-form',read())};
-$('bars').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!busy){S.sel=+b.dataset.k;pick=null;all=false;draw();go('detail')}};
+$('bars').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!busy){S.sel=+b.dataset.k;pick=null;all=false;draw();coStart();go(S.live?'co':'detail')}};
 $('calgo').onclick=calendar;$('sort').onchange=drawList;
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){pick=pick==b.dataset.d?null:b.dataset.d;all=false;drawCal()}};
 $('save').onclick=()=>{const b=best();if(!b)return;const id=rid(S.q);if(!R.some(r=>r.id==id)){gone.delete(id);const r={id,q:S.q,goal:0,at:S.at,born:Date.now(),h:[{at:S.at,p:b.f[0].price,m:my(b)}]};R.unshift(r);touch(r)}drawSaved();$('save').textContent='Rota salva';setTimeout(()=>$('save').textContent='Salvar rota e acompanhar',2500)};
@@ -3770,7 +3806,9 @@ combo('from');combo('to');
 const mine=ls.get('rp-last',null),snap=mine||JSON.parse($('snap').textContent);
 if(snap){S=snap;fill(S.q)}
 const form=ls.get('rp-form',null);if(form)fill(form);
-ui();if(S.q){draw();if(!mine)say('Exemplo com uma consulta real. Troque as cidades acima e busque para ver os preços de agora.')}else{$('head').textContent='Informe origem e destino';$('detail').hidden=$('year').hidden=true}
+// antes o padrão era LATAM; passa uma vez para todas as companhias
+if(!ls.get('rp-v',0)){$('air').value='';ls.set('rp-v',2)}
+ui();$('calc').open=!ZAP;if(S.q){draw();if(!mine)say('Exemplo com uma consulta real. Troque as cidades acima e busque para ver os preços de agora.')}else{$('head').textContent='Informe origem e destino';$('detail').hidden=$('year').hidden=true}
 drawSaved();
 if(window.claude?.use)account().catch(()=>{});
 }

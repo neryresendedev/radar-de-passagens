@@ -45,6 +45,8 @@ function padrao(a) {
 const buscar = async (p, de = 'uberl', para = 'montev') => {
   await p.fill('#from', de); await p.keyboard.press('Enter'); await p.fill('#to', para); await p.keyboard.press('Enter'); await p.click('#go');
 };
+// comparações com outros sites ficam recolhidas na tela
+const abre = p => p.evaluate(() => { document.getElementById('maisd').open = true; });
 const fim = p => p.waitForFunction(() => !document.getElementById('go').disabled);
 const topo = (p, s) => p.locator(s).first().evaluate(e => e.getBoundingClientRect().top);
 
@@ -59,7 +61,7 @@ test('no celular, buscar leva ao resultado e mostra andamento', async () => {
 });
 test('empate de preço destaca a viagem mais curta e a noite em conexão é avisada', async () => {
   const {p} = await abrir(); await buscar(p); await fim(p);
-  const c = await p.locator('.pass').innerText(); assert.match(c, /3\.302/); assert.match(c, /17:15 → 23:45/); assert.match(c, /preço na Kiwi/); assert.doesNotMatch(c, /Passa a noite/);
+  const c = await p.locator('.pass').innerText(); assert.match(c, /3\.302/); assert.match(c, /17:15 → 23:45/); assert.match(c, /por volta de/); assert.doesNotMatch(c, /Passa a noite/);
   assert.match(await p.locator('.fl').nth(1).innerText(), /Passa a noite em GRU \(10h\)/);
 });
 test('lista mostra 5 voos compactos e o resto sob pedido', async () => {
@@ -94,7 +96,7 @@ test('falha parcial avisa que a comparação está incompleta', async () => {
   assert.match(await p.locator('#note').innerText(), /1 mês não respondeu/); assert.ok(await p.locator('.pass').isVisible());
 });
 test('duração e filtros chegam à Kiwi', async () => {
-  const {p, pedidos} = await abrir(); await p.selectOption('#dur', '12-16'); await p.click('#more summary'); await p.fill('#ad', '2'); await p.check('#direct'); await p.check('#bag');
+  const {p, pedidos} = await abrir(); await p.selectOption('#dur', '12-16'); await p.click('#more summary'); await p.fill('#ad', '2'); await p.check('#direct'); await p.check('#bag'); await p.selectOption('#air', 'LA,JJ');
   assert.equal(await p.locator('#moresum').innerText(), '2 adultos, só voo direto, com mala'); await buscar(p); await fim(p);
   const a = pedidos[0]; assert.deepEqual([a.flyFrom, a.flyTo, a.nights_in_dst_from, a.nights_in_dst_to, a.adults, a.max_sector_stopovers, a.adults_hold_bags.length, a.select_airlines], ['UDI', 'MVD', 12, 16, 2, 0, 2, 'LA,JJ']);
 });
@@ -132,7 +134,7 @@ test('campos vazios e data passada têm aviso próprio', async () => {
 function pb(b) { const o = []; let i = 0; const v = () => { let n = 0, s = 0, x; do { x = b[i++]; n |= (x & 127) << s; s += 7; } while (x > 127); return n; };
   while (i < b.length) { const k = v(); if ((k & 7) === 2) { const n = v(); o.push([k >> 3, b.subarray(i, i += n)]); } else o.push([k >> 3, v()]); } return o; }
 test('link do Google Flights leva rota, datas, companhia e passageiros', async () => {
-  const {p} = await abrir(); await p.click('#more summary'); await p.fill('#ad', '2'); await p.fill('#ch', '1'); await buscar(p); await fim(p);
+  const {p} = await abrir(); await p.click('#more summary'); await p.fill('#ad', '2'); await p.fill('#ch', '1'); await p.selectOption('#air', 'LA,JJ'); await buscar(p); await fim(p);
   const u = new URL(await p.locator('.pass a', {hasText: 'Google'}).getAttribute('href')), m = pb(Buffer.from(u.searchParams.get('tfs'), 'base64url')), g = n => m.filter(x => x[0] === n).map(x => x[1]);
   assert.equal(u.origin + u.pathname, 'https://www.google.com/travel/flights/search'); assert.equal(u.searchParams.get('curr'), 'BRL');
   const pernas = g(3).map(x => { const q = pb(x), f = n => q.find(y => y[0] === n)[1]; return [f(2) + '', f(6) + '', pb(f(13))[0][1] + '', pb(f(14))[0][1] + '']; });
@@ -203,16 +205,16 @@ test('site no iPhone: botão da LATAM passa pela nossa página e chega com ida e
 });
 test('site no computador: botão da LATAM continua direto', async () => { const p = await naLatam({}); assert.match(await p.locator('.pass a', {hasText: 'LATAM'}).getAttribute('href'), /^https:\/\/www\.latamairlines\.com\/.*inbound=/); });
 test('conferência no Google: 3 meses mais baratos, preço anotado muda o vencedor e fica guardado', async () => {
-  const {p, erros} = await abrir(); await buscar(p); await fim(p); assert.equal(await p.locator('.gr').count(), 3); assert.match(await p.innerText('.gr >> nth=0'), /3\.302/);
+  const {p, erros} = await abrir(); await buscar(p); await fim(p); await abre(p); assert.equal(await p.locator('.gr').count(), 3); assert.match(await p.innerText('.gr >> nth=0'), /3\.302/);
   assert.equal(await p.innerText('#ggv'), ''); await p.fill('#gg-0', '3400'); assert.match(await p.innerText('#ggv'), /Kiwi segue melhor: R\$ 3\.302/);
   await p.fill('#gg-1', '3000'); assert.match(await p.innerText('#ggv'), /R\$ 3\.000 no Google[\s\S]*R\$ 302 a menos/); assert.match(await p.innerText('#gpn'), /3\.400 no Google/);
-  await p.reload(); assert.equal(await p.inputValue('#gg-1'), '3000'); assert.match(await p.innerText('#ggv'), /3\.000 no Google/);
+  await p.reload(); await abre(p); assert.equal(await p.inputValue('#gg-1'), '3000'); assert.match(await p.innerText('#ggv'), /3\.000 no Google/);
   await p.fill('#gg-1', ''); assert.match(await p.innerText('#ggv'), /Kiwi segue melhor/); assert.deepEqual(erros, []);
 });
-const largo = p => p.waitForFunction(() => !document.getElementById('wide').hidden && !/Procurando/.test(document.getElementById('wide').innerText));
+const largo = p => p.waitForFunction(() => !document.getElementById('wide').hidden && !/Procurando/.test(document.getElementById('wide').textContent));
 test('outras companhias mais baratas: avisa, troca, alerta do risco e volta', async () => {
-  const {p, erros, pedidos} = await abrir({kiwi: a => padrao(a).map(x => ({...x, price: x.price - (a.allow_self_transfer ? 900 : 0)}))}); await buscar(p); await fim(p);
-  assert.match(await p.innerText('.pass .pr'), /3\.302/); await largo(p); assert.match(await p.innerText('#wide'), /R\$ 900 a menos[\s\S]*2\.402[\s\S]*bilhetes separados/);
+  const {p, erros, pedidos} = await abrir({kiwi: a => padrao(a).map(x => ({...x, price: x.price - (a.allow_self_transfer ? 900 : 0)}))}); await p.selectOption('#air', 'LA,JJ'); await buscar(p); await fim(p); assert.equal(await p.locator('#maisd').evaluate(e => e.open), false);
+  assert.match(await p.innerText('.pass .pr'), /3\.302/); await largo(p); await abre(p); assert.match(await p.innerText('#wide'), /R\$ 900 a menos[\s\S]*2\.402[\s\S]*bilhetes separados/);
   assert.ok(pedidos.some(a => a.allow_self_transfer && !a.select_airlines)); const n = pedidos.length;
   await p.click('#wgo'); assert.match(await p.innerText('.pass .pr'), /2\.402/); assert.match(await p.innerText('.pass'), /Pode ter bilhetes separados[\s\S]*Conexão de 2h30 em GRU/); assert.equal(await p.inputValue('#air'), ''); assert.equal(pedidos.length, n, 'troca sem consultar de novo');
   await p.reload(); assert.match(await p.innerText('.pass .pr'), /2\.402/); await p.click('#wgo'); assert.match(await p.innerText('.pass .pr'), /3\.302/); assert.equal(await p.inputValue('#air'), 'LA,JJ'); assert.doesNotMatch(await p.innerText('.pass'), /separados/); assert.deepEqual(erros, []);
@@ -225,7 +227,7 @@ test('mês cheio é refeito por semana e acha preço que a consulta do mês esco
   const {p} = await abrir({kiwi: a => dias(a) < 8 && +a.departureDate.slice(0, 2) === 15 ? [trip(isoD(a.departureDate), 3111, false, 60000)] : cheio(a)}); await buscar(p); await fim(p); assert.match(await p.innerText('.pass .pr'), /3\.111/);
 });
 test('datas fixas: também procura em todas as companhias', async () => {
-  const {p, erros} = await abrir({kiwi: a => [trip(isoD(a.departureDate), a.allow_self_transfer ? 1000 : 1500, false, 60000)]}); const h = new Date().toISOString().slice(0, 10); await p.click('[data-w=dates]'); await p.fill('#d1', add(h, 40)); await p.fill('#d2', add(h, 47)); await buscar(p); await fim(p); await largo(p);
+  const {p, erros} = await abrir({kiwi: a => [trip(isoD(a.departureDate), a.allow_self_transfer ? 1000 : 1500, false, 60000)]}); const h = new Date().toISOString().slice(0, 10); await p.click('[data-w=dates]'); await p.fill('#d1', add(h, 40)); await p.fill('#d2', add(h, 47)); await buscar(p); await fim(p); await largo(p); await abre(p); 
   assert.match(await p.innerText('#wide'), /R\$ 500 a menos/); await p.click('#wgo'); assert.match(await p.innerText('#head'), /1\.000/); assert.deepEqual(erros, []);
 });
 test('data exata: consulta só o dia escolhido e oferece dias próximos se não houver voo', async () => {
