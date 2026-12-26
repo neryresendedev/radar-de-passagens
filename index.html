@@ -71,7 +71,7 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 .soft{background:var(--soft)}
 .sv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 #wide{margin-top:16px;padding:16px;border:2px solid var(--best);border-radius:8px}#wide b{font-size:20px;line-height:1.25;display:block}#wide p{margin:4px 0 12px}#wide.q{border-color:var(--line)}#wide.q p{margin:0}#wide .btn{width:100%}
-.gr{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:12px 24px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.gr>:not(.btn,label){align-self:center}.gr small{color:var(--mute);font-size:14px}
+.gr{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:12px 24px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}.gr>:first-child{align-self:center}
 .gr input,.sv input{border-color:var(--line);background:var(--bg);color:var(--ink)}
 .hit{color:var(--best);font-weight:700}.err{color:var(--warn)}
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}.tips p{color:var(--mute);margin-top:6px}
@@ -111,7 +111,8 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 <h2 id="head" tabindex="-1"></h2><progress id="pg" max="12" value="0" aria-label="Meses consultados" hidden></progress><p class="lede" id="sub"></p><button type="button" id="edit" class="lk">Alterar busca</button>
 <div class="two" id="year"><div id="bars"></div><div class="side"><div id="pass"></div><div id="wide" role="status" hidden></div><div class="facts" id="facts"></div><button type="button" id="save">Salvar rota e acompanhar</button></div></div>
 </div></section>
-<section class="band" id="gg" style="padding-top:0" hidden><div class="in"><h3 id="ggh"></h3><p class="lede" id="ggs" role="status"></p><div id="ggl" style="margin-top:16px"></div><p id="ggv" role="status" style="font-size:20px;font-weight:700"></p></div></section>
+<section class="band" id="gg" style="padding-top:0" hidden><div class="in"><h3 id="ggh"></h3><p class="lede">O mesmo voo costuma sair mais barato no Google do que na Kiwi. Abra cada um, veja o menor valor e anote aqui.</p><div id="ggl" style="margin-top:16px"></div><p id="ggv" role="status" style="font-size:20px;font-weight:700"></p></div></section>
+<section class="band" id="av" style="padding-top:0" hidden><div class="in"><h3>Também visto na Aviasales</h3><p class="lede" id="avs"></p><div id="avl" style="margin-top:16px"></div><p id="avv" role="status" style="font-size:20px;font-weight:700"></p><p id="avc" style="color:var(--mute);font-size:14px"></p></div></section>
 <section class="band" id="detail" style="padding-top:0"><div class="in">
 <div class="row"><h3 id="dhead"></h3><div class="tools"><button id="calgo" type="button">Ver preço dia a dia</button><label class="f">Ordenar<select id="sort"><option value="price">Menor preço</option><option value="dur">Menor duração</option><option value="stops">Menos conexões</option><option value="date">Data de ida</option></select></label></div></div>
 <div id="calbox" hidden><div id="cal"></div><div class="key" id="key"></div></div>
@@ -3519,7 +3520,7 @@ async function scan(q,ms,ok,tick){
 }
 const wider=q=>q.air||!q.self?{...q,air:'',self:true}:null;
 async function yearSearch(q){
-  const id=++run,ok=()=>id==run;all=false;S={q,ms:months(),sel:-1,dates:null,at:Date.now(),live:true};GW={};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  const id=++run,ok=()=>id==run;all=false;S={q,ms:months(),sel:-1,dates:null,at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
   let done=0;step(0,13);
   const err=await scan(q,S.ms,ok,()=>{step(++done,13);draw()});
   if(!ok())return;
@@ -3527,15 +3528,15 @@ async function yearSearch(q){
   if(!b){if(err)fail(err);else say('<b>Nenhum voo encontrado com esses filtros.</b> '+(q2?'Estou procurando em todas as companhias. Se não aparecer nada, confira':'Confira')+' os nomes das cidades ou use o código do aeroporto (ex.: GRU).')}
   else{S.sel=S.ms.indexOf(b);track();
     const n=S.ms.filter(m=>m.st=='err').length;if(n)say('<b class="err">'+n+(n>1?' meses não responderam':' mês não respondeu')+'.</b> A comparação está incompleta; busque de novo para completar.')}
-  if(q2)S.wst='wait';step(0,0);setBusy(false);draw();if(b)keepLast();
+  if(q2)S.wst='wait';step(0,0);setBusy(false);draw();if(b)keepLast();avStart();
   if(!q2)return;
   const mine=S,ms=months();await scan(q2,ms,ok);if(!ok())return;
   const w=ms.filter(m=>m.f.length).sort((x,y)=>x.f[0].price-y.f[0].price)[0];mine.wst=w?'ok':'no';if(w)mine.other={q:q2,ms,dates:null,sel:ms.indexOf(w)};
-  drawWide();if(b||w)keepLast();
+  drawWide();avia();if(b||w)keepLast();
 }
-const keepLast=()=>ls.set('rp-last',{...S,live:undefined,wst:S.wst=='wait'?undefined:S.wst});
+const keepLast=()=>ls.set('rp-last',{...S,wst:S.wst=='wait'?undefined:S.wst});
 // troca entre a busca pedida e a versão com todas as companhias, já consultada
-function swapView(){const o=S.other;if(!o||busy)return;const back={q:S.q,ms:S.ms,dates:S.dates,sel:S.sel};S={...o,at:S.at,live:S.live,wst:'ok',back:!S.back,other:back};cal=pick=PF=null;all=false;say('');fill(S.q);ls.set('rp-form',read());keepLast();draw();start()}
+function swapView(){const o=S.other;if(!o||busy)return;const back={q:S.q,ms:S.ms,dates:S.dates,sel:S.sel};S={...o,at:S.at,av:S.av,wst:'ok',back:!S.back,other:back};cal=pick=PF=null;all=false;say('');fill(S.q);ls.set('rp-form',read());keepLast();draw();start()}
 function drawWide(){
   const e=$('wide'),lo=v=>v&&(v.dates?v.dates[0]:v.ms.map(m=>m.f[0]).filter(Boolean).sort((a,b)=>a.price-b.price)[0]),o=lo(S.other),b=lo(S);
   (S.dates?$('edit'):$('pass')).after(e);e.hidden=busy||!S.wst||(!o&&S.wst!='wait');if(e.hidden)return;
@@ -3545,13 +3546,13 @@ function drawWide(){
 }
 $('wide').onclick=e=>{if(e.target.id=='wgo')swapView()};
 async function dateSearch(q){
-  const id=++run,fx=+q.flex;$('pg').hidden=false;$('pg').removeAttribute('value');all=false;S={q,ms:[],sel:-1,dates:[],at:Date.now(),live:true};GW={};cal=pick=PF=null;setBusy(true);say('');draw();start();
+  const id=++run,fx=+q.flex;$('pg').hidden=false;$('pg').removeAttribute('value');all=false;S={q,ms:[],sel:-1,dates:[],at:Date.now()};cal=pick=PF=null;setBusy(true);say('');draw();start();
   // a janela de datas nunca começa no passado
   const rng=s=>{const a=day(s),b=day(s),t=new Date();a.setDate(a.getDate()-fx);b.setDate(b.getDate()+fx);const h=new Date(t.getFullYear(),t.getMonth(),t.getDate());return[dmy(iso(a<h?h:a)),dmy(iso(b))]};
   const a=base(q);[a.departureDate,a.departureDateTo]=rng(q.d1);if(q.trip=='rt')[a.returnDate,a.returnDateTo]=rng(q.d2);
   try{const f=await call(a);if(id!=run)return;S.dates=f;if(!f.length)say('<b>Nenhum voo nessas datas com esses filtros.</b> '+(fx<3?'<button type="button" class="lk" id="near">Procurar 3 dias antes e depois</button>':'Confira os nomes das cidades.'));else keepLast()}catch(e){if(id!=run)return;S.bad=true;fail(e)}
-  const q2=!S.bad&&wider(q),mine=S;if(q2)S.wst='wait';step(0,0);setBusy(false);draw();
-  if(q2){let f=[];try{f=await call({...a,...base(q2),select_airlines:undefined})}catch{}if(id!=run)return;mine.wst=f.length?'ok':'no';if(f.length){mine.other={q:q2,ms:[],dates:f,sel:-1};keepLast()}drawWide()}
+  const q2=!S.bad&&wider(q),mine=S;if(q2)S.wst='wait';step(0,0);setBusy(false);draw();avStart();
+  if(q2){let f=[];try{f=await call({...a,...base(q2),select_airlines:undefined})}catch{}if(id!=run)return;mine.wst=f.length?'ok':'no';if(f.length){mine.other={q:q2,ms:[],dates:f,sel:-1};keepLast()}drawWide();avia()}
 }
 async function calendar(){
   const m=S.ms[S.sel];if(!m||busy)return;const id=run,q=S.q,c={m,d:{}};cal=c;pick=null;
@@ -3613,7 +3614,7 @@ function draw(){
     const sm=S.ms[S.sel]?.f.length?S.ms[S.sel]:b;$('pass').innerHTML=b&&!busy?(f=>`<div class="pass"><b>${sm==b?'Menor preço encontrado':'Menor preço de '+my(sm)}</b><div class="rt">${esc(f.o.r[0])} → ${esc(f.o.r.at(-1))}</div>${LG('Ida',f.o)}${f.i?LG('Volta',f.i):''}<div>${esc([...new Set([...f.o.c,...(f.i?.c||[])])].join(' + '))}</div>${tags(f)}<div class="pr">${brl(f.price)}</div><div>preço na Kiwi, ${pax(q)}</div><div id="gpn"></div>${glink(f,'')}${links(f,'alt')}${f.url?`<a class="btn alt" target="_blank" rel="noopener" href="${esc(f.url)}">Ver oferta na Kiwi.com</a>`:''}${alink(f,'alt')}</div>`)(sm.f[0]):'';
     $('facts').innerHTML=b&&!busy&&g.length>1?`<div><b>${Math.round((1-b.f[0].price/med)*100)}%</b><span>abaixo de um mês típico (${brl(med)})</span></div><div><b>${brl(hi-b.f[0].price)}</b><span>de economia sobre o mês mais caro${ps.some(far)?', sem contar os fora da curva':''}</span></div>`:'';
     $('save').hidden=!b||busy}
-  drawWide();googles();points();
+  drawWide();googles();avia();points();
   const m=S.ms[S.sel];$('detail').hidden=!(m||S.dates?.length);$('calgo').hidden=!m;drawCal();
 }
 const risky=x=>S.q?.self?[...(x.o.s||x.i?.s?['Pode ter bilhetes separados']:[]),...[x.o.mc,x.i?.mc].filter(c=>c&&c[0]<180).map(c=>'Conexão de '+dur(c[0]*60)+' em '+c[1])]:[];
@@ -3641,36 +3642,51 @@ function drawList(){
   $('moref').hidden=sh>=f.length;$('moref').textContent='Mostrar mais '+(f.length-sh)+(f.length-sh>1?' voos':' voo');
 }
 
-/* --- Preço no Google: automático pela ponte (google/Codigo.gs) quando GOOGLE tem o endereço dela; senão, ou se ela falhar, a pessoa anota --- */
-const GOOGLE='';
-let GP=Object.fromEntries(Object.entries(ls.get('rp-gg',{})).filter(([,v])=>Date.now()-v.at<(v.v?216e5:2*864e5))),GF=[],GW={};
+/* --- Conferência no Google: a pessoa abre e anota; o Radar compara (o Google não permite consulta automática à busca) --- */
+let GP=Object.fromEntries(Object.entries(ls.get('rp-gg',{})).filter(([,v])=>Date.now()-v.at<2*864e5)),GF=[];
 const gk=x=>new URL(google(x,S.q)).searchParams.get('tfs');
-async function ask(x){
-  const k=gk(x),q=S.q,a={de:x.o.r[0],para:x.o.r.at(-1),ida:x.o.a.slice(0,10),adultos:q.ad,criancas:q.ch||0};if(x.i)a.volta=x.i.a.slice(0,10);if(q.air)a.cia=q.air.slice(0,2);if(q.direct)a.direto=1;
-  GW[k]='wait';
-  try{const j=await(await fetch(GOOGLE+'?'+new URLSearchParams(a),{signal:AbortSignal.timeout(40000)})).json();if(!j.ok)throw 0;const v=j.voos[0];if(!(+v.p>0))throw 0;
-    GW[k]='ok';if(!GP[k]||GP[k].v){const m=j.voos.find(o=>o.n==x.o.f);GP[k]={p:+v.p,at:+j.em||Date.now(),v,same:m?+m.p:0};ls.set('rp-gg',GP)}}
-  catch{GW[k]='fail'}
-  if(GF.some(y=>gk(y)==k))googles();
-}
 function googles(){
   GF=busy?[]:S.dates?S.dates.slice(0,1):good().slice().sort((a,b)=>a.f[0].price-b.f[0].price).slice(0,3).map(m=>m.f[0]);
   $('gg').hidden=!GF.length;if(!GF.length)return;
-  // só consulta depois de uma busca de verdade, nunca ao abrir a página
-  if(GOOGLE&&S.live)GF.forEach(x=>{const k=gk(x);if(!GP[k]&&!GW[k])ask(x)});
-  const auto=GF.some(x=>GP[gk(x)]?.v||GW[gk(x)]),wait=GF.some(x=>GW[gk(x)]=='wait');
-  $('ggh').textContent=auto?'Preço no Google Flights':GF.length>1?'Confira os '+GF.length+' meses mais baratos no Google':'Confira este voo no Google';
-  $('ggs').textContent=auto?(wait?'Consultando o Google nas mesmas datas…':'Menor preço nas mesmas datas'+(S.q.air?' e companhia':'')+'. Horários e volta podem ser diferentes dos da Kiwi.'+(GF.some(x=>GW[gk(x)]=='fail')?' Onde não consegui consultar, abra e anote.':'')):'O mesmo voo costuma sair mais barato no Google do que na Kiwi. Abra cada um, veja o menor valor e anote aqui.';
-  if(!$('ggl').contains(document.activeElement)||document.activeElement.tagName!='INPUT')$('ggl').innerHTML=GF.map((x,n)=>{const k=gk(x),g=GP[k],v=g?.v,w=GW[k];
-    return`<div class="gr"><div><b>${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${brl(x.price)} na Kiwi</div><a class="btn" target="_blank" rel="noopener" href="${esc(google(x,S.q))}" aria-label="Abrir ${fd(x.o.a)} no Google Flights">Abrir no Google</a>${v?`<div><b>${brl(g.p)} no Google</b><br><small>${esc([].concat(v.cias).join(' + '))}, ida ${hm(v.sai)} → ${hm(v.chega)}${v.sai.slice(0,10)!=v.chega.slice(0,10)?' ('+fd(v.chega)+')':''}, ${st(+v.esc)}${g.same>g.p?'. Na mesma ida da Kiwi: '+brl(g.same):''}</small></div>`:w=='wait'?'<div>Consultando…</div>':`<label class="f">Preço no Google (R$)<input id="gg-${n}" type="number" inputmode="numeric" min="0" value="${+g?.p||''}"></label>`}</div>`}).join('');
-  verdict();
+  $('ggh').textContent=GF.length>1?'Confira os '+GF.length+' meses mais baratos no Google':'Confira este voo no Google';
+  $('ggl').innerHTML=GF.map((x,n)=>`<div class="gr"><div><b>${fd(x.o.a)}${x.i?' a '+fd(x.i.a):''}</b><br>${brl(x.price)} na Kiwi</div><a class="btn" target="_blank" rel="noopener" href="${esc(google(x,S.q))}" aria-label="Abrir ${fd(x.o.a)} no Google Flights">Abrir no Google</a><label class="f">Preço no Google (R$)<input id="gg-${n}" type="number" inputmode="numeric" min="0" value="${+GP[gk(x)]?.p||''}"></label></div>`).join('');verdict();
 }
 function verdict(){
-  const n=$('gpn'),h=n&&n.parentNode.querySelector('a[href*="google.com"]')?.href,v=h&&GP[new URL(h).searchParams.get('tfs')];if(n)n.innerHTML=v?'<b>'+brl(v.p)+' no Google</b>'+(v.v?', nas mesmas datas':', anotado por você'):'';
-  const g=GF.map(x=>({x,p:+GP[gk(x)]?.p||0})).filter(o=>o.p).sort((a,b)=>a.p-b.p)[0],k=GF.reduce((a,x)=>x.price<a.price?x:a),d=g?Math.round(k.price)-Math.round(g.p):0;
+  const n=$('gpn'),h=n&&n.parentNode.querySelector('a[href*="google.com"]')?.href,v=h&&GP[new URL(h).searchParams.get('tfs')];if(n)n.innerHTML=v?'<b>'+brl(v.p)+' no Google</b>, anotado por você':'';
+  const g=GF.map(x=>({x,p:+GP[gk(x)]?.p||0})).filter(o=>o.p).sort((a,b)=>a.p-b.p)[0],k=GF.reduce((a,x)=>x.price<a.price?x:a),d=g?Math.round(k.price)-g.p:0;
   $('ggv').textContent=!g?'':d>0?'Melhor preço: '+brl(g.p)+' no Google, ida '+fd(g.x.o.a)+'. São '+brl(d)+' a menos que o melhor da Kiwi ('+pax(S.q)+').':d<0?'A Kiwi segue melhor: '+brl(k.price)+', ida '+fd(k.o.a)+'. São '+brl(-d)+' a menos que no Google.':'Empate: o melhor preço é '+brl(g.p)+' nos dois.';
 }
 $('ggl').oninput=e=>{const x=GF[+e.target.id.slice(3)],p=Math.max(0,+e.target.value||0);if(!x)return;if(p)GP[gk(x)]={p,at:Date.now()};else delete GP[gk(x)];ls.set('rp-gg',GP);verdict()};
+
+/* --- Segunda fonte: preços vistos há pouco na Aviasales, pela ponte (ponte/Codigo.gs), que guarda o token. Vazio = desligado --- */
+const AVIA='';
+const CIA={LA:'LATAM',JJ:'LATAM',AD:'Azul',G3:'Gol',AR:'Aerolíneas Argentinas',H2:'Sky',JA:'JetSMART',TK:'Turkish',TP:'TAP',AT:'Royal Air Maroc',DT:'TAAG',CA:'Air China',IB:'Iberia',BA:'British Airways',AF:'Air France',KL:'KLM',LH:'Lufthansa',LX:'Swiss',UX:'Air Europa',CM:'Copa',AV:'Avianca',AA:'American',DL:'Delta',UA:'United',EK:'Emirates',QR:'Qatar',ET:'Ethiopian',AZ:'ITA',ZP:'Paranair',OB:'BoA',AC:'Air Canada',AM:'Aeroméxico'};
+const SP=['SAO',...GR.SAO.split(' ')];
+async function avGet(de,para,q,dt){
+  const a={de,para};if(q.direct)a.direto=1;if(dt){a.ida=q.d1;if(q.trip=='rt')a.volta=q.d2}else if(q.trip=='rt'){a.nmin=q.nmin;a.nmax=q.nmax}
+  const j=await(await fetch(AVIA+'?'+new URLSearchParams(a),{signal:AbortSignal.timeout(40000)})).json();if(!j.ok)throw 0;
+  const h=iso(new Date());return{com:!!j.comissao,v:j.voos.filter(x=>+x.p>0&&x.sai>h&&String(x.url).startsWith('https://www.aviasales.com/search/')).slice(0,3)}}
+async function avStart(){
+  if(!AVIA)return;const id=run,q=S.q,dt=!!S.dates,de=code(q.from),para=code(q.to),ok=c=>/^[A-Z]{3}$/.test(c);if(!ok(de)||!ok(para))return;
+  // quem sai de outra cidade do Brasil vê também quanto custa saindo de São Paulo
+  const hub=(BY[de]||CITY[de])?.cc=='BR'&&!SP.includes(de)&&!SP.includes(para);
+  const[m,h]=await Promise.allSettled([avGet(de,para,q,dt),hub?avGet('SAO',para,q,dt):Promise.reject()]);if(id!=run)return;
+  S.av={v:m.value?.v||[],h:h.value?.v[0]||null,com:!!(m.value||h.value)?.com};if(S.back)S.other.av=S.av;
+  avia();if(S.dates?.length||S.other||best())keepLast()}
+const ago=d=>{const n=Math.round((day(iso(new Date()))-day(d))/864e5);return n<1?'visto hoje':n<2?'visto ontem':'visto há '+n+' dias'};
+function avia(){
+  const a=S.av,q=S.q,on=!busy&&a&&(a.v.length||a.h);$('av').hidden=!on;if(!on)return;
+  const row=(x,t)=>`<div class="gr"><div>${t?`<b>${t}</b><br>`:''}<b>${fd(x.sai)}${x.volta?' a '+fd(x.volta):''}</b><br><small>${esc(CIA[x.cia]||x.cia)}, ${esc(x.de)} → ${esc(x.para)}, ${x.volta&&+x.escv!=+x.esc?'ida: '+st(+x.esc)+', volta: '+st(+x.escv):st(+x.esc)}</small></div><a class="btn" target="_blank" rel="noopener${a.com?' sponsored':''}" href="${esc(x.url)}" aria-label="Conferir ${fd(x.sai)} na Aviasales">Conferir preço</a><div><b>${brl(x.p)}</b>${x.visto?`<br><small>${ago(x.visto)}</small>`:''}</div></div>`;
+  const one=+q.ad+ +q.ch==1&&!q.bag,min=o=>o?Math.min(Infinity,...(o.dates||o.ms.flatMap(m=>m.f)).map(f=>f.price)):Infinity,k=Math.min(min(S),min(S.other)),city=t=>t.replace(/\s*\(.*$/,'');
+  // São Paulo só entra quando ajuda: sem preço da cidade da pessoa ou mais barato que ele
+  const h=a.h&&a.h.p<Math.min(one?k:Infinity,a.v[0]?.p??Infinity)?a.h:null,b=a.v[0];
+  if(!b&&!h){$('av').hidden=true;return}
+  $('avs').textContent='Preços por adulto que apareceram em buscas recentes, em todas as companhias e sem contar mala despachada. Não são ao vivo: confira antes de decidir.'+(b?'':' Não há preço recente saindo de '+city(q.from)+'.');
+  $('avl').innerHTML=a.v.map(x=>row(x)).join('')+(h?row(h,'Saindo de São Paulo'):'');
+  const d=one&&k<Infinity?Math.round(k):0;
+  $('avv').textContent=!d?'':h?'Sair de São Paulo custaria '+brl(d-Math.round(h.p))+' a menos que o melhor preço da Kiwi saindo de '+city(q.from)+'. Some a ida até lá antes de comparar.':b.p<d?'Pode sair '+brl(d-Math.round(b.p))+' mais barato que o melhor da Kiwi, se o preço ainda valer.':'A Kiwi segue igual ou melhor: '+brl(d)+'.';
+  $('avc').textContent=a.com?'O Radar pode receber comissão se você comprar pela Aviasales. Isso não muda a ordem dos preços.':'';
+}
 
 /* --- Dinheiro ou pontos --- */
 const PG=[['latam','LATAM Pass','https://www.latamairlines.com/br/pt'],['smiles','Smiles (Gol)','https://www.smiles.com.br/'],['azul','Azul Fidelidade','https://www.voeazul.com.br/']];

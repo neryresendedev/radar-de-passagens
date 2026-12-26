@@ -1,0 +1,28 @@
+// Tela da Aviasales com ponte e Kiwi simuladas.
+const {test, before, after} = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), {chromium} = require('playwright');
+const base = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8'), html = base.replace("const AVIA=''", "const AVIA='https://ponte.exemplo/exec'"); let b;
+before(async () => { b = await chromium.launch(); }); after(() => b.close());
+const add = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }, H = {'access-control-allow-origin': '*'}, hoje = new Date().toISOString().slice(0, 10);
+const of = (p, x) => ({p, cia: 'LA', de: 'GRU', para: 'MVD', sai: add(hoje, 60) + 'T10:00:00-03:00', volta: add(hoje, 67) + 'T10:00:00-03:00', esc: 0, escv: 1, visto: add(hoje, -2), url: 'https://www.aviasales.com/search/X?a=1&marker=42', ...x});
+async function abrir(resp, {w = 390, pag = html} = {}) {
+  const p = await (await b.newContext({viewport: {width: w, height: 844}})).newPage(), erros = [], idas = []; p.setDefaultTimeout(8000); p.on('pageerror', e => erros.push(e.message));
+  await p.route('**/*', async r => { const u = new URL(r.request().url()); if (u.host === 'radar.exemplo') return r.fulfill({contentType: 'text/html', body: pag});
+    if (u.host === 'ponte.exemplo') { const q = Object.fromEntries(u.searchParams); idas.push(q); const v = resp(q); return v ? r.fulfill({headers: H, json: {ok: true, comissao: true, voos: v}}) : r.abort(); }
+    if (u.host !== 'mcp.kiwi.com') return r.abort(); const a = JSON.parse(r.request().postData()).params.arguments, d = a.departureDate.split('/').reverse().join('-');
+    const L = (f, t, x) => ({departureTime: x + 'T09:15:00', arrivalTime: x + 'T16:25:00', durationSeconds: 25800, stops: 0, route: [f, t], segments: [{from: f, to: t, fromCity: f, toCity: t, departureTime: x + 'T09:15:00', arrivalTime: x + 'T16:25:00', carrier: 'LA', carrierName: 'LATAM Airlines', flightNumber: 'LA1'}]});
+    return r.fulfill({headers: H, json: {result: {structuredContent: {itineraries: [{price: 3000, totalDurationSeconds: 5e4, bookingUrl: 'https://kiwi.com/x', outbound: L('UDI', 'MVD', d), inbound: L('MVD', 'UDI', add(d, 7))}]}}}}); });
+  await p.goto('https://radar.exemplo/'); return {p, erros, idas};
+}
+const buscar = async (p, de = 'udi') => { await p.fill('#from', de); await p.keyboard.press('Enter'); await p.fill('#to', 'mvd'); await p.keyboard.press('Enter'); await p.click('#go'); await p.waitForFunction(() => !document.getElementById('go').disabled && !/Procurando/.test(document.getElementById('wide').innerText)); await p.waitForTimeout(300); };
+test('interior sem preço: mostra São Paulo e avisa para somar a ida', async () => { for (const w of [320, 390, 1280]) {
+  const {p, erros, idas} = await abrir(q => q.de === 'SAO' ? [of(2000)] : [], {w}); assert.equal(idas.length, 0, 'não consulta ao abrir'); await buscar(p); assert.deepEqual(idas.map(q => q.de).sort(), ['SAO', 'UDI']); assert.ok(idas[0].nmin && idas[0].nmax);
+  const t = await p.innerText('#av'); assert.match(t, /Não há preço recente saindo de Uberlândia/); assert.match(t, /Saindo de São Paulo[\s\S]*LATAM, GRU → MVD, ida: direto, volta: 1 conexão[\s\S]*R\$ 2\.000[\s\S]*visto há 2 dias/); assert.match(t, /R\$ 1\.000 a menos[\s\S]*Some a ida até lá/); assert.match(t, /pode receber comissão/);
+  assert.match(await p.getAttribute('#avl a', 'rel'), /sponsored/); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= w); await p.reload(); assert.match(await p.innerText('#av'), /2\.000/); assert.equal(idas.length, 2); assert.deepEqual(erros, []); } });
+test('saindo de São Paulo: uma consulta, até 3 datas, sem citar São Paulo de novo', async () => { const {p, idas} = await abrir(() => [2500, 2600, 2700, 2800].map(x => of(x))); await buscar(p, 'gru'); assert.equal(idas.length, 1); assert.equal(await p.locator('#avl .gr').count(), 3); assert.match(await p.innerText('#avv'), /R\$ 500 mais barato/); assert.doesNotMatch(await p.innerText('#avl'), /Saindo de/); });
+test('Kiwi melhor, e São Paulo mais caro não aparece', async () => { const {p} = await abrir(q => [of(q.de === 'SAO' ? 3900 : 3500)]); await buscar(p); assert.match(await p.innerText('#avv'), /A Kiwi segue igual ou melhor/); assert.equal(await p.locator('#avl .gr').count(), 1); });
+test('mais de uma pessoa: não compara total com preço por adulto', async () => { const {p} = await abrir(() => [of(2000)]); await p.evaluate(() => { document.getElementById('ad').value = 2; }); await buscar(p, 'gru'); assert.equal(await p.innerText('#avv'), ''); assert.match(await p.innerText('#avs'), /por adulto/); });
+test('data exata usa as mesmas datas', async () => { const {p, idas} = await abrir(() => [of(2000)]); await p.click('[data-w=dates]'); await p.fill('#d1', add(hoje, 60)); await p.fill('#d2', add(hoje, 67)); await buscar(p, 'gru'); assert.deepEqual([idas[0].ida, idas[0].volta, idas[0].nmin], [add(hoje, 60), add(hoje, 67), undefined]); assert.match(await p.innerText('#avl'), /2\.000/); });
+test('falha, desligada, link ou texto estranho', async () => {
+  const x = await abrir(() => null); await buscar(x.p); assert.equal(await x.p.isVisible('#av'), false); assert.deepEqual(x.erros, []);
+  const y = await abrir(() => [of(1)], {pag: base}); await buscar(y.p); assert.equal(y.idas.length, 0); assert.equal(await y.p.isVisible('#av'), false);
+  const z = await abrir(() => [of(100, {url: 'javascript:alert(1)'}), of(2000, {cia: '<img src=x>'})]); await buscar(z.p, 'gru'); assert.equal(await z.p.locator('#avl .gr').count(), 1); assert.equal(await z.p.locator('#avl img').count(), 0); });

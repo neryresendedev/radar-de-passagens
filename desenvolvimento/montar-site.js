@@ -8,10 +8,11 @@ s = troca(s, '<title>Radar de passagens</title>', `<title>Radar de passagens</ti
 <meta name="robots" content="noindex"><!-- fase de teste: fora do Google; apagar ao lançar -->
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Radar">`);
 s = troca(s, '</div></section></main>', `<p style="margin-top:32px;color:var(--mute);font-size:14px">Site independente, sem vínculo com Kiwi.com, LATAM, Azul, Gol, Google ou Airbnb. Não vendemos passagens: a compra e o preço final são no site escolhido. Suas buscas vão para a Kiwi.com, que fornece os preços; as rotas salvas ficam só neste navegador.</p></div></section></main>`);
-// endereço da ponte do Google (google/Codigo.gs implantado); vazio = modo de anotar
+// endereço da ponte da Aviasales (ponte/Codigo.gs implantado); sem o arquivo, a segunda fonte fica desligada
 const arq = path.join(__dirname, 'ponte.txt'), ponte = fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8').trim() : '';
 if (ponte && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ponte)) throw new Error('ponte.txt: use o endereço que termina em /exec');
-s = troca(s, "const GOOGLE=''", `const GOOGLE='${ponte}'`);
+s = troca(s, "const AVIA=''", `const AVIA='${ponte}'`);
+if (ponte) s = troca(troca(s, 'sem vínculo com Kiwi.com, LATAM', 'sem vínculo societário com Kiwi.com, Aviasales, LATAM'), 'Suas buscas vão para a Kiwi.com, que fornece os preços;', 'Suas buscas vão para a Kiwi.com e, por um serviço nosso no Google, para a Aviasales, que fornecem os preços;');
 s = troca(s, "const VIA=''", "const VIA='latam.html'");
 fs.mkdirSync(out, {recursive: true}); fs.writeFileSync(path.join(out, 'index.html'), s);
 fs.copyFileSync(path.join(__dirname, 'latam.html'), path.join(out, 'latam.html'));
