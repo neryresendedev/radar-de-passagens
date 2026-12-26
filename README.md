@@ -1,4 +1,4 @@
-# Radar de passagens
+# cademeuvoo
 
 Compara os próximos 12 meses e mostra quando a passagem aérea fica mais barata. É uma página única, sem servidor: abra `index.html` ou publique a pasta no GitHub Pages.
 

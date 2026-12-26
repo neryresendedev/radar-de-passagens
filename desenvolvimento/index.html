@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Radar de passagens</title>
+<title>cademeuvoo: passagens aéreas mais baratas</title>
 <meta name="claude:search" content="Buscador de passagens aéreas com preços reais da Kiwi.com. A pessoa escolhe origem e destino com sugestões de cidades e aeroportos, compara os próximos 12 meses para achar o mais barato, vê o preço dia a dia, filtra por companhia (LATAM, Azul, Gol) e abre a busca no site da companhia, salva rotas com preço-alvo e compara dinheiro com pontos Smiles, LATAM Pass e Azul. Visual de placa de aeroporto, amarelo e azul. Também: comparador de voos, calendário de tarifas, melhor mês para viajar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 </style></head><body>
 <header class="band"><div class="in">
 <div class="top"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="8" fill="#16171a"/><path d="M8 36h36v4H8zM9 21l4-1 5 5 9-2.500L18 11l5-1 15 10 6-1.500c3-.7 4 .5 4 1.500s-1 2-3 2.700L16 32c-2 .5-3 0-4-1.500z" fill="#ffcc00"/></svg>
-<h1>Radar de passagens</h1></div>
+<h1>cademeuvoo</h1></div>
 <form id="form" novalidate>
 <div class="f s4 ac" id="from-l" data-f><label for="from">De onde</label><input id="from" required maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-o" placeholder="Cidade, aeroporto ou código"><ul id="from-o" role="listbox" aria-label="De onde: sugestões" hidden></ul></div>
 <div class="sw"><button type="button" id="swap" aria-label="Inverter origem e destino">⇄</button></div>
@@ -120,7 +120,7 @@ progress{display:block;width:100%;height:8px;margin-top:16px;border:0;border-rad
 <section class="band"><div class="in"><h3>Como ler os resultados</h3><div class="tips">
 <div><b>O mês mais barato</b><p>Comparamos a menor tarifa à venda agora em cada um dos próximos 12 meses. Não é histórico nem previsão: os valores mudam ao longo do dia.</p></div>
 <div><b>Meses distantes</b><p>“Sem oferta” quer dizer que a Kiwi não tem voo à venda com esses filtros; a companhia ainda pode ter. O atalho ao lado abre o site dela no dia 10 daquele mês; troque a data por lá. Companhias abrem vendas com cerca de 11 meses de antecedência. Os últimos meses podem ter poucos voos e ficar mais baratos depois. Barra listrada é preço muito acima do normal, geralmente por falta de voos à venda.</p></div>
-<div><b>Antes de comprar</b><p>“Abrir na LATAM”, “na Azul” ou “na Gol” leva à busca com rota e datas prontas. “Conferir no Google Flights” abre a mesma rota e datas lá, para você comparar. “Ver hospedagem no Airbnb” abre a cidade de destino, da chegada até a volta. Os preços do Radar são os da Kiwi; o mesmo voo pode sair mais barato no Google ou na companhia, então confira antes de comprar. Escolha o voo pelo horário. Confira bagagem, taxas e aeroporto: “São Paulo” inclui Guarulhos, Congonhas e Campinas. Com bilhetes separados, você pode precisar retirar e despachar a mala de novo na conexão.</p></div>
+<div><b>Antes de comprar</b><p>“Abrir na LATAM”, “na Azul” ou “na Gol” leva à busca com rota e datas prontas. “Conferir no Google Flights” abre a mesma rota e datas lá, para você comparar. “Ver hospedagem no Airbnb” abre a cidade de destino, da chegada até a volta. Os preços principais do cademeuvoo são os da Kiwi; o mesmo voo pode sair mais barato no Google ou na companhia, então confira antes de comprar. Escolha o voo pelo horário. Confira bagagem, taxas e aeroporto: “São Paulo” inclui Guarulhos, Congonhas e Campinas. Com bilhetes separados, você pode precisar retirar e despachar a mala de novo na conexão.</p></div>
 </div></div></section></main>
 <script type="text/plain" id="air-db">AAA|Anaa||PF
 AAC|El Arish||EG|1
@@ -3640,7 +3640,7 @@ function drawList(){
   $('moref').hidden=sh>=f.length;$('moref').textContent='Mostrar mais '+(f.length-sh)+(f.length-sh>1?' voos':' voo');
 }
 
-/* --- Conferência no Google: a pessoa abre e anota; o Radar compara (o Google não permite consulta automática à busca) --- */
+/* --- Conferência no Google: a pessoa abre e anota; o site compara (o Google não permite consulta automática à busca) --- */
 let GP=Object.fromEntries(Object.entries(ls.get('rp-gg',{})).filter(([,v])=>Date.now()-v.at<2*864e5)),GF=[];
 const gk=x=>new URL(google(x,S.q)).searchParams.get('tfs');
 function googles(){
@@ -3683,7 +3683,7 @@ function avia(){
   $('avl').innerHTML=a.v.map(x=>row(x)).join('')+(h?row(h,'Saindo de São Paulo'):'');
   const d=one&&k<Infinity?Math.round(k):0;
   $('avv').textContent=!d?'':h?'Sair de São Paulo custaria '+brl(d-Math.round(h.p))+' a menos que o melhor preço da Kiwi saindo de '+city(q.from)+'. Some a ida até lá antes de comparar.':b.p<d?'Pode sair '+brl(d-Math.round(b.p))+' mais barato que o melhor da Kiwi, se o preço ainda valer.':'A Kiwi segue igual ou melhor: '+brl(d)+'.';
-  $('avc').textContent=a.com?'O Radar pode receber comissão se você comprar pela Aviasales. Isso não muda a ordem dos preços.':'';
+  $('avc').textContent=a.com?'O cademeuvoo pode receber comissão se você comprar pela Aviasales. Isso não muda a ordem dos preços.':'';
 }
 
 /* --- Dinheiro ou pontos --- */

@@ -3,10 +3,10 @@ const fs = require('fs'), path = require('path'), {chromium} = require('playwrig
 const de = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), out = path.resolve(process.argv[2] || path.join(__dirname, 'site'));
 const troca = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('trecho não encontrado: ' + a); return s.replace(a, () => b); };
 let s = de.replace(/<meta name="claude:[^>]*>\n?/g, '');
-s = troca(s, '<title>Radar de passagens</title>', `<title>Radar de passagens</title>
+s = troca(s, '<title>cademeuvoo: passagens aéreas mais baratas</title>', `<title>cademeuvoo: passagens aéreas mais baratas</title>
 <meta name="description" content="Compare os próximos 12 meses e descubra quando a passagem aérea fica mais barata.">
 <meta name="robots" content="noindex"><!-- fase de teste: fora do Google; apagar ao lançar -->
-<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Radar">`);
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="cademeuvoo">`);
 s = troca(s, '</div></section></main>', `<p style="margin-top:32px;color:var(--mute);font-size:14px">Site independente, sem vínculo com Kiwi.com, LATAM, Azul, Gol, Google ou Airbnb. Não vendemos passagens: a compra e o preço final são no site escolhido. Suas buscas vão para a Kiwi.com, que fornece os preços; as rotas salvas ficam só neste navegador.</p></div></section></main>`);
 // endereço da ponte da Aviasales (ponte/Codigo.gs implantado); sem o arquivo, a segunda fonte fica desligada
 const arq = path.join(__dirname, 'ponte.txt'), ponte = fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8').trim() : '';

@@ -13,5 +13,5 @@ Nunca escreva o token no código nem neste repositório.
 
 ## Limites conhecidos
 - Os preços vêm de buscas recentes de outras pessoas; não são ao vivo e valem por adulto.
-- Cidades do interior quase não têm dados. Por isso o Radar mostra também o preço saindo de São Paulo.
-- Sem a ponte, ou se ela falhar, a seção some e o Radar segue só com a Kiwi.
+- Cidades do interior quase não têm dados. Por isso o cademeuvoo mostra também o preço saindo de São Paulo.
+- Sem a ponte, ou se ela falhar, a seção some e o cademeuvoo segue só com a Kiwi.
