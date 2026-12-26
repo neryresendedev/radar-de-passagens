@@ -3679,7 +3679,7 @@ function avia(){
   // São Paulo só entra quando ajuda: sem preço da cidade da pessoa ou mais barato que ele
   const h=a.h&&a.h.p<Math.min(one?k:Infinity,a.v[0]?.p??Infinity)?a.h:null,b=a.v[0];
   if(!b&&!h){$('av').hidden=true;return}
-  $('avs').textContent='Preços por adulto que apareceram em buscas recentes, em todas as companhias e sem contar mala despachada. Não são ao vivo: confira antes de decidir.'+(b?'':' Não há preço recente saindo de '+city(q.from)+'.');
+  $('avs').textContent='Preços por adulto que apareceram em buscas recentes, em todas as companhias e sem contar mala despachada. Não são ao vivo: confira antes de decidir. A Aviasales costuma abrir em inglês e em dólar; aqui o valor já está em reais.'+(b?'':' Não há preço recente saindo de '+city(q.from)+'.');
   $('avl').innerHTML=a.v.map(x=>row(x)).join('')+(h?row(h,'Saindo de São Paulo'):'');
   const d=one&&k<Infinity?Math.round(k):0;
   $('avv').textContent=!d?'':h?'Sair de São Paulo custaria '+brl(d-Math.round(h.p))+' a menos que o melhor preço da Kiwi saindo de '+city(q.from)+'. Some a ida até lá antes de comparar.':b.p<d?'Pode sair '+brl(d-Math.round(b.p))+' mais barato que o melhor da Kiwi, se o preço ainda valer.':'A Kiwi segue igual ou melhor: '+brl(d)+'.';
