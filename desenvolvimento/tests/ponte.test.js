@@ -1,0 +1,22 @@
+// Ponte do Google (Codigo.gs) rodando no Node, com os serviços do Apps Script simulados. Roda com: node --test tests/ponte.test.js
+const {test} = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const gs = [path.join(__dirname, '../google/Codigo.gs'), path.join(__dirname, '../../google/Codigo.gs')].find(fs.existsSync), fonte = fs.readFileSync(gs, 'utf8');
+const ROBOTS = 'User-agent: *\nUser-agent: Outro\nDisallow: /travel/flights/search\nDisallow: /search\nAllow: /search/about\n\nUser-agent: RoboMau\nDisallow: /\n';
+const voo = (p, no, sai, chega) => [['LA', ['LATAM'], [Object.assign(Array(33).fill(null), {3: 'UDI', 6: 'MVD', 8: sai, 10: chega, 20: [2027, 2, 4], 21: [2027, 2, 5], 22: ['LA', no]})]], [[null, p], 'x']];
+const pagina = d => `<script>AF_initDataCallback({key: 'ds:1', hash: '2', data:${JSON.stringify(d)}, sideChannel: {}});</script>`;
+const boa = pagina([0, 0, [[voo(3145, '1', [9, 15], [16, 25])]], [[voo(2822, '2', [19], [null, 55]), voo(null, '3', [1], [2])]]]);
+function ponte({html = boa, code = 200, robots = ROBOTS} = {}) {
+  const cache = {}, props = {}, pedidos = [], b64 = b => Buffer.from(b.map(x => x & 255)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
+  const c = vm.createContext({console, encodeURIComponent, CacheService: {getScriptCache: () => ({get: k => cache[k] ?? null, put: (k, v) => { assert.ok(k.length <= 250, 'chave de cache longa'); cache[k] = v; }})}, PropertiesService: {getScriptProperties: () => ({getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = v; }})},
+    LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})}, Utilities: {base64EncodeWebSafe: b64, formatDate: () => '2026-12-26'}, ContentService: {MimeType: {JSON: 'j'}, createTextOutput: t => ({t, setMimeType() { return this; }})}, Logger: {log() {}},
+    UrlFetchApp: {fetch: (u, o) => { pedidos.push(u); assert.equal(o.headers, undefined, 'sem disfarce'); const r = u.endsWith('robots.txt'); return {getResponseCode: () => r ? 200 : code, getContentText: () => r ? robots : html}; }}});
+  vm.runInContext(fonte, c); return {ir: p => JSON.parse(c.doGet({parameter: p}).t), pedidos, props, c};
+}
+const P = {de: 'UDI', para: 'MVD', ida: '2027-02-04', volta: '2027-02-11', cia: 'LA', adultos: '1'};
+test('devolve voos do menor para o maior e guarda a resposta', () => { const x = ponte(), r = x.ir(P); assert.deepEqual(r.voos.map(v => v.p), [2822, 3145]); assert.deepEqual([r.voos[0].sai, r.voos[0].chega, r.voos[0].n], ['2027-02-04T19:00', '2027-02-05T00:55', 'LA2']); x.ir(P); assert.equal(x.pedidos.length, 2, 'robots + 1 página'); assert.match(x.pedidos[1], /^https:\/\/www\.google\.com\/travel\/flights\?tfs=/); });
+test('o tfs é igual ao do link do Radar', () => { const s = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8'), i = s.indexOf('function google('), g = vm.runInNewContext('(' + s.slice(i, s.indexOf('\n}\n', i) + 2) + ')', {TextEncoder, URLSearchParams, btoa}), L = (r, a) => ({r, a: a + 'T10:00'}), x = ponte();
+  const r = new URL(g({o: L(['UDI', 'MVD'], P.ida), i: L(['MVD', 'UDI'], P.volta)}, {air: 'LA,JJ', ad: '2', ch: '1', direct: true})).searchParams.get('tfs'); assert.equal(x.c.montarTfs(x.c.validar({...P, adultos: '2', criancas: '1', direto: '1'})), r); });
+test('recusa pedido estranho sem chamar o Google', () => { for (const m of [{de: 'UDIX'}, {de: 'MVD'}, {ida: '04/02/2027'}, {volta: '2027-01-01'}, {cia: 'LA&x'}, {adultos: '10'}, {adultos: 'x'}]) { const x = ponte(); assert.equal(x.ir({...P, ...m}).erro, 'pedido'); assert.equal(x.pedidos.length, 0); } });
+test('se o Google recusar, para e não insiste', () => { for (const code of [302, 403, 429]) { const x = ponte({code}); assert.equal(x.ir(P).erro, 'recusado'); const n = x.pedidos.length; assert.equal(x.ir({...P, cia: ''}).erro, 'pausa'); assert.equal(x.pedidos.length, n); } });
+test('obedece o robots.txt', () => { const x = ponte({robots: ROBOTS.replace('/travel/flights/search', '/travel/flights')}); assert.equal(x.ir(P).erro, 'robots'); assert.equal(x.pedidos.length, 1); });
+test('limite diário e página diferente', () => { const x = ponte(); x.props.uso = '2026-12-26 150'; assert.equal(x.ir(P).erro, 'limite'); assert.equal(ponte({html: '<p>oi</p>'}).ir(P).erro, 'formato'); assert.equal(ponte({html: pagina([0, 0, null, null])}).ir(P).erro, 'incompleto'); assert.equal(ponte({html: pagina([0, 0, [[voo('y', '1', [9], [10])]], null])}).ir(P).erro, 'formato'); });
